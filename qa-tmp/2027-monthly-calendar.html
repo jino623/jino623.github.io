@@ -82,6 +82,10 @@
   .mini12{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin-top:5mm;}
   .mini12 div{border:.5pt solid var(--line);border-radius:2px;padding:1.4mm 1.6mm;font-size:7.4pt;color:var(--soft);display:flex;justify-content:space-between;gap:1mm;}
   .mini12 div b{font-family:var(--serif);font-weight:600;color:var(--ink);}
+  .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:10mm;border-top:1pt solid var(--ink);padding-top:4mm;}
+  .howto .c .n{font-family:var(--mono);font-size:6.6pt;color:var(--terra);letter-spacing:.1em;}
+  .howto .c h4{font-family:var(--serif);font-size:9.6pt;margin:1.2mm 0 1.6mm;font-weight:600;}
+  .howto .c p{font-size:7.8pt;line-height:1.65;color:var(--soft);}
   .foot{margin-top:auto;padding-top:3mm;border-top:.5pt solid var(--line);display:flex;justify-content:space-between;gap:6mm;font-size:6.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
   .src{font-size:6.8pt;color:var(--muted);line-height:1.6;margin-top:4mm;}
 
@@ -125,7 +129,7 @@
   @media print{
     body{background:#fff;}
     .bar,.hint{display:none !important;}
-    .page{width:auto;min-height:0;height:297mm;margin:0;box-shadow:none;break-after:page;page-break-after:always;}
+    .page{width:auto;min-height:0;height:296mm;margin:0;box-shadow:none;overflow:hidden;break-after:page;page-break-after:always;}
     .page:last-child{break-after:auto;page-break-after:auto;}
     .d .memo:empty::before{content:"";}
     .d .memo{border-bottom-color:transparent;}
@@ -222,6 +226,24 @@
         <div><b>11</b><span data-ko="11월" data-en="Nov">11월</span></div>
         <div><b>12</b><span data-ko="12월" data-en="Dec">12월</span></div>
       </div>
+    </div>
+  </div>
+
+  <div class="howto">
+    <div class="c">
+      <span class="n">01</span>
+      <h4 data-ko="인쇄 설정" data-en="Print settings">인쇄 설정</h4>
+      <p data-ko="A4 · 여백 없음 · 배율 100% · 배경 그래픽 켜기. 브라우저 인쇄 대화상자에서 &ldquo;PDF로 저장&rdquo;을 고르면 그대로 PDF가 됩니다." data-en="A4, margins None, scale 100%, background graphics on. Choose &ldquo;Save as PDF&rdquo; in the print dialog to keep a digital copy.">A4 · 여백 없음 · 배율 100% · 배경 그래픽 켜기. 브라우저 인쇄 대화상자에서 &ldquo;PDF로 저장&rdquo;을 고르면 그대로 PDF가 됩니다.</p>
+    </div>
+    <div class="c">
+      <span class="n">02</span>
+      <h4 data-ko="메모 남기기" data-en="Keep notes">메모 남기기</h4>
+      <p data-ko="날짜 칸의 점선을 누르면 그 날의 메모를 적을 수 있습니다. 입력한 내용은 이 브라우저에만 저장되고 인쇄물에도 함께 나옵니다." data-en="Tap the dotted line in any day cell to write a note. Notes stay in your browser and print with the page.">날짜 칸의 점선을 누르면 그 날의 메모를 적을 수 있습니다. 입력한 내용은 이 브라우저에만 저장되고 인쇄물에도 함께 나옵니다.</p>
+    </div>
+    <div class="c">
+      <span class="n">03</span>
+      <h4 data-ko="날짜 기준" data-en="Date source">날짜 기준</h4>
+      <p data-ko="2027년 월력요항(2026.6.29 발표) 기준입니다. 정부가 정하는 임시공휴일은 나중에 생길 수 있으니, 발표되면 직접 표시하세요." data-en="Based on the official 2027 Korean almanac (announced 29 Jun 2026). A temporary holiday can still be declared later; mark it by hand if one is.">2027년 월력요항(2026.6.29 발표) 기준입니다. 정부가 정하는 임시공휴일은 나중에 생길 수 있으니, 발표되면 직접 표시하세요.</p>
     </div>
   </div>
 
