@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ko="2027 연간 목표 · 분기 리뷰 (KR/EN)" data-en="2027 Annual Goals & Quarterly Review (KR/EN)">2027 연간 목표 · 분기 리뷰 (KR/EN)</title>
+<meta name="description" content="2027 annual goal sheet and quarterly review, four goals with quarterly milestones, monthly check-in. A4 print-ready, Korean / English.">
+<meta name="color-scheme" content="light">
+<style>
+  :root{
+    --paper:#FBF8F2; --cream:#F5F0E6; --ink:#191714; --soft:#3A352F; --muted:#6F6A61;
+    --line:#D9D2C3; --hair:#E9E2D3; --terra:#B04A2B; --cobalt:#1D3557; --sage:#4A7C59;
+    --wash:#F2EDE2; --field:#BFB7A5;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif KR","Nanum Myeongjo",serif;
+    --sans:"Inter","Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#DCD5C6;color:var(--ink);font-family:var(--sans);font-size:9pt;line-height:1.45;
+       -webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  h1,h2,h3,p{margin:0;}
+
+  .bar{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+       padding:9px 16px;background:rgba(24,22,19,.96);color:#F7F2E7;font-size:8.4pt;letter-spacing:.04em;}
+  .bar .brandmark{font-family:var(--serif);font-size:7.5pt;letter-spacing:.26em;text-transform:uppercase;opacity:.72;padding-right:8px;}
+  .bar .grow{flex:1 1 auto;}
+  .bar button{font:inherit;color:inherit;background:transparent;border:1px solid rgba(247,242,231,.32);border-radius:3px;
+              padding:6px 11px;cursor:pointer;letter-spacing:.05em;white-space:nowrap;transition:background .15s,border-color .15s;}
+  .bar button:hover{background:rgba(247,242,231,.13);border-color:rgba(247,242,231,.6);}
+  .bar button.primary{background:#F7F2E7;color:#191714;border-color:#F7F2E7;font-weight:600;}
+  .seg{display:flex;}
+  .seg button{border-radius:0;}
+  .seg button:first-child{border-radius:3px 0 0 3px;}
+  .seg button:last-child{border-radius:0 3px 3px 0;border-left:0;}
+  .seg button.on{background:#F7F2E7;color:#191714;font-weight:600;}
+  .status{font-size:7.4pt;letter-spacing:.08em;opacity:.7;min-height:1em;}
+  .hint{padding:7px 16px;background:#EFE8DA;color:#5E594F;font-size:7.8pt;text-align:center;border-bottom:1px solid #DED5C4;}
+
+  .page{width:210mm;min-height:297mm;margin:10mm auto 8mm;padding:12mm 13mm 10mm;background:var(--paper);
+        box-shadow:0 2px 24px rgba(0,0,0,.15);display:flex;flex-direction:column;}
+  .page + .page{margin-top:8mm;}
+
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:6mm;border-bottom:1.5pt solid var(--ink);padding-bottom:2.6mm;}
+  .head .no{font-family:var(--serif);font-size:30pt;line-height:.88;letter-spacing:-.03em;}
+  .head .kicker{font-size:6.4pt;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:1.4mm;}
+  .head .ttl{font-family:var(--serif);font-size:12pt;margin-top:1.4mm;letter-spacing:.01em;}
+  .head .right{text-align:right;font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.8;}
+
+  .blk{margin-top:4.6mm;}
+  .blk-h{display:flex;align-items:baseline;gap:2.4mm;border-bottom:.9pt solid var(--ink);padding-bottom:1.2mm;margin-bottom:2.2mm;}
+  .blk-h .n{font-family:var(--mono);font-size:6.4pt;color:var(--terra);letter-spacing:.08em;}
+  .blk-h .t{font-family:var(--serif);font-size:10pt;}
+  .blk-h .note{margin-left:auto;font-size:6.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+
+  .f{display:block;min-height:1.55em;border-bottom:.5pt dotted var(--field);outline:none;font-size:8.8pt;
+     line-height:1.45;padding:0 1px .4mm;overflow-wrap:anywhere;}
+  .f:empty::before{content:attr(data-ph);color:rgba(191,183,165,.85);}
+  .f:hover{background:rgba(176,74,43,.055);}
+  .f:focus{background:#fff;box-shadow:inset 0 -.8pt 0 var(--terra);}
+  .f.big{font-family:var(--serif);font-size:19pt;line-height:1.2;min-height:1.5em;letter-spacing:-.01em;}
+  .f.mid{font-size:11pt;min-height:1.6em;}
+  .f.sm{font-size:7.6pt;min-height:1.4em;}
+
+  .pair{display:grid;grid-template-columns:34mm 1fr;gap:3mm;align-items:baseline;margin-bottom:2mm;}
+  .pair .k{font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:.8mm;}
+
+  .goals{display:grid;grid-template-columns:1fr 1fr;gap:5mm;}
+  .goal{border:.7pt solid var(--line);border-radius:2px;padding:3mm 3.2mm 2.6mm;background:#fff;}
+  .goal .top{display:flex;align-items:baseline;gap:2mm;border-bottom:.6pt solid var(--line);padding-bottom:1.4mm;margin-bottom:2mm;}
+  .goal .num{font-family:var(--serif);font-size:13pt;color:var(--terra);line-height:1;}
+  .goal .f.t{font-family:var(--serif);font-size:10.5pt;min-height:1.5em;border-bottom-style:solid;border-bottom-color:var(--hair);}
+  .goal .row{display:grid;grid-template-columns:19mm 1fr;gap:2.2mm;align-items:baseline;margin-bottom:1.6mm;}
+  .goal .row .k{font-size:6pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.6mm;}
+  .q{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;margin-top:2mm;padding-top:2mm;border-top:.5pt dotted var(--line);}
+  .q .cell{border:.5pt solid var(--hair);border-radius:2px;padding:1mm 1.2mm;min-height:11mm;}
+  .q .cell .lab{font-family:var(--mono);font-size:5.8pt;color:var(--terra);letter-spacing:.06em;margin-bottom:.6mm;}
+  .q .cell .f{font-size:6.8pt;min-height:1.2em;border:0;padding:0;}
+  .q .cell .f:empty::before{color:rgba(191,183,165,.6);}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:7mm;}
+  .lines .f{margin-bottom:2.2mm;}
+
+  /* ---- review page ---- */
+  table.qrev{width:100%;border-collapse:collapse;table-layout:fixed;}
+  table.qrev th{font-size:6.4pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;
+                padding:0 1.6mm 1.4mm;border-bottom:.9pt solid var(--ink);font-weight:600;}
+  table.qrev th.q{font-family:var(--serif);font-size:9pt;letter-spacing:.02em;color:var(--ink);text-transform:none;}
+  table.qrev td{border-bottom:.4pt solid var(--line);border-right:.4pt solid var(--hair);padding:1.6mm;
+                vertical-align:top;height:26mm;}
+  table.qrev td:last-child{border-right:0;}
+  table.qrev td.rowlab{border-right:.6pt solid var(--line);background:rgba(0,0,0,.012);}
+  table.qrev .rowlab .k{font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1mm;}
+  table.qrev .rowlab .d{font-size:6.4pt;color:var(--terra);font-family:var(--mono);}
+
+  .months{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin-top:1mm;}
+  .m{border:.6pt solid var(--line);border-radius:2px;padding:1.8mm 2mm 2mm;background:#fff;}
+  .m .mh{display:flex;align-items:baseline;justify-content:space-between;border-bottom:.4pt solid var(--hair);padding-bottom:1mm;margin-bottom:1.4mm;}
+  .m .mh b{font-family:var(--serif);font-size:8.4pt;font-weight:600;}
+  .m .mh span{font-family:var(--mono);font-size:5.6pt;color:var(--muted);}
+  .m .dots{display:flex;gap:1.2mm;margin-bottom:1.4mm;}
+  .m .dt{width:3.2mm;height:3.2mm;border-radius:50%;border:.6pt solid var(--line);cursor:pointer;transition:background .1s,border-color .1s;}
+  .m .dt:hover{border-color:var(--terra);}
+  .m .dt.on{background:var(--sage);border-color:var(--sage);}
+  .m .f{font-size:6.8pt;min-height:1.2em;border:0;padding:0;}
+
+  .foot{margin-top:auto;padding-top:2.6mm;border-top:.5pt solid var(--line);display:flex;justify-content:space-between;
+        gap:6mm;font-size:6.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+
+  @page{size:A4 portrait;margin:0;}
+  @media print{
+    body{background:#fff;}
+    .bar,.hint{display:none !important;}
+    .page{width:auto;min-height:0;height:297mm;margin:0;box-shadow:none;break-after:page;page-break-after:always;}
+    .page:last-child{break-after:auto;page-break-after:auto;}
+    .f{border-bottom-color:transparent;}
+    .f:empty::before{content:"";}
+    .f:hover{background:transparent;}
+    .goal{background:#fff;}
+  }
+  @media screen and (max-width:820px){
+    .page{width:100%;min-height:0;padding:6mm 4mm;}
+    .goals,.two,.months{grid-template-columns:1fr;}
+    .head .no{font-size:22pt;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="brandmark">Danbi Art · 2027</span>
+  <div class="seg" role="group" aria-label="Language / 언어">
+    <button type="button" data-lang="ko" class="on">한국어</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+  <span class="status" id="status"></span>
+  <span class="grow"></span>
+  <button type="button" id="btn-clear" data-ko="내 답 지우기" data-en="Clear my answers">내 답 지우기</button>
+  <button type="button" class="primary" id="btn-print" data-ko="인쇄 / PDF 저장" data-en="Print / Save PDF">인쇄 / PDF 저장</button>
+</div>
+<div class="hint">
+  <span data-ko="빈 줄을 눌러 적으면 이 브라우저에 자동 저장됩니다. 1월에 한 번, 3·6·9·12월에 한 번 열어 보세요." data-en="Type in any line and it saves in this browser. Open it once in January, then again in March, June, September and December."></span>
+</div>
+
+<!-- =============================== SHEET 1 =============================== -->
+<section class="page">
+  <header class="head">
+    <div>
+      <div class="kicker">Annual Goal &amp; Quarterly Review</div>
+      <div class="no">2027</div>
+      <div class="ttl" data-ko="연간 목표 시트" data-en="Annual goal sheet">연간 목표 시트</div>
+    </div>
+    <div class="right">
+      <div>Seoul Modernist Planner Kit</div>
+      <div>03 · KR / EN</div>
+    </div>
+  </header>
+
+  <div class="blk">
+    <div class="blk-h"><span class="n">01</span><span class="t" data-ko="올해의 단어" data-en="The word for this year">올해의 단어</span>
+      <span class="note" data-ko="한 단어" data-en="One word">한 단어</span></div>
+    <div class="f big" contenteditable="true" data-slot="word" data-ph="예: 정리"></div>
+    <div class="pair" style="margin-top:2.6mm">
+      <div class="k" data-ko="올해 이루려는 것" data-en="What this year is for">올해 이루려는 것</div>
+      <div class="f mid" contenteditable="true" data-slot="sentence" data-ph="한 문장으로 — 12월 31일에 이루어져 있으면 좋은 것"></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-h"><span class="n">02</span><span class="t" data-ko="3년 방향" data-en="Three-year direction">3년 방향</span>
+      <span class="note" data-ko="짧게" data-en="Keep it short">짧게</span></div>
+    <div class="pair"><div class="k">2027</div><div class="f" contenteditable="true" data-slot="y27" data-ph="지금 하는 일이 어디로 가는가"></div></div>
+    <div class="pair"><div class="k">2028</div><div class="f" contenteditable="true" data-slot="y28" data-ph=""></div></div>
+    <div class="pair"><div class="k">2029</div><div class="f" contenteditable="true" data-slot="y29" data-ph=""></div></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-h"><span class="n">03</span><span class="t" data-ko="목표 4개" data-en="Four goals">목표 4개</span>
+      <span class="note" data-ko="분기별 한 줄" data-en="One line per quarter">분기별 한 줄</span></div>
+    <div class="goals" id="goals"></div>
+  </div>
+
+  <div class="blk two">
+    <div>
+      <div class="blk-h"><span class="n">04</span><span class="t" data-ko="하지 않을 것" data-en="I will not">하지 않을 것</span></div>
+      <div class="lines">
+        <div class="f sm" contenteditable="true" data-slot="no0" data-ph="—"></div>
+        <div class="f sm" contenteditable="true" data-slot="no1" data-ph="—"></div>
+        <div class="f sm" contenteditable="true" data-slot="no2" data-ph="—"></div>
+      </div>
+    </div>
+    <div>
+      <div class="blk-h"><span class="n">05</span><span class="t" data-ko="지킬 시스템" data-en="Systems I keep">지킬 시스템</span></div>
+      <div class="lines">
+        <div class="f sm" contenteditable="true" data-slot="sys0" data-ph="—"></div>
+        <div class="f sm" contenteditable="true" data-slot="sys1" data-ph="—"></div>
+        <div class="f sm" contenteditable="true" data-slot="sys2" data-ph="—"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>2027 Seoul Modernist Planner Kit · 03 Annual Goal &amp; Quarterly Review</span>
+    <span data-ko="A4 세로 · 2쪽" data-en="A4 portrait · 2 pages">A4 세로 · 2쪽</span>
+  </div>
+</section>
+
+<!-- =============================== SHEET 2 =============================== -->
+<section class="page">
+  <header class="head">
+    <div>
+      <div class="kicker">Quarterly Review · Monthly Check-in</div>
+      <div class="no">Q1 – Q4</div>
+      <div class="ttl" data-ko="분기 리뷰" data-en="Quarterly review">분기 리뷰</div>
+    </div>
+    <div class="right">
+      <div>Seoul Modernist Planner Kit</div>
+      <div>03 · page 2 / 2</div>
+    </div>
+  </header>
+
+  <div class="blk">
+    <div class="blk-h"><span class="n">06</span><span class="t" data-ko="분기별로 남기는 네 줄" data-en="Four lines per quarter">분기별로 남기는 네 줄</span>
+      <span class="note" data-ko="3월 · 6월 · 9월 · 12월" data-en="Mar · Jun · Sep · Dec">3월 · 6월 · 9월 · 12월</span></div>
+    <table class="qrev">
+      <colgroup><col style="width:30mm"><col><col><col><col></colgroup>
+      <thead>
+        <tr>
+          <th data-ko="구분" data-en="&nbsp;">구분</th>
+          <th class="q">Q1 <span style="font-family:var(--mono);font-size:6pt;color:var(--muted)">1–3</span></th>
+          <th class="q">Q2 <span style="font-family:var(--mono);font-size:6pt;color:var(--muted)">4–6</span></th>
+          <th class="q">Q3 <span style="font-family:var(--mono);font-size:6pt;color:var(--muted)">7–9</span></th>
+          <th class="q">Q4 <span style="font-family:var(--mono);font-size:6pt;color:var(--muted)">10–12</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="rowlab"><div class="k" data-ko="실제로 한 것" data-en="What actually happened">실제로 한 것</div><div class="d">01</div></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q1w" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q2w" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q3w" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q4w" data-ph=""></span></td>
+        </tr>
+        <tr>
+          <td class="rowlab"><div class="k" data-ko="배운 것" data-en="What I learned">배운 것</div><div class="d">02</div></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q1l" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q2l" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q3l" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q4l" data-ph=""></span></td>
+        </tr>
+        <tr>
+          <td class="rowlab"><div class="k" data-ko="버릴 것" data-en="What I drop">버릴 것</div><div class="d">03</div></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q1d" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q2d" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q3d" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q4d" data-ph=""></span></td>
+        </tr>
+        <tr>
+          <td class="rowlab"><div class="k" data-ko="다음 분기 하나" data-en="One thing next">다음 분기 하나</div><div class="d">04</div></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q1n" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q2n" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q3n" data-ph=""></span></td>
+          <td><span class="f sm" contenteditable="true" data-slot="q4n" data-ph=""></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="blk-h"><span class="n">07</span><span class="t" data-ko="월간 체크인" data-en="Monthly check-in">월간 체크인</span>
+      <span class="note" data-ko="점 5개 = 가장 좋음" data-en="5 dots = best">점 5개 = 가장 좋음</span></div>
+    <div class="months" id="months"></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-h"><span class="n">08</span><span class="t" data-ko="연말에 답할 다섯 가지" data-en="Five questions for December">연말에 답할 다섯 가지</span></div>
+    <div class="lines">
+      <div class="pair"><div class="k" data-ko="가장 잘한 결정" data-en="Best decision">가장 잘한 결정</div><div class="f sm" contenteditable="true" data-slot="e0" data-ph=""></div></div>
+      <div class="pair"><div class="k" data-ko="가장 비싼 실수" data-en="Costliest mistake">가장 비싼 실수</div><div class="f sm" contenteditable="true" data-slot="e1" data-ph=""></div></div>
+      <div class="pair"><div class="k" data-ko="시간을 어디에 썼나" data-en="Where the hours went">시간을 어디에 썼나</div><div class="f sm" contenteditable="true" data-slot="e2" data-ph=""></div></div>
+      <div class="pair"><div class="k" data-ko="2028로 가져갈 것" data-en="Carry into 2028">2028로 가져갈 것</div><div class="f sm" contenteditable="true" data-slot="e3" data-ph=""></div></div>
+      <div class="pair"><div class="k" data-ko="2028년에 남길 것" data-en="Leave behind in 2027">2028년에 남길 것</div><div class="f sm" contenteditable="true" data-slot="e4" data-ph=""></div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>2027 Seoul Modernist Planner Kit · 03 Annual Goal &amp; Quarterly Review</span>
+    <span data-ko="A4 세로 · 페이지 2 / 2" data-en="A4 portrait · page 2 / 2">A4 세로 · 페이지 2 / 2</span>
+  </div>
+</section>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'danbi-2027-goals';
+  var LKEY = KEY + '-lang';
+  var html = document.documentElement;
+  var lang = 'ko';
+  var MONTHS_KO = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  var MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  var statusEl = document.getElementById('status');
+  var t = null;
+  function flash(msg){
+    statusEl.textContent = msg;
+    clearTimeout(t);
+    t = setTimeout(function(){ statusEl.textContent = ''; }, 1500);
+  }
+
+  var GOAL_PH = {
+    goal: ['목표', 'Goal'],
+    why: ['왜 이 목표인가', 'Why this one'],
+    act: ['1월 31일까지 할 한 가지', 'One action by Jan 31'],
+    done: ['다 되었다는 기준', 'Done looks like'],
+    q1: ['', ''], q2: ['', ''], q3: ['', ''], q4: ['', '']
+  };
+
+  function buildGoals(){
+    var host = document.getElementById('goals');
+    var out = '';
+    for (var i = 0; i < 4; i++){
+      out += '<div class="goal">' +
+        '<div class="top"><span class="num">0' + (i + 1) + '</span>' +
+        '<span class="f t" contenteditable="true" data-slot="g' + i + '-goal"></span></div>' +
+        '<div class="row"><span class="k" data-ko="왜" data-en="Why">왜</span><span class="f sm" contenteditable="true" data-slot="g' + i + '-why"></span></div>' +
+        '<div class="row"><span class="k" data-ko="첫 행동" data-en="First step">첫 행동</span><span class="f sm" contenteditable="true" data-slot="g' + i + '-act"></span></div>' +
+        '<div class="row"><span class="k" data-ko="완료 기준" data-en="Done">완료 기준</span><span class="f sm" contenteditable="true" data-slot="g' + i + '-done"></span></div>' +
+        '<div class="q">';
+      for (var q = 1; q <= 4; q++){
+        out += '<div class="cell"><div class="lab">Q' + q + '</div>' +
+               '<span class="f" contenteditable="true" data-slot="g' + i + '-q' + q + '"></span></div>';
+      }
+      out += '</div></div>';
+    }
+    host.innerHTML = out;
+  }
+
+  function buildMonths(){
+    var host = document.getElementById('months');
+    var out = '';
+    for (var m = 0; m < 12; m++){
+      out += '<div class="m"><div class="mh"><b class="mname" data-m="' + m + '">' + MONTHS_KO[m] + '</b>' +
+             '<span>2027</span></div><div class="dots" data-m="' + m + '">';
+      for (var d = 1; d <= 5; d++){
+        out += '<span class="dt" role="button" tabindex="0" data-m="' + m + '" data-d="' + d + '"></span>';
+      }
+      out += '</div><span class="f" contenteditable="true" data-slot="m' + m + '"></span></div>';
+    }
+    host.innerHTML = out;
+  }
+
+  function bindAll(){
+    document.querySelectorAll('[data-slot]').forEach(function(el){
+      var k = el.getAttribute('data-slot');
+      el.textContent = state[k] || '';
+      el.addEventListener('input', function(){
+        var v = el.textContent.trim();
+        if (v) state[k] = v; else delete state[k];
+        save();
+      });
+      el.addEventListener('keydown', function(ev){ if (ev.key === 'Enter'){ ev.preventDefault(); el.blur(); } });
+      el.addEventListener('paste', function(ev){
+        ev.preventDefault();
+        var txt = (ev.clipboardData || window.clipboardData).getData('text').replace(/\s+/g, ' ');
+        document.execCommand('insertText', false, txt);
+      });
+    });
+    document.querySelectorAll('.dt').forEach(function(dot){
+      var m = dot.getAttribute('data-m'), d = +dot.getAttribute('data-d');
+      var v = state['rate' + m] || 0;
+      if (d <= v) dot.classList.add('on');
+      function set(ev){
+        ev.preventDefault();
+        var cur = state['rate' + m] || 0;
+        var next = (cur === d) ? d - 1 : d;
+        state['rate' + m] = next;
+        if (!next) delete state['rate' + m];
+        save();
+        document.querySelectorAll('.dt[data-m="' + m + '"]').forEach(function(x){
+          x.classList.toggle('on', +x.getAttribute('data-d') <= next);
+        });
+      }
+      dot.addEventListener('click', set);
+      dot.addEventListener('keydown', function(ev){ if (ev.key === ' ' || ev.key === 'Enter') set(ev); });
+    });
+  }
+
+  function applyLang(l){
+    lang = l;
+    html.setAttribute('data-lang', l);
+    html.setAttribute('lang', l);
+    document.querySelectorAll('.mname').forEach(function(el){
+      var m = +el.getAttribute('data-m');
+      el.textContent = l === 'en' ? MONTHS_EN[m] : MONTHS_KO[m];
+    });
+    document.querySelectorAll('[data-ko][data-en]').forEach(function(el){
+      el.textContent = l === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ko');
+    });
+    var ph = {
+      word: ['예: 정리', 'e.g. tidy'],
+      sentence: ['한 문장으로 — 12월 31일에 이루어져 있으면 좋은 것', 'In one sentence — what you want to be true on 31 Dec'],
+      y27: ['지금 하는 일이 어디로 가는가', 'Where the current work is heading'],
+      no0: ['—','—'], no1: ['—','—'], no2: ['—','—'],
+      sys0: ['—','—'], sys1: ['—','—'], sys2: ['—','—']
+    };
+    document.querySelectorAll('[data-slot]').forEach(function(el){
+      var k = el.getAttribute('data-slot');
+      var p = ph[k];
+      if (!p){
+        var m = k.match(/^g([0-3])-(goal|why|act|done)$/);
+        if (m) p = GOAL_PH[m[2]];
+      }
+      if (p) el.setAttribute('data-ph', l === 'en' ? p[1] : p[0]);
+    });
+    var title = document.querySelector('title');
+    if (title) title.textContent = l === 'en' ? title.getAttribute('data-en') : title.getAttribute('data-ko');
+    document.querySelectorAll('.seg button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-lang') === l);
+    });
+    try { localStorage.setItem(LKEY, l); } catch(e){}
+  }
+
+  buildGoals();
+  buildMonths();
+  bindAll();
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); });
+  });
+  document.getElementById('btn-print').addEventListener('click', function(){ window.print(); });
+  document.getElementById('btn-clear').addEventListener('click', function(){
+    var en = lang === 'en';
+    if (!window.confirm(en ? 'Clear everything you wrote on these sheets?' : '이 시트에 적은 내용을 모두 지울까요?')) return;
+    state = {}; save();
+    document.querySelectorAll('[data-slot]').forEach(function(el){ el.textContent = ''; });
+    document.querySelectorAll('.dt').forEach(function(d){ d.classList.remove('on'); });
+    flash(en ? 'Cleared' : '지웠습니다');
+  });
+
+  var savedLang = null;
+  try { savedLang = localStorage.getItem(LKEY); } catch(e){}
+  if (!savedLang) savedLang = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+  applyLang(savedLang);
+})();
+</script>
+</body>
+</html>
