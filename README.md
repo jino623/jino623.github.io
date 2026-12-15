@@ -1,0 +1,42 @@
+# 단비아트 · DANBI ART — Seoul studio hub
+
+Source for **[jino623.github.io](https://jino623.github.io/)** — the storefront hub of a one-person
+studio in Seoul selling digital goods and studio tools in English and Korean (KR/EN).
+
+Two product lines and two free tools:
+
+| Page | What it is |
+|---|---|
+| [jino623.github.io](https://jino623.github.io/) | Hub: both paid packs, both free tools, one page |
+| [freelance-os](https://jino623.github.io/freelance-os/) | Free calculator: what a freelancer actually keeps from an overseas payment after platform fee, FX spread, 3.3% withholding and May income tax. No signup, nothing leaves the browser. |
+| [studio](https://jino623.github.io/studio/) | One-page service: e-commerce PDP conversion redesign for food & supplement sellers in Korea (free purchase-resistance diagnosis → copy & structure kit → 5-day sprint). |
+
+## Digital products (Gumroad, instant download)
+
+| Product | Price | Contents |
+|---|---|---|
+| [Seoul Modernist — Risograph Editorial Illustration Pack (6)](https://jinoispooh.gumroad.com/l/seoul-modernist-risograph-pack) | $24 | 6 PNG illustrations (864×1152, sRGB, no watermark), 6 A4 print files at 300 dpi (2481×3508), contact sheet, personal & commercial licence. Four-ink risograph palette: cream, terracotta, cobalt, sage. AI-assisted, hand-curated — disclosed on the product page. |
+| [Global Studio Suite — Invoice, Proposal, Brief & Settlement Ledger (KR/EN)](https://jinoispooh.gumroad.com/l/global-studio-suite) | $19 | Four single-file HTML documents: invoice (USD/EUR/KRW, export 0% / withholding 3.3% / VAT 10%), project proposal, client brief, settlement ledger. Korean ↔ English toggle, autosave in the browser, A4 print to PDF. Hand-coded, no install, no account. |
+| [Seoul Modernist + Global Studio Creator Bundle (10-in-1)](https://jinoispooh.gumroad.com/l/seoul-creator-bundle) | $38 | Both packs, $5 under the $43 separate total. |
+
+Storefront: **[jinoispooh.gumroad.com](https://jinoispooh.gumroad.com/)** · Launch code `OPEN20` = 20% off all three.
+
+## Keywords this repo is about
+
+digital products · risograph-style art prints · printable wall art · Korean design / Seoul ·
+freelance invoice template · proposal & client brief templates · bilingual KR/EN documents ·
+solo studio tools · GitHub Pages static site (no build step, no framework, no tracking)
+
+## Structure
+
+```
+index.html            hub (single file, inline CSS/JS)
+freelance-os/         free payout calculator (single file)
+studio/               one-page service site (single file)
+assets/               product images used by the pages
+robots.txt            allow all + sitemap pointer
+sitemap.xml           /, /freelance-os/, /studio/
+```
+
+Every page is a single self-contained HTML file: no build step, no CDN, no external fonts,
+no analytics. Pages are served by GitHub Pages from `main`.
