@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jino623.github.io/sitemap.xml
