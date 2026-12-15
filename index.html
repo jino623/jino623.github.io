@@ -40,6 +40,7 @@
   body{
     margin:0;background:var(--paper);color:var(--ink-2);font-family:var(--sans);
     font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;
     background-image:radial-gradient(rgba(27,26,23,.035) 1px,transparent 1px);background-size:3px 3px;
   }
   h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--serif);font-weight:600;line-height:1.18;letter-spacing:-.012em}
@@ -125,7 +126,7 @@
   .prod:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
   .prod-media{position:relative;background:var(--cream);border-bottom:1px solid var(--line);overflow:hidden}
   .prod-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
-  .prod-media.tall img{aspect-ratio:16/11}
+  .prod-media.tall img{aspect-ratio:16/9}
   .tag{position:absolute;top:14px;left:14px;background:rgba(251,248,242,.94);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
   .tag.hot{background:var(--terra);border-color:var(--terra);color:#fff}
   .prod-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
@@ -207,7 +208,7 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#shop">본문으로 건너뛰기</a>
+<a class="skip" href="#shop" data-en="Skip to content">본문으로 건너뛰기</a>
 
 <header class="top">
   <div class="wrap tb">
