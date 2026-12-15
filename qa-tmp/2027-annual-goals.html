@@ -66,17 +66,17 @@
   .pair .k{font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:.8mm;}
 
   .goals{display:grid;grid-template-columns:1fr 1fr;gap:5mm;}
-  .goal{border:.7pt solid var(--line);border-radius:2px;padding:3mm 3.2mm 2.6mm;background:#fff;}
+  .goal{border:.7pt solid var(--line);border-radius:2px;padding:3mm 3.2mm 2.6mm;background:#fff;display:flex;flex-direction:column;min-height:58mm;}
   .goal .top{display:flex;align-items:baseline;gap:2mm;border-bottom:.6pt solid var(--line);padding-bottom:1.4mm;margin-bottom:2mm;}
   .goal .num{font-family:var(--serif);font-size:13pt;color:var(--terra);line-height:1;}
   .goal .f.t{font-family:var(--serif);font-size:10.5pt;min-height:1.5em;border-bottom-style:solid;border-bottom-color:var(--hair);}
   .goal .row{display:grid;grid-template-columns:19mm 1fr;gap:2.2mm;align-items:baseline;margin-bottom:1.6mm;}
   .goal .row .k{font-size:6pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.6mm;}
-  .q{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;margin-top:2mm;padding-top:2mm;border-top:.5pt dotted var(--line);}
-  .q .cell{border:.5pt solid var(--hair);border-radius:2px;padding:1mm 1.2mm;min-height:11mm;}
-  .q .cell .lab{font-family:var(--mono);font-size:5.8pt;color:var(--terra);letter-spacing:.06em;margin-bottom:.6mm;}
-  .q .cell .f{font-size:6.8pt;min-height:1.2em;border:0;padding:0;}
-  .q .cell .f:empty::before{color:rgba(191,183,165,.6);}
+  .goal .q{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;margin-top:auto;padding-top:2mm;border-top:.5pt dotted var(--line);}
+  .goal .q .cell{border:.5pt solid var(--hair);border-radius:2px;padding:1mm 1.2mm;min-height:13mm;}
+  .goal .q .cell .lab{font-family:var(--mono);font-size:5.8pt;color:var(--terra);letter-spacing:.06em;margin-bottom:.6mm;}
+  .goal .q .cell .f{font-size:6.8pt;min-height:1.2em;border:0;padding:0;}
+  .goal .q .cell .f:empty::before{color:rgba(191,183,165,.6);}
 
   .two{display:grid;grid-template-columns:1fr 1fr;gap:7mm;}
   .lines .f{margin-bottom:2.2mm;}
