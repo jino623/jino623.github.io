@@ -15,11 +15,13 @@ Two product lines and two free tools:
 
 | Product | Price | Contents |
 |---|---|---|
-| [Seoul Modernist — Risograph Editorial Illustration Pack (6)](https://jinoispooh.gumroad.com/l/seoul-modernist-risograph-pack) | $24 | 6 PNG illustrations (864×1152, sRGB, no watermark), 6 A4 print files at 300 dpi (2481×3508), contact sheet, personal & commercial licence. Four-ink risograph palette: cream, terracotta, cobalt, sage. AI-assisted, hand-curated — disclosed on the product page. |
+| [Seoul Modernist — Risograph Editorial Illustration Pack (6)](https://jinoispooh.gumroad.com/l/seoul-modernist-risograph-pack) | $14.99 | 6 PNG illustrations (864×1152, sRGB, no watermark), 6 A4 print files at 300 dpi (2481×3508), contact sheet, personal & commercial licence. Four-ink risograph palette: cream, terracotta, cobalt, sage. AI-assisted, hand-curated — disclosed on the product page. |
 | [Global Studio Suite — Invoice, Proposal, Brief & Settlement Ledger (KR/EN)](https://jinoispooh.gumroad.com/l/global-studio-suite) | $19 | Four single-file HTML documents: invoice (USD/EUR/KRW, export 0% / withholding 3.3% / VAT 10%), project proposal, client brief, settlement ledger. Korean ↔ English toggle, autosave in the browser, A4 print to PDF. Hand-coded, no install, no account. |
-| [Seoul Modernist + Global Studio Creator Bundle (10-in-1)](https://jinoispooh.gumroad.com/l/seoul-creator-bundle) | $38 | Both packs, $5 under the $43 separate total. |
+| [Seoul Modernist + Global Studio Creator Bundle (10-in-1)](https://jinoispooh.gumroad.com/l/seoul-creator-bundle) | $28 | Both packs, $5.99 under the $33.99 separate total. |
 
-Storefront: **[jinoispooh.gumroad.com](https://jinoispooh.gumroad.com/)** · Launch code `OPEN20` = 20% off all three.
+Also on the storefront: a 2027 planner kit ($14) and a free starter kit ($0+).
+
+Storefront: **[jinoispooh.gumroad.com](https://jinoispooh.gumroad.com/)** · Launch code `OPEN20` = 20% off every product at checkout, until 18 December 2026 (KST).
 
 ## Keywords this repo is about
 
