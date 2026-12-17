@@ -184,8 +184,9 @@ button:focus-visible, input:focus-visible {
     overflow-y: auto; -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
     scroll-snap-align: start; scroll-snap-stop: always;
+    scrollbar-width: none; -ms-overflow-style: none;
   }
-  .foot { display: none; }
+  .page::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
   /* compact spacing so each panel fits inside one screen */
   .timer-card { padding: 12px 12px 14px; }
@@ -210,15 +211,20 @@ button:focus-visible, input:focus-visible {
   .stat-num { font-size: 23px; }
   .chart { height: 104px; }
 
-  .channels { gap: 6px; }
-  .ch { grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 9px; padding: 7px 8px; }
+  .channels { gap: 5px; }
+  .ch { grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 9px; row-gap: 0; padding: 6px 8px; }
   .ch-ico { width: 36px; height: 36px; }
   .ch-ico svg { width: 19px; height: 19px; }
+  .ch-name { font-size: 13.5px; }
+  .ch-sub { font-size: 9.5px; letter-spacing: .12em; }
+  .slider { height: 19px; }
 
-  .theme-card .meta { padding: 5px 7px 6px; }
+  .theme-grid { gap: 7px; }
+  .theme-card .thumb { aspect-ratio: 16 / 10; }
+  .theme-card .meta { padding: 4px 7px 5px; }
   .t-name { font-size: 12.5px; }
-  .t-sub { font-size: 10px; }
-  .note { margin-top: 8px; font-size: 11.5px; }
+  .t-sub { font-size: 9.5px; }
+  .note { margin-top: 7px; font-size: 11px; }
 
   /* a toast must be readable from whichever panel is open */
   .toast.show {
@@ -557,6 +563,9 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   margin-top: 18px; padding: 0 2px;
   font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px;
   font-weight: 600; letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase;
+}
+@media (max-width: 879.98px) {
+  .foot { display: none; }
 }
 
 /* ---------- focus tags ---------- */
