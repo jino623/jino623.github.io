@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4ecdc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
+<title>단비 포커스</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23f4ecdc'/%3E%3Ccircle cx='20' cy='20' r='15' fill='none' stroke='%23e2603a' stroke-width='3'/%3E%3Cpath d='M20 9c0 0-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z' fill='%232f6f6a'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   단비 포커스 (Danbi Focus) — risograph studio timer
+   ============================================================ */
+:root {
+  color-scheme: light dark;
+  --paper: #f4ecdc;
+  --paper-2: #fbf6ea;
+  --paper-3: #e9dcc5;
+  --ink: #1e1a15;
+  --ink-2: #625847;
+  --ink-3: #93866f;
+  --rule: #d5c5a8;
+  --rule-2: #e3d7c0;
+  --shadow: rgba(30, 26, 21, 0.18);
+  --on-accent: #fbf6ea;
+  --art-wash-a: rgba(251, 246, 234, 0.14);
+  --art-wash-b: rgba(251, 246, 234, 0.97);
+  --ch-bg: rgba(30, 26, 21, 0.045);
+  --grain: .055;
+  --grain-blend: multiply;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14110d;
+    --paper-2: #1d1914;
+    --paper-3: #28221a;
+    --ink: #f2e9d7;
+    --ink-2: #b3a58d;
+    --ink-3: #7c7160;
+    --rule: #3a3227;
+    --rule-2: #2c261e;
+    --shadow: rgba(0, 0, 0, 0.55);
+    --on-accent: #14110d;
+    --art-wash-a: rgba(29, 25, 20, 0.24);
+    --art-wash-b: rgba(29, 25, 20, 0.98);
+    --ch-bg: rgba(242, 233, 215, 0.06);
+    --grain: .07;
+    --grain-blend: screen;
+    --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ---------- theme accents ---------- */
+body[data-theme="night"] { --accent: #33568f; --accent-2: #e2603a; }
+body[data-theme="cat"]   { --accent: #b1562f; --accent-2: #2f6f6a; }
+body[data-theme="cafe"]  { --accent: #c84e32; --accent-2: #2f6f6a; }
+body[data-theme="books"] { --accent: #3b6e4c; --accent-2: #c4872b; }
+@media (prefers-color-scheme: dark) {
+  body[data-theme="night"] { --accent: #93b4ea; --accent-2: #ff8a63; }
+  body[data-theme="cat"]   { --accent: #ef9a74; --accent-2: #7cc3bd; }
+  body[data-theme="cafe"]  { --accent: #ff927a; --accent-2: #7cc3bd; }
+  body[data-theme="books"] { --accent: #90cfa2; --accent-2: #e8b766; }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 14px 14px calc(30px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  transition: background-color .3s ease, color .3s ease;
+}
+.grain {
+  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  opacity: var(--grain); mix-blend-mode: var(--grain-blend);
+  background-image: var(--grain-img); background-size: 180px 180px;
+}
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible {
+  outline: 2.5px solid var(--accent-2); outline-offset: 2px;
+}
+
+/* ---------- layout ---------- */
+.app { max-width: 1040px; margin: 0 auto; }
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 4px 2px 14px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark { width: 40px; height: 40px; flex: none; display: block; }
+.brand-text { min-width: 0; }
+.brand-name {
+  font-family: 'Hahmlet', 'Bodoni Moda', Georgia, serif;
+  font-weight: 800; font-size: 21px; letter-spacing: -.015em; line-height: 1.12;
+  white-space: nowrap;
+}
+.brand-sub {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: .17em; color: var(--ink-3);
+  text-transform: uppercase; margin-top: 2px; white-space: nowrap;
+}
+.lang {
+  display: flex; border: 1.5px solid var(--ink); border-radius: 99px; overflow: hidden;
+  background: var(--paper-2); flex: none; box-shadow: 2px 2px 0 var(--shadow);
+}
+.lang button {
+  appearance: none; border: 0; background: transparent; color: var(--ink-2);
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px;
+  letter-spacing: .08em; padding: 6px 11px 5px; cursor: pointer; line-height: 1.2;
+}
+.lang button.on { background: var(--ink); color: var(--paper-2); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (min-width: 880px) {
+  body { padding-top: 20px; }
+  .grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 20px; align-items: start; }
+}
+
+.print {
+  position: relative;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+/* ---------- timer card ---------- */
+.timer-card { overflow: hidden; padding: 16px 16px 18px; }
+.hero-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero-art img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%;
+  display: block; opacity: 1; transition: opacity .28s ease;
+}
+.hero-wash {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    var(--art-wash-a) 0%,
+    var(--art-wash-a) 18%,
+    var(--art-wash-b) 52%,
+    var(--paper-2) 72%);
+}
+.timer-inner { position: relative; z-index: 1; }
+.timer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px;
+  letter-spacing: .18em; text-transform: uppercase;
+  background: var(--paper-2); border: 1px solid var(--ink); border-radius: 2px;
+  padding: 3px 8px 2px; line-height: 1.3;
+}
+.kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); transition: background .2s; }
+body.running .kicker .dot { animation: pulse 1.15s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55); opacity: .45; } }
+.theme-chip {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 600; font-size: 12px;
+  letter-spacing: .04em; background: var(--paper-2); border: 1px solid var(--ink);
+  border-radius: 99px; padding: 3px 10px 2px; line-height: 1.3; white-space: nowrap;
+  max-width: 55%; overflow: hidden; text-overflow: ellipsis;
+}
+
+.dial-wrap {
+  position: relative; width: min(78vw, 290px); aspect-ratio: 1;
+  margin: 14px auto 10px; display: grid; place-items: center;
+}
+.dial-disc {
+  position: absolute; inset: 3.5%; border-radius: 50%;
+  background: var(--paper-2); border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dial .tick { stroke: var(--ink); stroke-width: 1; stroke-opacity: .26; }
+.dial .tick.major { stroke-width: 1.8; stroke-opacity: .66; }
+.dial .track { fill: none; stroke: var(--rule); stroke-width: 5; }
+.dial .prog { fill: none; stroke: var(--accent-2); stroke-width: 5; stroke-linecap: round; opacity: 0; }
+.dial .knob { fill: var(--accent-2); stroke: var(--paper-2); stroke-width: 2.5; }
+.time-box { position: relative; z-index: 2; text-align: center; padding-bottom: 2px; }
+.time {
+  font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, monospace;
+  font-weight: 500; font-size: clamp(54px, 16.5vw, 70px); line-height: 1;
+  letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--ink);
+  margin-left: -.055em;
+}
+.time.long { font-size: clamp(38px, 11.5vw, 50px); letter-spacing: -.07em; }
+.mode-label {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 600;
+  font-size: 12.5px; letter-spacing: .12em; color: var(--ink-2);
+  margin-top: 9px; text-transform: uppercase;
+}
+.timer-card.done .dial-disc { animation: ringpop .7s cubic-bezier(.2, .8, .3, 1); }
+@keyframes ringpop {
+  0% { transform: scale(1); } 35% { transform: scale(.955); } 100% { transform: scale(1); }
+}
+
+.presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.preset {
+  appearance: none; border: 1.5px solid var(--ink); background: var(--paper-2); color: var(--ink);
+  border-radius: 4px; padding: 8px 3px 7px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  box-shadow: 2px 2px 0 var(--shadow); transition: transform .08s ease, box-shadow .08s ease;
+  min-width: 0;
+}
+.preset:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+.p-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600;
+  font-size: 16px; line-height: 1.15; font-variant-numeric: tabular-nums;
+}
+.p-name {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 600;
+  font-size: 11.5px; letter-spacing: .05em; color: var(--ink-2); line-height: 1.25;
+  white-space: nowrap;
+}
+.preset.on { background: var(--ink); color: var(--paper-2); box-shadow: none; transform: translate(2px, 2px); }
+.preset.on .p-name { color: var(--paper-3); }
+
+.custom-row {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 10px; flex-wrap: wrap;
+}
+.step {
+  width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink);
+  background: var(--paper-2); color: var(--ink); font-size: 19px; line-height: 1;
+  cursor: pointer; box-shadow: 2px 2px 0 var(--shadow); padding: 0 0 2px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.step:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+.custom-row label { display: inline-flex; align-items: center; gap: 5px; }
+.custom-row input[type="number"] {
+  width: 62px; text-align: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 600;
+  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-2);
+  color: var(--ink); padding: 5px 4px; -moz-appearance: textfield; appearance: textfield;
+}
+.custom-row input[type="number"]::-webkit-outer-spin-button,
+.custom-row input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.custom-unit { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.hint { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 12px; color: var(--ink-3); letter-spacing: .03em; }
+
+.controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+.btn {
+  appearance: none; border: 1.5px solid var(--ink); border-radius: 99px;
+  font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: 16px;
+  padding: 12px 18px; cursor: pointer; letter-spacing: .02em; line-height: 1.2;
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn.primary { background: var(--ink); color: var(--paper-2); box-shadow: 3px 3px 0 var(--shadow); }
+.btn.primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn.ghost { background: var(--paper-2); color: var(--ink); box-shadow: 3px 3px 0 var(--shadow); min-width: 84px; }
+.btn.ghost:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+
+.toast {
+  margin-top: 0; max-height: 0; opacity: 0; overflow: hidden;
+  font-size: 13px; font-weight: 600; color: var(--ink); text-align: center;
+  background: var(--paper-3); border: 0 solid var(--ink); border-radius: 4px;
+  padding: 0 10px; transition: max-height .25s ease, opacity .25s ease, padding .25s ease, margin .25s ease;
+}
+.toast.show { max-height: 84px; opacity: 1; padding: 8px 10px; margin-top: 10px; border-width: 1px; }
+
+/* ---------- panels ---------- */
+.panel { padding: 14px; }
+.panel-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin-bottom: 10px;
+}
+.panel-head h2 {
+  margin: 0; font-family: 'Hahmlet', 'Bodoni Moda', Georgia, serif;
+  font-weight: 800; font-size: 17px; letter-spacing: -.01em; line-height: 1.25;
+}
+.micro {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: .18em; color: var(--ink-3); text-transform: uppercase; white-space: nowrap;
+}
+
+/* ---------- themes ---------- */
+.theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) { .theme-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.theme-card {
+  position: relative; appearance: none; text-align: left; cursor: pointer;
+  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-2);
+  padding: 0; overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 2px 2px 0 var(--shadow); transition: transform .1s ease; min-width: 0;
+}
+.theme-card:active { transform: translate(1px, 1px); }
+.theme-card .thumb {
+  display: block; aspect-ratio: 4 / 3; overflow: hidden;
+  border-bottom: 1.5px solid var(--ink); background: var(--paper-3);
+}
+.theme-card .thumb img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%;
+  display: block; transition: transform .45s ease;
+}
+.theme-card:hover .thumb img { transform: scale(1.045); }
+.theme-card .meta { padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.t-name {
+  font-family: 'Hahmlet', 'Pretendard', serif; font-weight: 700; font-size: 13.5px;
+  line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.t-sub {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10.5px;
+  letter-spacing: .04em; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.theme-card.on { outline: 2.5px solid var(--accent-2); outline-offset: 1px; }
+.theme-card.on::after {
+  content: "✓"; position: absolute; top: 5px; right: 5px; width: 21px; height: 21px;
+  border-radius: 50%; background: var(--accent-2); color: var(--on-accent);
+  display: grid; place-items: center; font-size: 11px; font-weight: 800;
+  border: 1.5px solid var(--ink); line-height: 1;
+}
+.badge {
+  position: absolute; top: 6px; left: 6px; max-width: calc(100% - 34px);
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 700;
+  font-size: 10.5px; letter-spacing: .04em; line-height: 1.3;
+  background: var(--ink); color: var(--paper-2); border: 1px solid var(--ink);
+  border-radius: 99px; padding: 2px 7px 1px;
+  display: inline-flex; align-items: center; gap: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.badge .play { font-size: 8px; line-height: 1; }
+.note {
+  margin: 10px 0 0; padding-left: 9px; border-left: 2.5px solid var(--accent-2);
+  font-size: 12px; line-height: 1.5; color: var(--ink-2);
+}
+
+/* ---------- noise mixer ---------- */
+.channels { display: flex; flex-direction: column; gap: 8px; }
+.ch {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto; column-gap: 10px; row-gap: 1px; align-items: center;
+  padding: 9px 10px; border: 1.5px solid var(--rule); border-radius: 5px;
+  background: var(--paper-2); transition: border-color .2s ease, background .2s ease;
+}
+.ch.on { border-color: var(--ink); background: var(--ch-bg); }
+.ch-ico {
+  grid-row: 1 / span 2; width: 42px; height: 42px; border-radius: 50%;
+  border: 1.5px solid var(--ink); background: var(--paper-2); color: var(--ink);
+  display: grid; place-items: center; transition: background .2s ease, color .2s ease;
+}
+.ch.on .ch-ico { background: var(--accent-2); color: var(--on-accent); }
+.ch-ico svg { width: 22px; height: 22px; display: block; }
+.ch-text { min-width: 0; display: flex; flex-direction: column; }
+.ch-name { font-weight: 700; font-size: 14.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-sub {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: .16em; color: var(--ink-3); line-height: 1.2;
+}
+.ch-slider-row { grid-column: 2; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ch-val {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px;
+  color: var(--ink-3); width: 22px; text-align: right; flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.toggle {
+  grid-column: 3; grid-row: 1 / span 2; position: relative; width: 46px; height: 27px;
+  border-radius: 99px; border: 1.5px solid var(--ink); background: var(--paper-3);
+  cursor: pointer; padding: 0; appearance: none; transition: background .2s ease; flex: none;
+}
+.toggle::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 19px; height: 19px;
+  border-radius: 50%; background: var(--ink); transition: transform .2s ease, background .2s ease;
+}
+.toggle[aria-pressed="true"] { background: var(--accent); }
+.toggle[aria-pressed="true"]::after { transform: translateX(19px); background: var(--paper-2); }
+.toggle:disabled { opacity: .4; cursor: not-allowed; }
+
+.slider {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 22px;
+  background: transparent; margin: 0; cursor: pointer; --pct: 50%; min-width: 0;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 99px; border: 1px solid var(--ink);
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct), var(--paper-3) var(--pct), var(--paper-3) 100%);
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--paper-2); border: 1.5px solid var(--ink); margin-top: -5.5px;
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+.slider::-moz-range-track {
+  height: 8px; border-radius: 99px; border: 1px solid var(--ink); background: var(--paper-3);
+}
+.slider::-moz-range-progress { height: 8px; border-radius: 99px; background: var(--accent); }
+.slider::-moz-range-thumb {
+  width: 15px; height: 15px; border-radius: 50%; background: var(--paper-2);
+  border: 1.5px solid var(--ink); box-shadow: 1px 1px 0 var(--shadow);
+}
+.slider:disabled { opacity: .4; cursor: not-allowed; }
+.audio-note {
+  margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2);
+  background: var(--paper-3); border: 1px dashed var(--ink-3); padding: 8px 10px; border-radius: 4px;
+}
+
+/* ---------- focus log ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat {
+  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-2);
+  padding: 9px 6px 8px; box-shadow: 2px 2px 0 var(--shadow); text-align: center; min-width: 0;
+}
+.stat-num {
+  font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif; font-weight: 700;
+  font-size: 26px; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat-num small {
+  font-family: 'Pretendard', sans-serif; font-size: 11.5px; font-weight: 600;
+  color: var(--ink-2); margin-left: 2px; letter-spacing: 0;
+}
+.stat-label {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 600;
+  font-size: 11.5px; letter-spacing: .04em; color: var(--ink-2); margin-top: 3px; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.chart-title { font-weight: 700; font-size: 13px; }
+.chart-total {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11.5px;
+  letter-spacing: .05em; color: var(--ink-3); font-weight: 600;
+}
+.chart {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
+  height: 118px; align-items: stretch;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 7px 0 6px;
+}
+.bar-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; height: 100%; }
+.bar-val {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9.5px; color: var(--ink-2);
+  line-height: 1; height: 10px; font-variant-numeric: tabular-nums;
+}
+.bar {
+  width: min(64%, 22px); min-height: 3px; border-radius: 3px 3px 1px 1px;
+  background: var(--ink-3); opacity: .55; transition: height .35s ease;
+  border: 1px solid transparent;
+}
+.bar.has { background: var(--ink-2); opacity: .8; }
+.bar.today { background: var(--accent-2); opacity: 1; border-color: var(--ink); }
+.bar-day {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px; font-weight: 600;
+  color: var(--ink-3); line-height: 1; padding-top: 1px; letter-spacing: .02em;
+}
+.bar-col.today .bar-day { color: var(--ink); font-weight: 800; }
+
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+  margin-top: 18px; padding: 0 2px;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px;
+  font-weight: 600; letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body data-theme="night">
+<div class="grain" aria-hidden="true"></div>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="2.4"/>
+        <path d="M24 10.5c0 0-8.5 9.6-8.5 15.5a8.5 8.5 0 0 0 17 0c0-5.9-8.5-15.5-8.5-15.5z" fill="var(--accent-2)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="37" cy="11.5" r="2.1" fill="var(--ink)"/>
+        <circle cx="10" cy="35.5" r="1.8" fill="var(--accent)"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-name" data-i18n="brandName">단비 포커스</div>
+        <div class="brand-sub" data-i18n="brandSub">DANBI FOCUS · STUDIO TIMER</div>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="ko" class="on" aria-pressed="true">KR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <div class="col">
+
+      <!-- ================= TIMER ================= -->
+      <article class="print timer-card" id="timerCard">
+        <div class="hero-art" id="heroArt" aria-hidden="true">
+          <img id="heroImg" src="theme-night-focus.jpg" alt="">
+          <div class="hero-wash"></div>
+        </div>
+        <div class="timer-inner">
+          <div class="timer-head">
+            <span class="kicker"><span class="dot"></span><span id="kickerText">FOCUS SESSION</span></span>
+            <span class="theme-chip" id="themeChip">야간 집중</span>
+          </div>
+
+          <div class="dial-wrap">
+            <div class="dial-disc" aria-hidden="true"></div>
+            <svg class="dial" viewBox="0 0 320 320" aria-hidden="true">
+              <g id="ticks"></g>
+              <circle class="track" cx="160" cy="160" r="126"></circle>
+              <circle class="prog" id="prog" cx="160" cy="160" r="126" transform="rotate(-90 160 160)"></circle>
+              <circle class="knob" id="knob" cx="160" cy="34" r="7.5" opacity="0"></circle>
+            </svg>
+            <div class="time-box">
+              <div class="time" id="time" role="timer">25:00</div>
+              <div class="mode-label" id="modeLabel">포모도로 · 25분</div>
+            </div>
+          </div>
+
+          <div class="presets" role="group" aria-label="Timer presets">
+            <button type="button" class="preset on" data-mode="focus25" aria-pressed="true">
+              <span class="p-num">25</span><span class="p-name" data-i18n="modeNames.focus25">포모도로</span>
+            </button>
+            <button type="button" class="preset" data-mode="deep50" aria-pressed="false">
+              <span class="p-num">50</span><span class="p-name" data-i18n="modeNames.deep50">딥워크</span>
+            </button>
+            <button type="button" class="preset" data-mode="custom" aria-pressed="false">
+              <span class="p-num" id="customPresetNum">15</span><span class="p-name" data-i18n="modeNames.custom">자유</span>
+            </button>
+            <button type="button" class="preset" data-mode="break5" aria-pressed="false">
+              <span class="p-num">05</span><span class="p-name" data-i18n="modeNames.break5">휴식</span>
+            </button>
+          </div>
+
+          <div class="custom-row" id="customRow" hidden>
+            <button type="button" class="step" id="cMinus" aria-label="-1 min">−</button>
+            <label>
+              <input type="number" id="customMin" min="1" max="180" step="1" inputmode="numeric" value="15" aria-label="Custom minutes">
+              <span class="custom-unit" data-i18n="minUnit">분</span>
+            </label>
+            <button type="button" class="step" id="cPlus" aria-label="+1 min">+</button>
+            <span class="hint" data-i18n="customHint">1~180분 사이로 설정</span>
+          </div>
+
+          <div class="controls">
+            <button type="button" class="btn primary" id="startBtn">시작</button>
+            <button type="button" class="btn ghost" id="resetBtn" data-i18n="btnReset">리셋</button>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+
+      <!-- ================= THEMES ================= -->
+      <section class="print panel themes-card" aria-labelledby="themesTitle">
+        <div class="panel-head">
+          <h2 id="themesTitle" data-i18n="themesTitle">테마</h2>
+          <span class="micro" data-i18n="themesSub">THEMES</span>
+        </div>
+        <div class="theme-grid" id="themeGrid"></div>
+        <p class="note" id="themeNote" data-i18n="themeNote">테마를 바꾸면 타이머 배경과 포인트 색이 함께 바뀌어요.</p>
+      </section>
+
+    </div>
+    <div class="col">
+
+      <!-- ================= NOISE MIXER ================= -->
+      <section class="print panel mixer-card" aria-labelledby="mixerTitle">
+        <div class="panel-head">
+          <h2 id="mixerTitle" data-i18n="mixerTitle">백색소음 믹서</h2>
+          <span class="micro" data-i18n="mixerSub">WHITE NOISE MIXER</span>
+        </div>
+        <div class="channels">
+
+          <div class="ch" data-ch="rain">
+            <span class="ch-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 6.5"/><path d="M8 18.5l-1 2.5M12 18.5l-1 2.5M16 18.5l-1 2.5"/></svg>
+            </span>
+            <div class="ch-text">
+              <span class="ch-name">빗소리</span>
+              <span class="ch-sub">RAIN</span>
+            </div>
+            <div class="ch-slider-row">
+              <input type="range" class="slider" min="0" max="100" step="1" value="55" aria-label="빗소리 볼륨">
+              <span class="ch-val">55</span>
+            </div>
+            <button type="button" class="toggle" aria-pressed="false" aria-label="빗소리 켜기/끄기"></button>
+          </div>
+
+          <div class="ch" data-ch="fire">
+            <span class="ch-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.2-3 4.8-3 8.2a3 3 0 0 0 6 0c0-1.1-.4-1.9-.4-1.9 2 1.4 3.4 3.2 3.4 5.4A6 6 0 0 1 6 14.6C6 9.6 11 8.2 12 3z"/><path d="M12 21v.01"/></svg>
+            </span>
+            <div class="ch-text">
+              <span class="ch-name">장작</span>
+              <span class="ch-sub">FIREPLACE</span>
+            </div>
+            <div class="ch-slider-row">
+              <input type="range" class="slider" min="0" max="100" step="1" value="48" aria-label="장작 볼륨">
+              <span class="ch-val">48</span>
+            </div>
+            <button type="button" class="toggle" aria-pressed="false" aria-label="장작 켜기/끄기"></button>
+          </div>
+
+          <div class="ch" data-ch="waves">
+            <span class="ch-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 13.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 18.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>
+            </span>
+            <div class="ch-text">
+              <span class="ch-name">파도</span>
+              <span class="ch-sub">WAVES</span>
+            </div>
+            <div class="ch-slider-row">
+              <input type="range" class="slider" min="0" max="100" step="1" value="52" aria-label="파도 볼륨">
+              <span class="ch-val">52</span>
+            </div>
+            <button type="button" class="toggle" aria-pressed="false" aria-label="파도 켜기/끄기"></button>
+          </div>
+
+          <div class="ch" data-ch="noise">
+            <span class="ch-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 10.5v3"/></svg>
+            </span>
+            <div class="ch-text">
+              <span class="ch-name">집중 노이즈</span>
+              <span class="ch-sub">FOCUS NOISE</span>
+            </div>
+            <div class="ch-slider-row">
+              <input type="range" class="slider" min="0" max="100" step="1" value="38" aria-label="집중 노이즈 볼륨">
+              <span class="ch-val">38</span>
+            </div>
+            <button type="button" class="toggle" aria-pressed="false" aria-label="집중 노이즈 켜기/끄기"></button>
+          </div>
+
+        </div>
+        <p class="audio-note" id="audioNote" hidden></p>
+      </section>
+
+      <!-- ================= FOCUS LOG ================= -->
+      <section class="print panel log-card" aria-labelledby="logTitle">
+        <div class="panel-head">
+          <h2 id="logTitle" data-i18n="logTitle">집중 기록</h2>
+          <span class="micro" data-i18n="logSub">FOCUS LOG</span>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num"><span id="statDone">0</span><small data-i18n="unitCount">회</small></div>
+            <div class="stat-label" data-i18n="statDone">오늘 완료</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span id="statToday">0</span><small data-i18n="unitMin">분</small></div>
+            <div class="stat-label" data-i18n="statToday">오늘 집중</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span id="statTotal">0</span><small id="statTotalUnit">분</small></div>
+            <div class="stat-label" data-i18n="statTotal">누적 집중</div>
+          </div>
+        </div>
+        <div class="chart-head">
+          <span class="chart-title" data-i18n="weekTitle">최근 7일</span>
+          <span class="chart-total" id="weekTotal"></span>
+        </div>
+        <div class="chart" id="chart" role="img" aria-label="최근 7일 집중 시간 막대 그래프"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="footer1">단비 포커스 · 프로토타입 v0.1</span>
+    <span data-i18n="footer2">오프라인 동작 · 기록은 이 기기에만 저장돼요</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. Helpers & i18n
+     ========================================================= */
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  const clampNum = function (v, lo, hi) { return Math.min(hi, Math.max(lo, v)); };
+  const pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+
+  const I18N = {
+    ko: {
+      brandName: '단비 포커스',
+      brandSub: 'DANBI FOCUS · STUDIO TIMER',
+      kickerFocus: 'FOCUS SESSION',
+      kickerBreak: 'BREAK TIME',
+      modeNames: { focus25: '포모도로', deep50: '딥워크', custom: '자유', break5: '휴식' },
+      modeLabel: { focus25: '포모도로 · 25분', deep50: '딥워크 · 50분', custom: '자유 · {n}분', break5: '휴식 · 5분' },
+      btnStart: '시작', btnPause: '일시정지', btnResume: '계속', btnReset: '리셋',
+      minUnit: '분',
+      customHint: '1~180분 사이로 설정',
+      themesTitle: '테마', themesSub: 'THEMES',
+      themeNote: '테마를 바꾸면 타이머 배경과 포인트 색이 함께 바뀌어요.',
+      themeNoteAd: '보상형 광고 미리보기 테마 — 정식 출시 때는 보상형 광고를 보고 잠금 해제해요. 프로토타입에서는 지금 무료로 체험할 수 있어요.',
+      badgeAd: '광고 미리보기',
+      adToast: '보상형 광고 미리보기 테마예요. 프로토타입에서는 무료로 체험 중이에요.',
+      mixerTitle: '백색소음 믹서', mixerSub: 'WHITE NOISE MIXER',
+      channels: { rain: '빗소리', fire: '장작', waves: '파도', noise: '집중 노이즈' },
+      chSub: { rain: 'RAIN', fire: 'FIREPLACE', waves: 'WAVES', noise: 'FOCUS NOISE' },
+      volAria: '{name} 볼륨', toggleAria: '{name} 소리 켜기/끄기',
+      audioUnsupported: '이 환경에서는 Web Audio를 쓸 수 없어 백색소음과 차임벨이 재생되지 않아요. 타이머와 기록은 그대로 쓸 수 있어요.',
+      logTitle: '집중 기록', logSub: 'FOCUS LOG',
+      statDone: '오늘 완료', statToday: '오늘 집중', statTotal: '누적 집중',
+      unitCount: '회', unitMin: '분', unitHour: '시간',
+      weekTitle: '최근 7일', weekTotal: '7일 합계 {n}분',
+      ariaChart: '최근 7일 집중 시간 막대 그래프',
+      toastFocus: '{n}분 집중 완료! 오늘 {c}회째예요.',
+      toastBreak: '휴식 끝! 다시 집중해 볼까요?',
+      footer1: '단비 포커스 · 프로토타입 v0.1',
+      footer2: '오프라인 동작 · 기록은 이 기기에만 저장돼요',
+      weekdays: ['일', '월', '화', '수', '목', '금', '토']
+    },
+    en: {
+      brandName: 'Danbi Focus',
+      brandSub: 'DANBI FOCUS · STUDIO TIMER',
+      kickerFocus: 'FOCUS SESSION',
+      kickerBreak: 'BREAK TIME',
+      modeNames: { focus25: 'Pomodoro', deep50: 'Deep Work', custom: 'Custom', break5: 'Break' },
+      modeLabel: { focus25: 'Pomodoro · 25 min', deep50: 'Deep work · 50 min', custom: 'Custom · {n} min', break5: 'Break · 5 min' },
+      btnStart: 'Start', btnPause: 'Pause', btnResume: 'Resume', btnReset: 'Reset',
+      minUnit: 'min',
+      customHint: 'Set between 1 and 180',
+      themesTitle: 'Themes', themesSub: 'THEMES',
+      themeNote: 'Switching a theme changes the timer backdrop and accent color together.',
+      themeNoteAd: 'Rewarded-ad preview theme — at launch these unlock by watching a rewarded ad. Free to try in this prototype.',
+      badgeAd: 'Ad preview',
+      adToast: 'This is a rewarded-ad preview theme — free to try in the prototype.',
+      mixerTitle: 'Noise Mixer', mixerSub: 'WHITE NOISE MIXER',
+      channels: { rain: 'Rain', fire: 'Fireplace', waves: 'Waves', noise: 'Focus Noise' },
+      chSub: { rain: 'RAIN', fire: 'FIREPLACE', waves: 'WAVES', noise: 'FOCUS NOISE' },
+      volAria: '{name} volume', toggleAria: 'Toggle {name}',
+      audioUnsupported: 'Web Audio isn’t available here, so the white noise and chime stay silent. The timer and log still work.',
+      logTitle: 'Focus Log', logSub: 'FOCUS LOG',
+      statDone: 'Done today', statToday: 'Focus today', statTotal: 'All-time',
+      unitCount: '', unitMin: 'min', unitHour: 'hr',
+      weekTitle: 'Last 7 days', weekTotal: '7-day total {n} min',
+      ariaChart: 'Bar chart of focus minutes over the last 7 days',
+      toastFocus: '{n} min focus complete! That makes {c} today.',
+      toastBreak: 'Break’s over — ready to focus again?',
+      footer1: 'Danbi Focus · prototype v0.1',
+      footer2: 'Works offline · records stay on this device',
+      weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+    }
+  };
+
+  let lang = 'ko';
+  function t(key, vars) {
+    const parts = String(key).split('.');
+    let cur = I18N[lang];
+    let i;
+    for (i = 0; i < parts.length; i++) { cur = (cur == null) ? undefined : cur[parts[i]]; }
+    if (cur == null) {
+      cur = I18N.ko;
+      for (i = 0; i < parts.length; i++) { cur = (cur == null) ? undefined : cur[parts[i]]; }
+    }
+    if (typeof cur !== 'string') return key;
+    if (!vars) return cur;
+    return cur.replace(/\{(\w+)\}/g, function (m, k) { return (vars[k] != null) ? String(vars[k]) : m; });
+  }
+
+  /* =========================================================
+     2. Storage (own key per item / per date — never written on load)
+     ========================================================= */
+  const STORE = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, String(v)); } catch (e) {} },
+    keys: function () {
+      const out = [];
+      try {
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k) out.push(k);
+        }
+      } catch (e) {}
+      return out;
+    }
+  };
+  const K = {
+    lang: 'danbi.lang',
+    theme: 'danbi.theme',
+    mode: 'danbi.mode',
+    custom: 'danbi.customMin',
+    vol: function (id) { return 'danbi.vol.' + id; },
+    dayPrefix: 'danbi.day.',
+    dayDone: function (d) { return 'danbi.day.' + d + '.done'; },
+    dayMin: function (d) { return 'danbi.day.' + d + '.minutes'; }
+  };
+
+  /* =========================================================
+     3. Themes
+     ========================================================= */
+  const THEMES = [
+    { id: 'night', img: 'theme-night-focus.jpg', name: { ko: '야간 집중', en: 'Night Focus' }, sub: { ko: '리소그래프 · 밤의 책상', en: 'Risograph · night desk' }, ad: false },
+    { id: 'cat', img: 'theme-cat-desk.jpg', name: { ko: '고양이 작업실', en: 'Studio Cat' }, sub: { ko: '미니멀 · 고양이의 책상', en: 'Minimal · cat at the desk' }, ad: false },
+    { id: 'cafe', img: 'theme-weekend-cafe.jpg', name: { ko: '주말 카페', en: 'Weekend Café' }, sub: { ko: '리소그래프 · 카페의 오후', en: 'Risograph · café afternoon' }, ad: true },
+    { id: 'books', img: 'theme-bookshelf-nap.jpg', name: { ko: '책장 낮잠', en: 'Bookshelf Nap' }, sub: { ko: '미니멀 · 책과 고양이', en: 'Minimal · books & cat' }, ad: true }
+  ];
+  function themeById(id) {
+    for (let i = 0; i < THEMES.length; i++) { if (THEMES[i].id === id) return THEMES[i]; }
+    return THEMES[0];
+  }
+
+  /* =========================================================
+     4. Sound engine — pure Web Audio synthesis (no network / mp3)
+     ========================================================= */
+  const Sound = (function () {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let ctx = null;
+    let master = null;
+    let ok = !!AC;
+    const built = {};
+    const buffers = {};
+
+    function unlock() {
+      if (!ok) return null;
+      try {
+        if (!ctx) {
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = 0.85;
+          master.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended' && ctx.resume) { ctx.resume().catch(function () {}); }
+      } catch (e) {
+        ok = false; ctx = null; return null;
+      }
+      return ctx;
+    }
+
+    function getBuf(type) {
+      if (buffers[type]) return buffers[type];
+      const sr = ctx.sampleRate;
+      const len = Math.floor(sr * 4);
+      const buf = ctx.createBuffer(1, len, sr);
+      const d = buf.getChannelData(0);
+      let i;
+      if (type === 'white') {
+        for (i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      } else if (type === 'pink') {
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + w * 0.0555179;
+          b1 = 0.99332 * b1 + w * 0.0750759;
+          b2 = 0.96900 * b2 + w * 0.1538520;
+          b3 = 0.86650 * b3 + w * 0.3104856;
+          b4 = 0.55000 * b4 + w * 0.5329522;
+          b5 = -0.7616 * b5 - w * 0.0168980;
+          d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.12;
+          b6 = w * 0.115926;
+        }
+      } else if (type === 'brown') {
+        let last = 0;
+        for (i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          last = (last + 0.02 * w) / 1.02;
+          d[i] = last * 3.2;
+        }
+      } else if (type === 'crackle') {
+        for (let p = 0; p < 30; p++) {
+          const at = Math.floor(Math.random() * len);
+          const plen = Math.floor(sr * (0.003 + Math.random() * 0.018));
+          const amp = 0.2 + Math.random() * 0.75;
+          for (let j = 0; j < plen; j++) {
+            const idx = (at + j) % len;
+            const env = Math.pow(1 - j / plen, 3);
+            d[idx] += (Math.random() * 2 - 1) * env * amp * 0.7;
+          }
+        }
+        for (let s = 0; s < 2; s++) {
+          const at = Math.floor(Math.random() * len);
+          const plen = Math.floor(sr * 0.035);
+          for (let j = 0; j < plen; j++) {
+            const idx = (at + j) % len;
+            const env = Math.pow(1 - j / plen, 2);
+            d[idx] += (Math.random() * 2 - 1) * env * 0.9;
+          }
+        }
+      }
+      buffers[type] = buf;
+      return buf;
+    }
+
+    function loop(type) {
+      const src = ctx.createBufferSource();
+      src.buffer = getBuf(type);
+      src.loop = true;
+      return src;
+    }
+    function biq(type, freq, q) {
+      const f = ctx.createBiquadFilter();
+      f.type = type;
+      f.frequency.value = freq;
+      f.Q.value = q;
+      return f;
+    }
+    function lfo(rate, depth, param, base) {
+      if (base !== undefined) param.value = base;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = rate;
+      const g = ctx.createGain();
+      g.gain.value = depth;
+      osc.connect(g);
+      g.connect(param);
+      osc.start();
+    }
+
+    const SCALE = { rain: 0.55, fire: 0.55, waves: 0.62, noise: 0.42 };
+    const DEFAULTS = { rain: 55, fire: 48, waves: 52, noise: 38 };
+
+    function build(id) {
+      if (built[id]) return built[id];
+      const out = ctx.createGain();
+      out.gain.value = 0;
+      out.connect(master);
+
+      if (id === 'rain') {
+        const pink = loop('pink');
+        const hp = biq('highpass', 420, 0.5);
+        const lp = biq('lowpass', 5600, 0.5);
+        const tone = ctx.createGain();
+        tone.gain.value = 0.88;
+        pink.connect(hp); hp.connect(lp); lp.connect(tone); tone.connect(out);
+        const white = loop('white');
+        const bp = biq('bandpass', 3400, 0.8);
+        const shimmer = ctx.createGain();
+        shimmer.gain.value = 0.2;
+        white.connect(bp); bp.connect(shimmer); shimmer.connect(out);
+        lfo(0.11, 0.09, tone.gain);
+        pink.start(); white.start();
+      } else if (id === 'fire') {
+        const brown = loop('brown');
+        const lp = biq('lowpass', 420, 0.6);
+        const tone = ctx.createGain();
+        tone.gain.value = 0.85;
+        brown.connect(lp); lp.connect(tone); tone.connect(out);
+        lfo(0.17, 0.07, tone.gain);
+        const crack = loop('crackle');
+        const hp = biq('highpass', 800, 0.5);
+        const lp2 = biq('lowpass', 6500, 0.5);
+        const cg = ctx.createGain();
+        cg.gain.value = 0.5;
+        crack.connect(hp); hp.connect(lp2); lp2.connect(cg); cg.connect(out);
+        brown.start(); crack.start();
+      } else if (id === 'waves') {
+        const pink = loop('pink');
+        const lp = biq('lowpass', 480, 0.9);
+        const swell = ctx.createGain();
+        swell.gain.value = 0.62;
+        pink.connect(lp); lp.connect(swell); swell.connect(out);
+        lfo(0.085, 420, lp.frequency, 480);
+        lfo(0.085, 0.34, swell.gain, 0.62);
+        const brown = loop('brown');
+        const lp2 = biq('lowpass', 140, 0.5);
+        const rum = ctx.createGain();
+        rum.gain.value = 0.5;
+        brown.connect(lp2); lp2.connect(rum); rum.connect(out);
+        lfo(0.085, 0.18, rum.gain, 0.5);
+        pink.start(); brown.start();
+      } else {
+        const pink = loop('pink');
+        const hp = biq('highpass', 180, 0.5);
+        const lp = biq('lowpass', 5200, 0.5);
+        const tone = ctx.createGain();
+        tone.gain.value = 0.85;
+        pink.connect(hp); hp.connect(lp); lp.connect(tone); tone.connect(out);
+        const brown = loop('brown');
+        const lp2 = biq('lowpass', 300, 0.5);
+        const rm = ctx.createGain();
+        rm.gain.value = 0.16;
+        brown.connect(lp2); lp2.connect(rm); rm.connect(out);
+        lfo(0.07, 0.04, tone.gain);
+        pink.start(); brown.start();
+      }
+      built[id] = out;
+      return out;
+    }
+
+    function targetGain(id, vol0to1) {
+      const v = clampNum(vol0to1, 0, 1);
+      const scale = SCALE[id] || 0.5;
+      return Math.pow(v, 1.6) * scale * 1.15;
+    }
+
+    function setChannel(id, on, vol) {
+      if (on) {
+        if (!unlock()) { ok = false; return; }
+        try {
+          const out = build(id);
+          const now = ctx.currentTime;
+          out.gain.cancelScheduledValues(now);
+          out.gain.setTargetAtTime(Math.max(0.0001, targetGain(id, vol)), now, 0.12);
+        } catch (e) {}
+      } else if (ctx && built[id]) {
+        try {
+          const now = ctx.currentTime;
+          built[id].gain.cancelScheduledValues(now);
+          built[id].gain.setTargetAtTime(0.0001, now, 0.08);
+        } catch (e) {}
+      }
+    }
+
+    function chime() {
+      const c = unlock();
+      if (!c || !master) return;
+      try {
+        const now = c.currentTime + 0.04;
+        const notes = [[659.25, 0], [783.99, 0.17], [987.77, 0.34], [1318.51, 0.54]];
+        notes.forEach(function (pair) {
+          const f = pair[0], dt = pair[1];
+          const o = c.createOscillator();
+          o.type = 'sine'; o.frequency.value = f;
+          const o2 = c.createOscillator();
+          o2.type = 'sine'; o2.frequency.value = f * 2.005;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.0001, now + dt);
+          g.gain.linearRampToValueAtTime(0.17, now + dt + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dt + 2.6);
+          const g2 = c.createGain();
+          g2.gain.value = 0.22;
+          o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+          o.start(now + dt); o.stop(now + dt + 2.8);
+          o2.start(now + dt); o2.stop(now + dt + 2.8);
+        });
+      } catch (e) {}
+    }
+
+    return {
+      unlock: unlock,
+      setChannel: setChannel,
+      chime: chime,
+      supported: function () { return ok; },
+      defaults: DEFAULTS
+    };
+  })();
+
+  /* =========================================================
+     5. State
+     ========================================================= */
+  const MODES = {
+    focus25: { kind: 'focus', mins: 25 },
+    deep50: { kind: 'focus', mins: 50 },
+    custom: { kind: 'focus', mins: null },
+    break5: { kind: 'break', mins: 5 }
+  };
+  const CH_IDS = ['rain', 'fire', 'waves', 'noise'];
+  const DIAL_R = 126;
+  const CIRC = 2 * Math.PI * DIAL_R;
+
+  let theme = 'night';
+  let mode = 'focus25';
+  let customMin = 15;
+
+  const T = {
+    durationMs: 25 * 60000,
+    remainingMs: 25 * 60000,
+    running: false,
+    endAt: 0,
+    tickId: null,
+    finishId: null,
+    doneToken: 0
+  };
+
+  function durationFor(m) {
+    const cfg = MODES[m];
+    const mins = (cfg && cfg.mins != null) ? cfg.mins : customMin;
+    return mins * 60000;
+  }
+
+  /* =========================================================
+     6. DOM refs
+     ========================================================= */
+  const el = {
+    body: document.body,
+    heroArt: $('#heroArt'),
+    heroImg: $('#heroImg'),
+    kickerText: $('#kickerText'),
+    themeChip: $('#themeChip'),
+    time: $('#time'),
+    modeLabel: $('#modeLabel'),
+    prog: $('#prog'),
+    knob: $('#knob'),
+    ticks: $('#ticks'),
+    presets: $$('.preset'),
+    customRow: $('#customRow'),
+    customInput: $('#customMin'),
+    cMinus: $('#cMinus'),
+    cPlus: $('#cPlus'),
+    customPresetNum: $('#customPresetNum'),
+    startBtn: $('#startBtn'),
+    resetBtn: $('#resetBtn'),
+    toast: $('#toast'),
+    timerCard: $('#timerCard'),
+    themeGrid: $('#themeGrid'),
+    themeNote: $('#themeNote'),
+    audioNote: $('#audioNote'),
+    statDone: $('#statDone'),
+    statToday: $('#statToday'),
+    statTotal: $('#statTotal'),
+    statTotalUnit: $('#statTotalUnit'),
+    chart: $('#chart'),
+    weekTotal: $('#weekTotal')
+  };
+
+  /* =========================================================
+     7. Toast
+     ========================================================= */
+  let toastTimer = null;
+  function showToast(msg, ms) {
+    if (!msg) return;
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.toast.classList.remove('show');
+    }, ms || 3400);
+  }
+  function hideToast() {
+    if (toastTimer) clearTimeout(toastTimer);
+    el.toast.classList.remove('show');
+  }
+
+  /* =========================================================
+     8. Dial & timer rendering
+     ========================================================= */
+  function buildDialTicks() {
+    const NS = 'http://www.w3.org/2000/svg';
+    for (let i = 0; i < 60; i++) {
+      const major = (i % 5 === 0);
+      const a = (i * 6 - 90) * Math.PI / 180;
+      const r1 = major ? 136 : 140.5;
+      const r2 = 148;
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', (160 + r1 * Math.cos(a)).toFixed(2));
+      line.setAttribute('y1', (160 + r1 * Math.sin(a)).toFixed(2));
+      line.setAttribute('x2', (160 + r2 * Math.cos(a)).toFixed(2));
+      line.setAttribute('y2', (160 + r2 * Math.sin(a)).toFixed(2));
+      line.setAttribute('class', major ? 'tick major' : 'tick');
+      el.ticks.appendChild(line);
+    }
+  }
+
+  function renderTimer() {
+    const total = T.durationMs;
+    const rem = Math.max(0, T.remainingMs);
+    const sec = Math.ceil(rem / 1000);
+    const mm = Math.floor(sec / 60);
+    const ss = sec % 60;
+    const txt = pad2(mm) + ':' + pad2(ss);
+    el.time.textContent = txt;
+    if (txt.length > 5) el.time.classList.add('long'); else el.time.classList.remove('long');
+
+    const prog = (total > 0) ? clampNum(1 - rem / total, 0, 1) : 0;
+    el.prog.style.strokeDasharray = CIRC.toFixed(2) + ' ' + CIRC.toFixed(2);
+    el.prog.style.strokeDashoffset = (CIRC * (1 - prog)).toFixed(2);
+    el.prog.style.opacity = prog > 0.0006 ? '1' : '0';
+
+    if (prog > 0.0006 && prog < 0.9994) {
+      const ang = (-90 + 360 * prog) * Math.PI / 180;
+      el.knob.setAttribute('cx', (160 + DIAL_R * Math.cos(ang)).toFixed(2));
+      el.knob.setAttribute('cy', (160 + DIAL_R * Math.sin(ang)).toFixed(2));
+      el.knob.setAttribute('opacity', '1');
+    } else {
+      el.knob.setAttribute('opacity', '0');
+    }
+  }
+
+  function updateKicker() {
+    const cfg = MODES[mode];
+    el.kickerText.textContent = (cfg && cfg.kind === 'break') ? t('kickerBreak') : t('kickerFocus');
+  }
+
+  function updateModeLabel() {
+    if (!MODES[mode]) return;
+    el.modeLabel.textContent = t('modeLabel.' + mode, { n: customMin });
+  }
+
+  function syncControls() {
+    let label = t('btnStart');
+    if (T.running) label = t('btnPause');
+    else if (T.remainingMs < T.durationMs - 50) label = t('btnResume');
+    el.startBtn.textContent = label;
+    el.startBtn.setAttribute('aria-label', label);
+    el.body.classList.toggle('running', T.running);
+  }
+
+  function syncPresets() {
+    el.presets.forEach(function (b) {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    el.customRow.hidden = (mode !== 'custom');
+    el.customPresetNum.textContent = String(customMin);
+  }
+
+  /* =========================================================
+     9. Timer engine
+     ========================================================= */
+  function clearTick() {
+    if (T.tickId) { clearInterval(T.tickId); T.tickId = null; }
+  }
+  function clearFinish() {
+    if (T.finishId) { clearTimeout(T.finishId); T.finishId = null; }
+  }
+
+  function tick() {
+    if (!T.running) return;
+    T.remainingMs = T.endAt - Date.now();
+    if (T.remainingMs <= 0) {
+      T.remainingMs = 0;
+      completeSession();
+      return;
+    }
+    renderTimer();
+  }
+
+  function completeSession() {
+    clearTick();
+    clearFinish();
+    T.running = false;
+    T.remainingMs = 0;
+    T.doneToken++;
+    const token = T.doneToken;
+    const cfg = MODES[mode];
+    const isBreak = !!(cfg && cfg.kind === 'break');
+    const mins = Math.max(1, Math.round(T.durationMs / 60000));
+
+    el.body.classList.remove('running');
+    renderTimer();
+    syncControls();
+
+    el.timerCard.classList.remove('done');
+    // restart the CSS animation
+    void el.timerCard.offsetWidth;
+    el.timerCard.classList.add('done');
+
+    Sound.chime();
+
+    if (!isBreak) {
+      const c = addRecord(mins);
+      showToast(t('toastFocus', { n: mins, c: c }), 4200);
+      renderLog();
+    } else {
+      showToast(t('toastBreak'), 3600);
+    }
+
+    // after the moment, restore the timer to its full length (stopped)
+    T.finishId = setTimeout(function () {
+      T.finishId = null;
+      if (token !== T.doneToken || T.running) return;
+      T.durationMs = durationFor(mode);
+      T.remainingMs = T.durationMs;
+      el.timerCard.classList.remove('done');
+      updateModeLabel();
+      syncControls();
+      renderTimer();
+    }, 2600);
+  }
+
+  function startTimer() {
+    if (T.running) return;
+    clearFinish();
+    T.doneToken++;
+    if (T.remainingMs <= 0) {
+      T.durationMs = durationFor(mode);
+      T.remainingMs = T.durationMs;
+    }
+    Sound.unlock();
+    T.running = true;
+    T.endAt = Date.now() + T.remainingMs;
+    clearTick();
+    T.tickId = setInterval(tick, 200);
+    syncControls();
+    renderTimer();
+  }
+
+  function pauseTimer() {
+    if (!T.running) return;
+    T.remainingMs = Math.max(0, T.endAt - Date.now());
+    T.running = false;
+    clearTick();
+    syncControls();
+    renderTimer();
+  }
+
+  function resetTimer() {
+    clearTick();
+    clearFinish();
+    T.running = false;
+    T.doneToken++;
+    T.durationMs = durationFor(mode);
+    T.remainingMs = T.durationMs;
+    el.timerCard.classList.remove('done');
+    hideToast();
+    syncControls();
+    updateModeLabel();
+    renderTimer();
+  }
+
+  function setMode(m, save) {
+    if (!MODES[m]) return;
+    clearTick();
+    clearFinish();
+    T.running = false;
+    T.doneToken++;
+    mode = m;
+    T.durationMs = durationFor(mode);
+    T.remainingMs = T.durationMs;
+    el.timerCard.classList.remove('done');
+    hideToast();
+    if (save) STORE.set(K.mode, mode);
+    updateKicker();
+    updateModeLabel();
+    syncPresets();
+    syncControls();
+    renderTimer();
+  }
+
+  function setCustomMin(v, save) {
+    const n = Math.round(Number(v));
+    if (!isFinite(n)) return;
+    customMin = clampNum(n, 1, 180);
+    el.customInput.value = String(customMin);
+    el.customPresetNum.textContent = String(customMin);
+    if (save) STORE.set(K.custom, String(customMin));
+    if (mode === 'custom' && !T.running) {
+      clearFinish();
+      T.durationMs = durationFor('custom');
+      T.remainingMs = T.durationMs;
+      syncControls();
+      renderTimer();
+    }
+    updateModeLabel();
+  }
+
+  /* =========================================================
+     10. Focus log (per-date keys)
+     ========================================================= */
+  function ymd(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function todayStr() { return ymd(new Date()); }
+
+  function getDay(dateStr) {
+    const done = parseInt(STORE.get(K.dayDone(dateStr)) || '0', 10);
+    const minutes = parseInt(STORE.get(K.dayMin(dateStr)) || '0', 10);
+    return {
+      done: isFinite(done) ? done : 0,
+      minutes: isFinite(minutes) ? minutes : 0
+    };
+  }
+
+  function addRecord(mins) {
+    const d = todayStr();
+    const cur = getDay(d);
+    const nextDone = cur.done + 1;
+    const nextMin = cur.minutes + mins;
+    STORE.set(K.dayDone(d), String(nextDone));
+    STORE.set(K.dayMin(d), String(nextMin));
+    return nextDone;
+  }
+
+  function totalMinutes() {
+    let sum = 0;
+    STORE.keys().forEach(function (k) {
+      if (k.indexOf(K.dayPrefix) === 0 && k.slice(-8) === '.minutes') {
+        const v = parseInt(STORE.get(k) || '0', 10);
+        if (isFinite(v) && v > 0) sum += v;
+      }
+    });
+    return sum;
+  }
+
+  function last7Days() {
+    const out = [];
+    const now = new Date();
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      out.push({ date: ymd(d), dow: d.getDay(), isToday: (i === 0) });
+    }
+    return out;
+  }
+
+  function renderLog() {
+    const today = getDay(todayStr());
+    el.statDone.textContent = String(today.done);
+    el.statToday.textContent = String(today.minutes);
+
+    const total = totalMinutes();
+    if (total >= 120) {
+      const h = total / 60;
+      el.statTotal.textContent = (h >= 100 ? String(Math.round(h)) : h.toFixed(1).replace(/\.0$/, ''));
+      el.statTotalUnit.textContent = t('unitHour');
+    } else {
+      el.statTotal.textContent = String(total);
+      el.statTotalUnit.textContent = t('unitMin');
+    }
+
+    const days = last7Days();
+    const vals = days.map(function (d) { return getDay(d.date).minutes; });
+    const max = Math.max.apply(null, [1].concat(vals));
+    let weekSum = 0;
+    el.chart.innerHTML = '';
+    days.forEach(function (d, i) {
+      const v = vals[i];
+      weekSum += v;
+      const col = document.createElement('div');
+      col.className = 'bar-col' + (d.isToday ? ' today' : '');
+
+      const valEl = document.createElement('div');
+      valEl.className = 'bar-val';
+      valEl.textContent = v > 0 ? String(v) : '';
+
+      const bar = document.createElement('div');
+      bar.className = 'bar' + (v > 0 ? ' has' : '') + (d.isToday ? ' today' : '');
+      bar.style.height = Math.max(3, Math.round(84 * v / max)) + 'px';
+      bar.title = d.date + ' · ' + v + ' ' + t('unitMin');
+
+      const dayEl = document.createElement('div');
+      dayEl.className = 'bar-day';
+      dayEl.textContent = I18N[lang].weekdays[d.dow];
+
+      col.appendChild(valEl);
+      col.appendChild(bar);
+      col.appendChild(dayEl);
+      el.chart.appendChild(col);
+    });
+    el.chart.setAttribute('aria-label', t('ariaChart'));
+    el.weekTotal.textContent = t('weekTotal', { n: weekSum });
+  }
+
+  /* =========================================================
+     11. Theme UI
+     ========================================================= */
+  function updateThemeNote() {
+    const th = themeById(theme);
+    el.themeNote.textContent = th.ad ? t('themeNoteAd') : t('themeNote');
+    el.themeChip.textContent = th.name[lang];
+  }
+
+  function renderThemeGrid() {
+    el.themeGrid.innerHTML = '';
+    THEMES.forEach(function (th) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'theme-card' + (th.id === theme ? ' on' : '');
+      b.dataset.theme = th.id;
+      b.setAttribute('aria-pressed', th.id === theme ? 'true' : 'false');
+
+      const thumb = document.createElement('span');
+      thumb.className = 'thumb';
+      const img = document.createElement('img');
+      img.src = th.img;
+      img.alt = '';
+      img.loading = 'lazy';
+      thumb.appendChild(img);
+      b.appendChild(thumb);
+
+      if (th.ad) {
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        const play = document.createElement('span');
+        play.className = 'play';
+        play.textContent = '▶';
+        badge.appendChild(play);
+        badge.appendChild(document.createTextNode(t('badgeAd')));
+        b.appendChild(badge);
+      }
+
+      const meta = document.createElement('span');
+      meta.className = 'meta';
+      const nm = document.createElement('span');
+      nm.className = 't-name';
+      nm.textContent = th.name[lang];
+      const sb = document.createElement('span');
+      sb.className = 't-sub';
+      sb.textContent = th.sub[lang];
+      meta.appendChild(nm);
+      meta.appendChild(sb);
+      b.appendChild(meta);
+
+      b.addEventListener('click', function () { pickTheme(th.id, true); });
+      el.themeGrid.appendChild(b);
+    });
+  }
+
+  function applyThemeVisual(th, animate) {
+    el.body.dataset.theme = th.id;
+    if (animate) {
+      el.heroImg.style.opacity = '0';
+      setTimeout(function () {
+        el.heroImg.src = th.img;
+        if (el.heroImg.complete) {
+          el.heroImg.style.opacity = '1';
+        } else {
+          el.heroImg.onload = function () { el.heroImg.style.opacity = '1'; };
+        }
+      }, 180);
+    } else {
+      el.heroImg.src = th.img;
+      el.heroImg.style.opacity = '1';
+    }
+    $$('.theme-card').forEach(function (c) {
+      const on = c.dataset.theme === th.id;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function pickTheme(id, save) {
+    const th = themeById(id);
+    const changed = theme !== th.id;
+    theme = th.id;
+    applyThemeVisual(th, changed);
+    updateThemeNote();
+    if (save) {
+      STORE.set(K.theme, theme);
+      if (changed && th.ad) showToast(t('adToast'), 3600);
+    }
+  }
+
+  /* =========================================================
+     12. Language
+     ========================================================= */
+  function applyLanguage(l, save) {
+    lang = (l === 'en') ? 'en' : 'ko';
+    document.documentElement.lang = lang;
+    document.title = (lang === 'ko') ? '단비 포커스' : 'Danbi Focus';
+
+    $$('[data-i18n]').forEach(function (node) {
+      node.textContent = t(node.dataset.i18n);
+    });
+
+    $$('.ch').forEach(function (row) {
+      const id = row.dataset.ch;
+      const name = t('channels.' + id);
+      row.querySelector('.ch-name').textContent = name;
+      row.querySelector('.ch-sub').textContent = t('chSub.' + id);
+      row.querySelector('.slider').setAttribute('aria-label', t('volAria', { name: name }));
+      row.querySelector('.toggle').setAttribute('aria-label', t('toggleAria', { name: name }));
+    });
+
+    $$('.lang button').forEach(function (b) {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    renderThemeGrid();
+    updateThemeNote();
+    updateKicker();
+    updateModeLabel();
+    syncPresets();
+    syncControls();
+    renderLog();
+
+    if (!Sound.supported()) el.audioNote.textContent = t('audioUnsupported');
+
+    if (save) STORE.set(K.lang, lang);
+  }
+
+  /* =========================================================
+     13. Noise mixer wiring
+     ========================================================= */
+  function updateSliderUI(slider, v) {
+    slider.style.setProperty('--pct', v + '%');
+  }
+
+  function initMixer() {
+    const supported = Sound.supported();
+    if (!supported) {
+      el.audioNote.hidden = false;
+      el.audioNote.textContent = t('audioUnsupported');
+      $$('.ch .toggle').forEach(function (b) { b.disabled = true; });
+      $$('.ch .slider').forEach(function (s) { s.disabled = true; });
+    }
+    $$('.ch').forEach(function (row) {
+      const id = row.dataset.ch;
+      const btn = row.querySelector('.toggle');
+      const slider = row.querySelector('.slider');
+      const valEl = row.querySelector('.ch-val');
+      const saved = parseInt(STORE.get(K.vol(id)), 10);
+      let vol = isFinite(saved) ? clampNum(saved, 0, 100) : (Sound.defaults[id] != null ? Sound.defaults[id] : parseInt(slider.value, 10));
+      slider.value = String(vol);
+      updateSliderUI(slider, vol);
+      valEl.textContent = String(vol);
+
+      btn.addEventListener('click', function () {
+        if (!Sound.supported()) return;
+        const on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        row.classList.toggle('on', on);
+        Sound.setChannel(id, on, vol / 100);
+        if (on && !Sound.supported()) {
+          btn.setAttribute('aria-pressed', 'false');
+          row.classList.remove('on');
+          el.audioNote.hidden = false;
+          el.audioNote.textContent = t('audioUnsupported');
+        }
+      });
+
+      slider.addEventListener('input', function () {
+        vol = clampNum(parseInt(slider.value, 10) || 0, 0, 100);
+        updateSliderUI(slider, vol);
+        valEl.textContent = String(vol);
+        if (btn.getAttribute('aria-pressed') === 'true') Sound.setChannel(id, true, vol / 100);
+      });
+
+      slider.addEventListener('change', function () {
+        STORE.set(K.vol(id), String(vol));
+      });
+    });
+  }
+
+  /* =========================================================
+     14. Event wiring
+     ========================================================= */
+  function initEvents() {
+    $$('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const next = b.dataset.lang;
+        if (next === lang) return;
+        hideToast();
+        applyLanguage(next, true);
+      });
+    });
+
+    el.startBtn.addEventListener('click', function () {
+      if (T.running) pauseTimer(); else startTimer();
+    });
+    el.resetBtn.addEventListener('click', resetTimer);
+
+    el.presets.forEach(function (b) {
+      b.addEventListener('click', function () { setMode(b.dataset.mode, true); });
+    });
+
+    el.cMinus.addEventListener('click', function () { setCustomMin(customMin - 1, true); });
+    el.cPlus.addEventListener('click', function () { setCustomMin(customMin + 1, true); });
+
+    el.customInput.addEventListener('input', function () {
+      const v = parseInt(el.customInput.value, 10);
+      if (isFinite(v) && v >= 1 && v <= 180) setCustomMin(v, false);
+    });
+    el.customInput.addEventListener('change', function () {
+      const v = parseInt(el.customInput.value, 10);
+      setCustomMin(isFinite(v) ? v : customMin, true);
+    });
+    el.customInput.addEventListener('blur', function () {
+      el.customInput.value = String(customMin);
+    });
+
+    // pause when the tab goes to the background: keep running (timestamp based) —
+    // on return, the next tick catches up; nothing to do here.
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && T.running) tick();
+    });
+  }
+
+  /* =========================================================
+     15. PWA manifest (GitHub Pages copy only — relative fetch, so skipped in mini-app)
+     ========================================================= */
+  function initPwa() {
+    try {
+      if (/^https?:$/.test(location.protocol) && /\/danbi-focus(\/|$)/.test(location.pathname)) {
+        const m = document.createElement('link');
+        m.rel = 'manifest'; m.href = 'manifest.json';
+        document.head.appendChild(m);
+        const i = document.createElement('link');
+        i.rel = 'apple-touch-icon'; i.href = 'icon-192.png';
+        document.head.appendChild(i);
+      }
+    } catch (e) {}
+  }
+
+  /* =========================================================
+     16. Init — reads saved values only (no writes at load)
+     ========================================================= */
+  function init() {
+    const savedLang = STORE.get(K.lang);
+    lang = (savedLang === 'en') ? 'en' : 'ko';
+
+    const savedTheme = STORE.get(K.theme);
+    if (savedTheme && THEMES.some(function (x) { return x.id === savedTheme; })) theme = savedTheme;
+
+    const savedMode = STORE.get(K.mode);
+    if (savedMode && MODES[savedMode]) mode = savedMode;
+
+    const savedCustom = parseInt(STORE.get(K.custom), 10);
+    if (isFinite(savedCustom)) customMin = clampNum(savedCustom, 1, 180);
+
+    T.durationMs = durationFor(mode);
+    T.remainingMs = T.durationMs;
+
+    buildDialTicks();
+    applyThemeVisual(themeById(theme), false);
+    initMixer();
+    initEvents();
+    applyLanguage(lang, false);
+    initPwa();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
