@@ -669,7 +669,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   padding: 10px; display: flex; flex-direction: column; gap: 8px; box-shadow: 2px 2px 0 var(--shadow);
 }
 .af-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
-.af-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 120px; }
+.af-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.af-row .af-field { flex: 1 1 120px; }
 .af-field > span {
   font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10.5px; font-weight: 700;
   letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
@@ -683,6 +684,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 .af-field.af-target { flex: 0 0 80px; }
 .af-tags { display: flex; flex-wrap: wrap; gap: 5px; flex: 1 1 auto; }
 .af-tags .tag-chip { font-size: 11.5px; padding: 3px 8px 2px; }
+#afAdd { margin-left: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
