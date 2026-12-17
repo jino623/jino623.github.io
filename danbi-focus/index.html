@@ -817,7 +817,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
             <span class="streak">
               <span class="streak-mark" aria-hidden="true">◈</span>
               <span data-i18n="streakLabel">연속 집중</span>
-              <b id="streakNum">0</b><span data-i18n="streakUnit">일</span>
+              <b id="streakNum">0</b><span id="streakUnit" data-i18n="streakUnit">일</span>
             </span>
             <span class="hint" data-i18n="goalHint">15분 단위로 조절</span>
           </div>
@@ -1014,7 +1014,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       unitCount: '회', unitMin: '분', unitHour: '시간', countTimes: '{n}회',
       goalTitle: '오늘 목표', goalHint: '15분 단위로 조절', goalSub: '{cur} / {goal}분',
       goalBarAria: '오늘 목표 {p}퍼센트, {cur}분 중 {goal}분',
-      streakLabel: '연속 집중', streakUnit: '일',
+      streakLabel: '연속 집중', streakUnit: '일', streakUnitOne: '일', streakUnitMany: '일',
+      dayTabsAria: '요일 선택', presetsAria: '타이머 프리셋',
       tagLabel: '집중 태그', tagHint: '통계에 태그별로 쌓여요',
       tags: { study: '공부', work: '업무', read: '독서', code: '코딩', etc: '기타' },
       tagUntagged: '미분류', tagRatioTitle: '태그별 집중 비율',
@@ -1071,7 +1072,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       unitCount: '', unitMin: 'min', unitHour: 'hr', countTimes: '{n}×',
       goalTitle: 'Today’s goal', goalHint: 'steps of 15 min', goalSub: '{cur} / {goal} min',
       goalBarAria: 'Today’s goal {p} percent, {cur} of {goal} minutes',
-      streakLabel: 'Streak', streakUnit: 'days',
+      streakLabel: 'Streak', streakUnit: 'days', streakUnitOne: 'day', streakUnitMany: 'days',
+      dayTabsAria: 'Choose a day', presetsAria: 'Timer presets',
       tagLabel: 'Focus tag', tagHint: 'tracked by tag in your stats',
       tags: { study: 'Study', work: 'Work', read: 'Reading', code: 'Coding', etc: 'Other' },
       tagUntagged: 'Untagged', tagRatioTitle: 'Focus by tag',
@@ -1493,6 +1495,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     goalMinus: $('#goalMinus'),
     goalPlus: $('#goalPlus'),
     streakNum: $('#streakNum'),
+    streakUnit: $('#streakUnit'),
     statToday: $('#statToday'),
     statWeek: $('#statWeek'),
     statTotal: $('#statTotal'),
@@ -2034,6 +2037,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     el.statTotalCount.textContent = t('countTimes', { n: totalSessions() });
 
     el.streakNum.textContent = String(streakDays());
+    el.streakUnit.textContent = t(streakDays() === 1 ? 'streakUnitOne' : 'streakUnitMany');
     renderGoal();
     renderChart();
     renderTagRatio();
@@ -2282,6 +2286,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     el.weekRateBar.setAttribute('aria-label', t('weekRateAria', { p: pct }));
 
     el.dayTabs.innerHTML = '';
+    el.dayTabs.setAttribute('aria-label', t('dayTabsAria'));
     for (let i = 0; i < 7; i++) {
       const cnt = items.filter(function (it) { return it.day === i; }).length;
       const b = document.createElement('button');
@@ -2561,6 +2566,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     updateModeLabel();
     syncPresets();
     syncControls();
+    var presetGroup = $('.presets');
+    if (presetGroup) presetGroup.setAttribute('aria-label', t('presetsAria'));
     renderTagChips();
     renderStats();
     renderPlanner();
