@@ -4,64 +4,243 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4ecdc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="metaThemeColor" content="#111622">
 <title>단비 포커스</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23f4ecdc'/%3E%3Ccircle cx='20' cy='20' r='15' fill='none' stroke='%23e2603a' stroke-width='3'/%3E%3Cpath d='M20 9c0 0-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z' fill='%232f6f6a'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
-   단비 포커스 (Danbi Focus) — risograph studio timer
+   단비 포커스 (Danbi Focus) — themed studio timer
+   Every theme repaints the whole app: surfaces, ink, hairlines,
+   accents, corner radii, shadows, dial and tag palette.
+   [data-theme] always wins; the OS colour scheme changes nothing.
    ============================================================ */
-:root {
-  color-scheme: light dark;
-  --paper: #f4ecdc;
-  --paper-2: #fbf6ea;
-  --paper-3: #e9dcc5;
-  --ink: #1e1a15;
-  --ink-2: #625847;
-  --ink-3: #93866f;
-  --rule: #d5c5a8;
-  --rule-2: #e3d7c0;
-  --shadow: rgba(30, 26, 21, 0.18);
-  --on-accent: #fbf6ea;
-  --art-wash-a: rgba(251, 246, 234, 0.14);
-  --art-wash-b: rgba(251, 246, 234, 0.97);
-  --ch-bg: rgba(30, 26, 21, 0.045);
-  --grain: .055;
-  --grain-blend: multiply;
-  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #14110d;
-    --paper-2: #1d1914;
-    --paper-3: #28221a;
-    --ink: #f2e9d7;
-    --ink-2: #b3a58d;
-    --ink-3: #7c7160;
-    --rule: #3a3227;
-    --rule-2: #2c261e;
-    --shadow: rgba(0, 0, 0, 0.55);
-    --on-accent: #14110d;
-    --art-wash-a: rgba(29, 25, 20, 0.24);
-    --art-wash-b: rgba(29, 25, 20, 0.98);
-    --ch-bg: rgba(242, 233, 215, 0.06);
-    --grain: .07;
-    --grain-blend: screen;
-    --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+
+/* ---------- night (default) — midnight dark studio ---------- */
+:root,
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --paper: #111622;
+  --paper-2: #1a2133;
+  --paper-3: #232c40;
+  --ink: #eef1f6;
+  --ink-2: #b3bfd1;
+  --ink-3: #93a1b5;
+  --line: #2b3448;
+  --line-3: #7f8da3;
+  --rule: #2b3448;
+  --rule-2: #232b3d;
+  --bw: 1px;
+  --accent: #ff8a6b;
+  --accent-2: #5ad3e8;
+  --on-accent: #0b1020;
+  --primary-bg: #eef1f6;
+  --primary-ink: #111622;
+  --shadow: rgba(0, 0, 0, .55);
+  --sh-0: 0 1px 2px rgba(0, 0, 0, .45);
+  --sh-1: 0 2px 5px rgba(0, 0, 0, .45);
+  --sh-2: 0 6px 16px rgba(0, 0, 0, .5);
+  --sh-3: 0 14px 34px rgba(0, 0, 0, .55);
+  --sh-hair: 0 1px 3px rgba(0, 0, 0, .5);
+  --sh-accent: 0 0 0 1px rgba(90, 211, 232, .45);
+  --r-xs: 4px; --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-pill: 8px;
+  --art-wash-a: rgba(17, 22, 34, .10);
+  --art-wash-b: rgba(26, 33, 51, .96);
+  --ch-bg: rgba(90, 211, 232, .07);
+  --kicker-bg: rgba(26, 33, 51, .82);
+  --dial-bg: #151d2c;
+  --dial-edge: #2f3a52;
+  --dial-track: #29334a;
+  --thumb-bg: #eef1f6;
+  --thumb-edge: #0b1020;
+  --grain: .04;
+  --grain-blend: screen;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tag-study: #5ad3e8;
+  --tag-work: #93b4ea;
+  --tag-read: #ffc46b;
+  --tag-code: #ff8a6b;
+  --tag-etc: #a3b0c2;
 }
 
-/* ---------- theme accents ---------- */
-body[data-theme="night"] { --accent: #33568f; --accent-2: #e2603a; }
-body[data-theme="cat"]   { --accent: #b1562f; --accent-2: #2f6f6a; }
-body[data-theme="cafe"]  { --accent: #c84e32; --accent-2: #2f6f6a; }
-body[data-theme="books"] { --accent: #3b6e4c; --accent-2: #c4872b; }
-@media (prefers-color-scheme: dark) {
-  body[data-theme="night"] { --accent: #93b4ea; --accent-2: #ff8a63; }
-  body[data-theme="cat"]   { --accent: #ef9a74; --accent-2: #7cc3bd; }
-  body[data-theme="cafe"]  { --accent: #ff927a; --accent-2: #7cc3bd; }
-  body[data-theme="books"] { --accent: #90cfa2; --accent-2: #e8b766; }
+/* ---------- cat — warm paper minimal ---------- */
+:root[data-theme="cat"] {
+  color-scheme: light;
+  --paper: #f5efe6;
+  --paper-2: #fcf9f3;
+  --paper-3: #ece2d2;
+  --ink: #33261c;
+  --ink-2: #6a5747;
+  --ink-3: #857260;
+  --line: #57412f;
+  --line-3: #a2907a;
+  --rule: #e0d2be;
+  --rule-2: #eadfce;
+  --bw: 1.5px;
+  --accent: #b0512c;
+  --accent-2: #47745f;
+  --on-accent: #fdf9f3;
+  --primary-bg: #3a2b20;
+  --primary-ink: #fcf9f3;
+  --shadow: rgba(64, 45, 30, .14);
+  --sh-0: 0 1px 2px var(--shadow);
+  --sh-1: 0 2px 6px var(--shadow);
+  --sh-2: 0 6px 16px var(--shadow);
+  --sh-3: 0 10px 26px var(--shadow);
+  --sh-hair: 0 1px 2px var(--shadow);
+  --sh-accent: 0 0 0 1px rgba(71, 116, 95, .45);
+  --r-xs: 6px; --r-sm: 9px; --r-md: 14px; --r-lg: 20px; --r-pill: 99px;
+  --art-wash-a: rgba(252, 249, 243, .10);
+  --art-wash-b: rgba(252, 249, 243, .97);
+  --ch-bg: rgba(176, 81, 44, .06);
+  --kicker-bg: rgba(252, 249, 243, .84);
+  --dial-bg: #fdfaf4;
+  --dial-edge: #57412f;
+  --dial-track: #e3d5c1;
+  --thumb-bg: var(--paper-2);
+  --thumb-edge: var(--ink);
+  --grain: .05;
+  --grain-blend: multiply;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tag-study: #47745f;
+  --tag-work: #6a5a86;
+  --tag-read: #946818;
+  --tag-code: #b1562f;
+  --tag-etc: #75674f;
+}
+
+/* ---------- cafe — espresso & kraft paper ---------- */
+:root[data-theme="cafe"] {
+  color-scheme: light;
+  --paper: #efe4d4;
+  --paper-2: #faf3e8;
+  --paper-3: #e4d5bf;
+  --ink: #2c1d14;
+  --ink-2: #6b5241;
+  --ink-3: #7d6952;
+  --line: #3b281b;
+  --line-3: #98866e;
+  --rule: #d8c6ab;
+  --rule-2: #e6d8c3;
+  --bw: 1.5px;
+  --accent: #9c5a2e;
+  --accent-2: #626c3a;
+  --on-accent: #fbf5ea;
+  --primary-bg: #2c1d14;
+  --primary-ink: #faf3e8;
+  --shadow: rgba(60, 38, 20, .2);
+  --sh-0: 1.5px 1.5px 0 var(--shadow);
+  --sh-1: 2px 2px 0 var(--shadow);
+  --sh-2: 4px 4px 0 var(--shadow);
+  --sh-3: 6px 6px 0 var(--shadow);
+  --sh-hair: 1px 1px 0 var(--shadow);
+  --sh-accent: 2px 2px 0 rgba(98, 108, 58, .45);
+  --r-xs: 5px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 99px;
+  --art-wash-a: rgba(250, 243, 232, .10);
+  --art-wash-b: rgba(250, 243, 232, .97);
+  --ch-bg: rgba(156, 90, 46, .07);
+  --kicker-bg: rgba(250, 243, 232, .84);
+  --dial-bg: #fbf5ea;
+  --dial-edge: #3b281b;
+  --dial-track: #e0cfb6;
+  --thumb-bg: var(--paper-2);
+  --thumb-edge: var(--ink);
+  --grain: .06;
+  --grain-blend: multiply;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tag-study: #626c3a;
+  --tag-work: #7b4a2d;
+  --tag-read: #94661a;
+  --tag-code: #8a5136;
+  --tag-etc: #77674f;
+}
+
+/* ---------- books — botanical library sage ---------- */
+:root[data-theme="books"],
+:root[data-theme="bookshelf"] {
+  color-scheme: light;
+  --paper: #e8ede7;
+  --paper-2: #f8faf7;
+  --paper-3: #dce4db;
+  --ink: #1b2a22;
+  --ink-2: #4b6156;
+  --ink-3: #63786b;
+  --line: #1b2a22;
+  --line-3: #6f8478;
+  --rule: #c8d2c7;
+  --rule-2: #d6ded4;
+  --bw: 2px;
+  --accent: #92641a;
+  --accent-2: #2f6a4a;
+  --on-accent: #f8faf7;
+  --primary-bg: #1f3a2c;
+  --primary-ink: #f8faf7;
+  --shadow: rgba(24, 45, 34, .2);
+  --sh-0: 2px 2px 0 var(--shadow);
+  --sh-1: 3px 3px 0 var(--shadow);
+  --sh-2: 4px 4px 0 var(--shadow);
+  --sh-3: 6px 6px 0 var(--shadow);
+  --sh-hair: 1px 1px 0 var(--shadow);
+  --sh-accent: 3px 3px 0 rgba(47, 106, 74, .35);
+  --r-xs: 3px; --r-sm: 4px; --r-md: 8px; --r-lg: 14px; --r-pill: 6px;
+  --art-wash-a: rgba(248, 250, 247, .10);
+  --art-wash-b: rgba(248, 250, 247, .97);
+  --ch-bg: rgba(47, 106, 74, .07);
+  --kicker-bg: rgba(248, 250, 247, .86);
+  --dial-bg: #fbfcf9;
+  --dial-edge: #1b2a22;
+  --dial-track: #d6ded4;
+  --thumb-bg: var(--paper-2);
+  --thumb-edge: var(--ink);
+  --grain: .05;
+  --grain-blend: multiply;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tag-study: #2f6a4a;
+  --tag-work: #3f6478;
+  --tag-read: #96661a;
+  --tag-code: #8a5a2e;
+  --tag-etc: #5b6f64;
+}
+
+/* ---------- per-theme details (dial, glass chips) ---------- */
+:root[data-theme="night"] .dial-disc {
+  background: radial-gradient(circle at 50% 36%, #1b2436 0%, #131a28 72%);
+  box-shadow: inset 0 0 0 1px rgba(90, 211, 232, .14), 0 16px 36px rgba(0, 0, 0, .55);
+  border-color: var(--dial-edge);
+}
+:root[data-theme="night"] .kicker,
+:root[data-theme="night"] .theme-chip { backdrop-filter: blur(7px); }
+:root[data-theme="night"] .print { background-image: linear-gradient(180deg, rgba(255, 255, 255, .022), transparent 42%); }
+
+:root[data-theme="cat"] .dial-disc {
+  box-shadow: inset 0 0 0 5px rgba(176, 81, 44, .05), var(--sh-2);
+}
+:root[data-theme="cat"] .print { border-color: var(--line-3); }
+
+:root[data-theme="cafe"] .dial-disc {
+  box-shadow: inset 0 0 0 6px var(--paper-3), var(--sh-2);
+}
+:root[data-theme="cafe"] .print { background-image: linear-gradient(180deg, rgba(148, 104, 24, .05), transparent 30%); }
+
+:root[data-theme="books"] .dial-disc {
+  box-shadow: inset 0 0 0 1px var(--rule), var(--sh-2);
+}
+:root[data-theme="books"] .panel-head h2 { letter-spacing: .01em; }
+:root[data-theme="books"] .print { border-color: var(--ink); }
+
+/* ---------- smooth repaint on theme switch ---------- */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease,
+              box-shadow .3s ease, fill .3s ease, stroke .3s ease;
+}
+body, .print, .btn, .preset, .stat, .goal, .ch, .tab, .tag-chip, .day-tab, .mc-cell,
+.mc-nav, .mc-today, .kicker, .theme-chip, .theme-card, .dial-disc, .month-cal,
+.sched-item, .sched-play, .add-toggle, .add-form, .af-field input, .goal-input,
+.custom-row input[type="number"], .step, .lap-list, .tr-bar, .week-rate-bar,
+.toggle, .toggle::after, .brand-mark circle, .brand-mark path {
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -109,8 +288,8 @@ button:focus-visible, input:focus-visible {
   text-transform: uppercase; margin-top: 2px; white-space: nowrap;
 }
 .lang {
-  display: flex; border: 1.5px solid var(--ink); border-radius: 99px; overflow: hidden;
-  background: var(--paper-2); flex: none; box-shadow: 2px 2px 0 var(--shadow);
+  display: flex; border: var(--bw) solid var(--line); border-radius: var(--r-pill); overflow: hidden;
+  background: var(--paper-2); flex: none; box-shadow: var(--sh-1);
 }
 .lang button {
   appearance: none; border: 0; background: transparent; color: var(--ink-2);
@@ -153,8 +332,8 @@ button:focus-visible, input:focus-visible {
   .tabbar { display: flex; flex: none; gap: 4px; padding: 0 10px 9px; }
   .tab {
     flex: 1 1 0; min-width: 0; appearance: none; cursor: pointer;
-    border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper-2);
-    color: var(--ink-2); padding: 6px 3px 5px; box-shadow: 2px 2px 0 var(--shadow);
+    border: var(--bw) solid var(--line); border-radius: var(--r-sm); background: var(--paper-2);
+    color: var(--ink-2); padding: 6px 3px 5px; box-shadow: var(--sh-1);
     display: flex; flex-direction: column; align-items: center; gap: 2px;
     font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: 11px;
     line-height: 1.15; letter-spacing: -.01em; overflow: hidden;
@@ -195,16 +374,16 @@ button:focus-visible, input:focus-visible {
   .toast.show {
     position: fixed; z-index: 60;
     left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
-    margin: 0; box-shadow: 3px 3px 0 var(--shadow);
+    margin: 0; box-shadow: var(--sh-2);
   }
 }
 
 .print {
   position: relative;
   background: var(--paper-2);
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: 5px 5px 0 var(--shadow);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-3);
 }
 
 /* ---------- timer card ---------- */
@@ -228,7 +407,7 @@ button:focus-visible, input:focus-visible {
   display: inline-flex; align-items: center; gap: 6px;
   font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px;
   letter-spacing: .18em; text-transform: uppercase;
-  background: var(--paper-2); border: 1px solid var(--ink); border-radius: 2px;
+  background: var(--kicker-bg); border: var(--bw) solid var(--line); border-radius: var(--r-xs);
   padding: 3px 8px 2px; line-height: 1.3;
 }
 .kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); transition: background .2s; }
@@ -236,8 +415,8 @@ body.running .kicker .dot { animation: pulse 1.15s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55); opacity: .45; } }
 .theme-chip {
   font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 600; font-size: 12px;
-  letter-spacing: .04em; background: var(--paper-2); border: 1px solid var(--ink);
-  border-radius: 99px; padding: 3px 10px 2px; line-height: 1.3; white-space: nowrap;
+  letter-spacing: .04em; background: var(--kicker-bg); border: var(--bw) solid var(--line);
+  border-radius: var(--r-pill); padding: 3px 10px 2px; line-height: 1.3; white-space: nowrap;
   max-width: 55%; overflow: hidden; text-overflow: ellipsis;
 }
 
@@ -247,15 +426,15 @@ body.running .kicker .dot { animation: pulse 1.15s ease-in-out infinite; }
 }
 .dial-disc {
   position: absolute; inset: 3.5%; border-radius: 50%;
-  background: var(--paper-2); border: 1.5px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--shadow);
+  background: var(--dial-bg); border: var(--bw) solid var(--dial-edge);
+  box-shadow: var(--sh-2);
 }
 svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .dial .tick { stroke: var(--ink); stroke-width: 1; stroke-opacity: .26; }
 .dial .tick.major { stroke-width: 1.8; stroke-opacity: .66; }
-.dial .track { fill: none; stroke: var(--rule); stroke-width: 5; }
+.dial .track { fill: none; stroke: var(--dial-track); stroke-width: 5; }
 .dial .prog { fill: none; stroke: var(--accent-2); stroke-width: 5; stroke-linecap: round; opacity: 0; }
-.dial .knob { fill: var(--accent-2); stroke: var(--paper-2); stroke-width: 2.5; }
+.dial .knob { fill: var(--accent-2); stroke: var(--dial-bg); stroke-width: 2.5; }
 .time-box { position: relative; z-index: 2; text-align: center; padding-bottom: 2px; }
 .time {
   font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, monospace;
@@ -276,13 +455,13 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
 .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
 .preset {
-  appearance: none; border: 1.5px solid var(--ink); background: var(--paper-2); color: var(--ink);
-  border-radius: 4px; padding: 8px 3px 7px; cursor: pointer;
+  appearance: none; border: var(--bw) solid var(--line); background: var(--paper-2); color: var(--ink);
+  border-radius: var(--r-xs); padding: 8px 3px 7px; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; gap: 1px;
-  box-shadow: 2px 2px 0 var(--shadow); transition: transform .08s ease, box-shadow .08s ease;
+  box-shadow: var(--sh-1); transition: transform .08s ease, box-shadow .08s ease;
   min-width: 0;
 }
-.preset:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+.preset:active { transform: translate(1px, 1px); box-shadow: var(--sh-hair); }
 .p-num {
   font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600;
   font-size: 16px; line-height: 1.15; font-variant-numeric: tabular-nums;
@@ -300,17 +479,17 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   margin-top: 10px; flex-wrap: wrap;
 }
 .step {
-  width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink);
+  width: 34px; height: 34px; border-radius: 50%; border: var(--bw) solid var(--line);
   background: var(--paper-2); color: var(--ink); font-size: 19px; line-height: 1;
-  cursor: pointer; box-shadow: 2px 2px 0 var(--shadow); padding: 0 0 2px;
+  cursor: pointer; box-shadow: var(--sh-1); padding: 0 0 2px;
   font-family: 'JetBrains Mono', monospace;
 }
-.step:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+.step:active { transform: translate(1px, 1px); box-shadow: var(--sh-hair); }
 .custom-row label { display: inline-flex; align-items: center; gap: 5px; }
 .custom-row input[type="number"] {
   width: 62px; text-align: center;
   font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 600;
-  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-2);
+  border: var(--bw) solid var(--line); border-radius: var(--r-xs); background: var(--paper-2);
   color: var(--ink); padding: 5px 4px; -moz-appearance: textfield; appearance: textfield;
 }
 .custom-row input[type="number"]::-webkit-outer-spin-button,
@@ -320,20 +499,20 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
 .controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
 .btn {
-  appearance: none; border: 1.5px solid var(--ink); border-radius: 99px;
+  appearance: none; border: var(--bw) solid var(--line); border-radius: var(--r-pill);
   font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: 16px;
   padding: 12px 18px; cursor: pointer; letter-spacing: .02em; line-height: 1.2;
   transition: transform .08s ease, box-shadow .08s ease;
 }
-.btn.primary { background: var(--ink); color: var(--paper-2); box-shadow: 3px 3px 0 var(--shadow); }
-.btn.primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
-.btn.ghost { background: var(--paper-2); color: var(--ink); box-shadow: 3px 3px 0 var(--shadow); min-width: 84px; }
-.btn.ghost:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn.primary { background: var(--primary-bg); color: var(--primary-ink); box-shadow: var(--sh-2); }
+.btn.primary:active { transform: translate(2px, 2px); box-shadow: var(--sh-hair); }
+.btn.ghost { background: var(--paper-2); color: var(--ink); box-shadow: var(--sh-2); min-width: 84px; }
+.btn.ghost:active { transform: translate(2px, 2px); box-shadow: var(--sh-hair); }
 
 .toast {
   margin-top: 0; max-height: 0; opacity: 0; overflow: hidden;
   font-size: 13px; font-weight: 600; color: var(--ink); text-align: center;
-  background: var(--paper-3); border: 0 solid var(--ink); border-radius: 4px;
+  background: var(--paper-3); border: 0 solid var(--ink); border-radius: var(--r-xs);
   padding: 0 10px; transition: max-height .25s ease, opacity .25s ease, padding .25s ease, margin .25s ease;
 }
 .toast.show { max-height: 84px; opacity: 1; padding: 8px 10px; margin-top: 10px; border-width: 1px; }
@@ -358,14 +537,14 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 @media (min-width: 560px) { .theme-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .theme-card {
   position: relative; appearance: none; text-align: left; cursor: pointer;
-  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-2);
+  border: var(--bw) solid var(--line); border-radius: var(--r-xs); background: var(--paper-2);
   padding: 0; overflow: hidden; display: flex; flex-direction: column;
-  box-shadow: 2px 2px 0 var(--shadow); transition: transform .1s ease; min-width: 0;
+  box-shadow: var(--sh-1); transition: transform .1s ease; min-width: 0;
 }
 .theme-card:active { transform: translate(1px, 1px); }
 .theme-card .thumb {
   display: block; aspect-ratio: 4 / 3; overflow: hidden;
-  border-bottom: 1.5px solid var(--ink); background: var(--paper-3);
+  border-bottom: var(--bw) solid var(--line); background: var(--paper-3);
 }
 .theme-card .thumb img {
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%;
@@ -386,14 +565,14 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   content: "✓"; position: absolute; top: 5px; right: 5px; width: 21px; height: 21px;
   border-radius: 50%; background: var(--accent-2); color: var(--on-accent);
   display: grid; place-items: center; font-size: 11px; font-weight: 800;
-  border: 1.5px solid var(--ink); line-height: 1;
+  border: var(--bw) solid var(--line); line-height: 1;
 }
 .badge {
   position: absolute; top: 6px; left: 6px; max-width: calc(100% - 34px);
   font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 700;
   font-size: 10.5px; letter-spacing: .04em; line-height: 1.3;
-  background: var(--ink); color: var(--paper-2); border: 1px solid var(--ink);
-  border-radius: 99px; padding: 2px 7px 1px;
+  background: var(--ink); color: var(--paper-2); border: var(--bw) solid var(--line);
+  border-radius: var(--r-pill); padding: 2px 7px 1px;
   display: inline-flex; align-items: center; gap: 3px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -408,13 +587,13 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 .ch {
   display: grid; grid-template-columns: 42px minmax(0, 1fr) auto;
   grid-template-rows: auto auto; column-gap: 10px; row-gap: 1px; align-items: center;
-  padding: 9px 10px; border: 1.5px solid var(--rule); border-radius: 5px;
+  padding: 9px 10px; border: 1.5px solid var(--rule); border-radius: var(--r-sm);
   background: var(--paper-2); transition: border-color .2s ease, background .2s ease;
 }
 .ch.on { border-color: var(--ink); background: var(--ch-bg); }
 .ch-ico {
   grid-row: 1 / span 2; width: 42px; height: 42px; border-radius: 50%;
-  border: 1.5px solid var(--ink); background: var(--paper-2); color: var(--ink);
+  border: var(--bw) solid var(--line); background: var(--paper-2); color: var(--ink);
   display: grid; place-items: center; transition: background .2s ease, color .2s ease;
 }
 .ch.on .ch-ico { background: var(--accent-2); color: var(--on-accent); }
@@ -433,7 +612,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 }
 .toggle {
   grid-column: 3; grid-row: 1 / span 2; position: relative; width: 46px; height: 27px;
-  border-radius: 99px; border: 1.5px solid var(--ink); background: var(--paper-3);
+  border-radius: var(--r-pill); border: var(--bw) solid var(--line); background: var(--paper-3);
   cursor: pointer; padding: 0; appearance: none; transition: background .2s ease; flex: none;
 }
 .toggle::after {
@@ -451,33 +630,33 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   touch-action: pan-y;
 }
 .slider::-webkit-slider-runnable-track {
-  height: 8px; border-radius: 99px; border: 1px solid var(--ink);
+  height: 8px; border-radius: var(--r-pill); border: var(--bw) solid var(--line);
   background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct), var(--paper-3) var(--pct), var(--paper-3) 100%);
 }
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none; width: 17px; height: 17px; border-radius: 50%;
-  background: var(--paper-2); border: 1.5px solid var(--ink); margin-top: -5.5px;
-  box-shadow: 1px 1px 0 var(--shadow);
+  background: var(--thumb-bg); border: var(--bw) solid var(--thumb-edge); margin-top: -5.5px;
+  box-shadow: var(--sh-hair);
 }
 .slider::-moz-range-track {
-  height: 8px; border-radius: 99px; border: 1px solid var(--ink); background: var(--paper-3);
+  height: 8px; border-radius: var(--r-pill); border: var(--bw) solid var(--line); background: var(--paper-3);
 }
-.slider::-moz-range-progress { height: 8px; border-radius: 99px; background: var(--accent); }
+.slider::-moz-range-progress { height: 8px; border-radius: var(--r-pill); background: var(--accent); }
 .slider::-moz-range-thumb {
-  width: 15px; height: 15px; border-radius: 50%; background: var(--paper-2);
-  border: 1.5px solid var(--ink); box-shadow: 1px 1px 0 var(--shadow);
+  width: 15px; height: 15px; border-radius: 50%; background: var(--thumb-bg);
+  border: var(--bw) solid var(--thumb-edge); box-shadow: var(--sh-hair);
 }
 .slider:disabled { opacity: .4; cursor: not-allowed; }
 .audio-note {
   margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2);
-  background: var(--paper-3); border: 1px dashed var(--ink-3); padding: 8px 10px; border-radius: 4px;
+  background: var(--paper-3); border: 1px dashed var(--ink-3); padding: 8px 10px; border-radius: var(--r-xs);
 }
 
 /* ---------- focus log ---------- */
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
 .stat {
-  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-2);
-  padding: 9px 6px 8px; box-shadow: 2px 2px 0 var(--shadow); text-align: center; min-width: 0;
+  border: var(--bw) solid var(--line); border-radius: var(--r-xs); background: var(--paper-2);
+  padding: 9px 6px 8px; box-shadow: var(--sh-1); text-align: center; min-width: 0;
 }
 .stat-num {
   font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif; font-weight: 700;
@@ -533,23 +712,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   .foot { display: none; }
 }
 
-/* ---------- focus tags ---------- */
-:root {
-  --tag-study: #2f6f6a;
-  --tag-work: #33568f;
-  --tag-read: #c4872b;
-  --tag-code: #b1562f;
-  --tag-etc: #8b7f6a;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --tag-study: #7cc3bd;
-    --tag-work: #93b4ea;
-    --tag-read: #e8b766;
-    --tag-code: #ef9a74;
-    --tag-etc: #a99a82;
-  }
-}
+/* ---------- focus tags (palette comes from the theme) ---------- */
 .tag-block { margin-top: 12px; }
 .tag-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .tag-label {
@@ -559,15 +722,15 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
 .tag-chip {
   appearance: none; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
-  border: 1.5px solid var(--ink); border-radius: 99px; background: var(--paper-2);
+  border: var(--bw) solid var(--line); border-radius: var(--r-pill); background: var(--paper-2);
   color: var(--ink); padding: 4px 8px 3px; font-family: 'Pretendard', sans-serif;
   font-size: 12.5px; font-weight: 700; line-height: 1.3; white-space: nowrap;
-  box-shadow: 1.5px 1.5px 0 var(--shadow);
+  box-shadow: var(--sh-0);
   transition: transform .08s ease, box-shadow .08s ease, background .16s ease, color .16s ease;
 }
 .tag-chip .dot {
   width: 8px; height: 8px; border-radius: 50%; background: var(--tc, var(--ink-3));
-  border: 1px solid var(--ink); flex: none;
+  border: var(--bw) solid var(--line); flex: none;
 }
 .tag-chip:active { transform: translate(1px, 1px); box-shadow: none; }
 .tag-chip.on { background: var(--tc, var(--ink)); color: var(--on-accent); }
@@ -585,7 +748,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 .btn.dim { opacity: .5; }
 .lap-list {
   list-style: none; margin: 10px 0 0; padding: 8px 0 0;
-  border-top: 1.5px dashed var(--rule); max-height: 138px; overflow-y: auto;
+  border-top: var(--bw) dashed var(--rule); max-height: 138px; overflow-y: auto;
   display: flex; flex-direction: column; gap: 2px; -webkit-overflow-scrolling: touch;
 }
 .lap-row {
@@ -598,8 +761,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
 /* ---------- goal / streak ---------- */
 .goal {
-  border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper-2);
-  padding: 10px 11px 11px; box-shadow: 2px 2px 0 var(--shadow); margin-bottom: 11px;
+  border: var(--bw) solid var(--line); border-radius: var(--r-sm); background: var(--paper-2);
+  padding: 10px 11px 11px; box-shadow: var(--sh-1); margin-bottom: 11px;
 }
 .goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .goal-kicker {
@@ -607,10 +770,10 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2);
 }
 .goal-steppers { display: flex; align-items: center; gap: 4px; flex: none; }
-.step.sm { width: 25px; height: 25px; font-size: 15px; box-shadow: 1.5px 1.5px 0 var(--shadow); }
+.step.sm { width: 25px; height: 25px; font-size: 15px; box-shadow: var(--sh-0); }
 .goal-input {
   width: 56px; text-align: center; font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 14px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 4px;
+  font-size: 14px; font-weight: 600; border: var(--bw) solid var(--line); border-radius: var(--r-xs);
   background: var(--paper-2); color: var(--ink); padding: 3px 2px;
   -moz-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums;
 }
@@ -626,7 +789,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   letter-spacing: .04em; color: var(--ink-2); white-space: nowrap;
 }
 .goal-bar {
-  height: 12px; border: 1.5px solid var(--ink); border-radius: 99px;
+  height: 12px; border: var(--bw) solid var(--line); border-radius: var(--r-pill);
   background: var(--paper-3); overflow: hidden; margin-top: 7px;
 }
 .goal-fill {
@@ -650,7 +813,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
 /* ---------- tag ratio ---------- */
 .tr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 0 6px; }
-.tr-bar { display: flex; height: 17px; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; background: var(--paper-3); }
+.tr-bar { display: flex; height: 17px; border: var(--bw) solid var(--line); border-radius: var(--r-xs); overflow: hidden; background: var(--paper-3); }
 .tr-seg { height: 100%; min-width: 0; transition: width .4s ease; }
 .tr-seg + .tr-seg { border-left: 1px solid var(--paper-2); }
 .tr-seg.untagged {
@@ -660,7 +823,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 }
 .tr-legend { display: flex; flex-wrap: wrap; gap: 5px 13px; margin-top: 8px; }
 .tr-item { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); }
-.tr-dot { width: 9px; height: 9px; border-radius: 2px; background: var(--ink-3); border: 1px solid var(--ink); flex: none; }
+.tr-dot { width: 9px; height: 9px; border-radius: var(--r-xs); background: var(--ink-3); border: var(--bw) solid var(--line); flex: none; }
 .tr-item b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; color: var(--ink); }
 .tr-min { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10.5px; color: var(--ink-3); letter-spacing: .03em; }
 .tr-empty { font-size: 12.5px; color: var(--ink-3); padding: 2px 0 0; }
@@ -672,16 +835,16 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   letter-spacing: .04em; color: var(--ink-2); white-space: nowrap;
 }
 .week-rate-bar {
-  display: block; flex: 1; min-width: 0; height: 9px; border: 1.5px solid var(--ink);
-  border-radius: 99px; background: var(--paper-3); overflow: hidden;
+  display: block; flex: 1; min-width: 0; height: 9px; border: var(--bw) solid var(--line);
+  border-radius: var(--r-pill); background: var(--paper-3); overflow: hidden;
 }
 .week-rate-bar span { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .35s ease; }
 .day-tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .day-tab {
-  appearance: none; border: 1.5px solid var(--ink); background: var(--paper-2); color: var(--ink);
-  border-radius: 4px; padding: 6px 2px 5px; cursor: pointer; min-width: 0;
+  appearance: none; border: var(--bw) solid var(--line); background: var(--paper-2); color: var(--ink);
+  border-radius: var(--r-xs); padding: 6px 2px 5px; cursor: pointer; min-width: 0;
   display: flex; flex-direction: column; align-items: center; gap: 3px;
-  box-shadow: 1.5px 1.5px 0 var(--shadow);
+  box-shadow: var(--sh-0);
 }
 .day-tab .dt-name {
   font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 700; font-size: 12px;
@@ -690,19 +853,19 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 .day-tab .dt-dot { width: 5px; height: 5px; border-radius: 50%; background: transparent; border: 1px solid var(--ink-3); }
 .day-tab.has .dt-dot { background: var(--ink-2); border-color: var(--ink-2); }
 .day-tab.today .dt-name { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 2px; }
-.day-tab.today:not(.sel) { border-color: var(--accent-2); box-shadow: 1.5px 1.5px 0 var(--accent-2); }
+.day-tab.today:not(.sel) { border-color: var(--accent-2); box-shadow: var(--sh-accent); }
 .day-tab.sel { background: var(--ink); color: var(--paper-2); box-shadow: none; transform: translate(1px, 1px); }
 .day-tab.sel .dt-dot { border-color: var(--paper-3); }
 .day-tab.sel.has .dt-dot { background: var(--accent-2); border-color: var(--accent-2); }
 .day-items { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; min-height: 26px; }
 .sched-item {
   display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: center;
-  border: 1.5px solid var(--rule); border-radius: 5px; background: var(--paper-2); padding: 7px 9px;
+  border: 1.5px solid var(--rule); border-radius: var(--r-sm); background: var(--paper-2); padding: 7px 9px;
 }
 .sched-item.done { background: var(--ch-bg); }
 .sched-item.done .sched-title { text-decoration: line-through; color: var(--ink-3); }
 .sched-check {
-  appearance: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink);
+  appearance: none; width: 26px; height: 26px; border-radius: 50%; border: var(--bw) solid var(--line);
   background: var(--paper-2); color: transparent; cursor: pointer; font-size: 12px; font-weight: 800;
   line-height: 1; display: grid; place-items: center; padding: 0;
 }
@@ -717,34 +880,34 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 .sched-line2 { display: flex; align-items: center; gap: 5px; margin-top: 2px; flex-wrap: wrap; }
 .sched-chip {
   font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px; font-weight: 600;
-  letter-spacing: .03em; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 99px;
+  letter-spacing: .03em; color: var(--ink-2); border: 1px solid var(--rule); border-radius: var(--r-pill);
   padding: 1px 6px 0; line-height: 1.4; white-space: nowrap;
 }
 .sched-acts { display: flex; align-items: center; gap: 3px; flex: none; }
 .sched-play {
-  appearance: none; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--paper-2);
+  appearance: none; border: var(--bw) solid var(--line); border-radius: var(--r-pill); background: var(--paper-2);
   color: var(--ink); font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: 11.5px;
-  padding: 4px 9px 3px; cursor: pointer; white-space: nowrap; box-shadow: 1.5px 1.5px 0 var(--shadow);
+  padding: 4px 9px 3px; cursor: pointer; white-space: nowrap; box-shadow: var(--sh-0);
 }
 .sched-play:active { transform: translate(1px, 1px); box-shadow: none; }
 .sched-del {
   appearance: none; border: 0; background: transparent; color: var(--ink-3); font-size: 14px;
-  line-height: 1; cursor: pointer; padding: 5px 3px; border-radius: 4px; min-width: 22px;
+  line-height: 1; cursor: pointer; padding: 5px 3px; border-radius: var(--r-xs); min-width: 22px;
 }
 .sched-del.arm { color: var(--accent-2); font-size: 10.5px; font-weight: 800; letter-spacing: .02em; }
 .empty {
   text-align: center; font-size: 12.5px; color: var(--ink-3); padding: 14px 6px;
-  border: 1.5px dashed var(--rule); border-radius: 5px; line-height: 1.5;
+  border: var(--bw) dashed var(--rule); border-radius: var(--r-sm); line-height: 1.5;
 }
 .add-toggle {
-  width: 100%; margin-top: 10px; appearance: none; border: 1.5px dashed var(--ink-3);
-  background: transparent; color: var(--ink-2); border-radius: 5px; padding: 9px;
+  width: 100%; margin-top: 10px; appearance: none; border: var(--bw) dashed var(--line-3);
+  background: transparent; color: var(--ink-2); border-radius: var(--r-sm); padding: 9px;
   font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: 13.5px; cursor: pointer;
 }
 .add-toggle:hover { border-color: var(--ink); color: var(--ink); }
 .add-form {
-  margin-top: 10px; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper-2);
-  padding: 10px; display: flex; flex-direction: column; gap: 8px; box-shadow: 2px 2px 0 var(--shadow);
+  margin-top: 10px; border: var(--bw) solid var(--line); border-radius: var(--r-sm); background: var(--paper-2);
+  padding: 10px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--sh-1);
 }
 .af-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
 .af-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -754,7 +917,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
 }
 .af-field input {
-  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink);
+  border: var(--bw) solid var(--line); border-radius: var(--r-xs); background: var(--paper); color: var(--ink);
   padding: 7px 8px; font-family: 'Pretendard', sans-serif; font-size: 14px; font-weight: 600;
   width: 100%; min-width: 0;
 }
@@ -766,14 +929,14 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
 /* ---------- month calendar (inside the weekly planner) ---------- */
 .month-cal {
-  border: 1.5px solid var(--rule); border-radius: 5px; background: var(--paper);
+  border: 1.5px solid var(--rule); border-radius: var(--r-sm); background: var(--paper);
   padding: 7px 10px 6px; margin-bottom: 10px;
 }
 .mc-head { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
 .mc-nav {
-  appearance: none; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-2);
+  appearance: none; border: var(--bw) solid var(--line); border-radius: var(--r-xs); background: var(--paper-2);
   color: var(--ink); width: 24px; height: 22px; flex: none; display: grid; place-items: center;
-  font-size: 8.5px; line-height: 1; cursor: pointer; padding: 0; box-shadow: 1.5px 1.5px 0 var(--shadow);
+  font-size: 8.5px; line-height: 1; cursor: pointer; padding: 0; box-shadow: var(--sh-0);
 }
 .mc-nav:active { transform: translate(1px, 1px); box-shadow: none; }
 .mc-title {
@@ -782,10 +945,10 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .mc-today {
-  appearance: none; border: 1.5px solid var(--accent-2); border-radius: 99px; background: var(--paper-2);
+  appearance: none; border: 1.5px solid var(--accent-2); border-radius: var(--r-pill); background: var(--paper-2);
   color: var(--accent-2); font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 700;
   font-size: 10.5px; letter-spacing: .05em; padding: 2px 7px 1px; cursor: pointer; line-height: 1.35;
-  flex: none; box-shadow: 1.5px 1.5px 0 var(--shadow); white-space: nowrap;
+  flex: none; box-shadow: var(--sh-0); white-space: nowrap;
 }
 .mc-today:active { transform: translate(1px, 1px); box-shadow: none; }
 .mc-dow, .mc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
@@ -798,7 +961,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 .mc-dow span:nth-child(6) { color: var(--accent); }
 .mc-dow span:nth-child(7) { color: var(--accent-2); }
 .mc-cell {
-  position: relative; appearance: none; border: 1.5px solid transparent; border-radius: 4px;
+  position: relative; appearance: none; border: 1.5px solid transparent; border-radius: var(--r-xs);
   background: transparent; color: var(--ink); cursor: pointer; padding: 0; min-width: 0;
   height: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 1px; overflow: hidden;
@@ -897,8 +1060,22 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 </style>
+<script>
+/* paint the saved theme before first paint (read only — no writes at load) */
+(function () {
+  var t = 'night';
+  try {
+    var v = window.localStorage.getItem('danbi.theme');
+    if (v === 'bookshelf') v = 'books';
+    if (v === 'night' || v === 'cat' || v === 'cafe' || v === 'books') t = v;
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t);
+  var m = document.getElementById('metaThemeColor');
+  if (m) m.setAttribute('content', { night: '#111622', cat: '#f5efe6', cafe: '#efe4d4', books: '#e8ede7' }[t]);
+})();
+</script>
 </head>
-<body data-theme="night">
+<body>
 <div class="grain" aria-hidden="true"></div>
 <div class="app">
 
@@ -1205,7 +1382,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
           <span class="micro" data-i18n="themesSub">THEMES</span>
         </div>
         <div class="theme-grid" id="themeGrid"></div>
-        <p class="note" id="themeNote" data-i18n="themeNote">테마를 바꾸면 타이머 배경과 포인트 색이 함께 바뀌어요.</p>
+        <p class="note" id="themeNote" data-i18n="themeNote">테마를 바꾸면 배경·카드·글자·버튼까지 앱 전체 색과 분위기가 함께 바뀌어요.</p>
       </section>
 
     </section>
@@ -1244,7 +1421,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       minUnit: '분',
       customHint: '1~180분 사이로 설정',
       themesTitle: '테마', themesSub: 'THEMES',
-      themeNote: '테마를 바꾸면 타이머 배경과 포인트 색이 함께 바뀌어요.',
+      themeNote: '테마를 바꾸면 배경·카드·글자·버튼까지 앱 전체 색과 분위기가 함께 바뀌어요.',
       themeNoteAd: '보상형 광고 미리보기 테마 — 정식 출시 때는 보상형 광고를 보고 잠금 해제해요. 프로토타입에서는 지금 무료로 체험할 수 있어요.',
       badgeAd: '광고 미리보기',
       adToast: '보상형 광고 미리보기 테마예요. 프로토타입에서는 무료로 체험 중이에요.',
@@ -1310,7 +1487,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       minUnit: 'min',
       customHint: 'Set between 1 and 180',
       themesTitle: 'Themes', themesSub: 'THEMES',
-      themeNote: 'Switching a theme changes the timer backdrop and accent color together.',
+      themeNote: 'Switching a theme repaints the whole app — background, cards, text and buttons.',
       themeNoteAd: 'Rewarded-ad preview theme — at launch these unlock by watching a rewarded ad. Free to try in this prototype.',
       badgeAd: 'Ad preview',
       adToast: 'This is a rewarded-ad preview theme — free to try in the prototype.',
@@ -1428,11 +1605,19 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
      3. Themes
      ========================================================= */
   const THEMES = [
-    { id: 'night', img: 'theme-night-focus.jpg', name: { ko: '야간 집중', en: 'Night Focus' }, sub: { ko: '리소그래프 · 밤의 책상', en: 'Risograph · night desk' }, ad: false },
-    { id: 'cat', img: 'theme-cat-desk.jpg', name: { ko: '고양이 작업실', en: 'Studio Cat' }, sub: { ko: '미니멀 · 고양이의 책상', en: 'Minimal · cat at the desk' }, ad: false },
-    { id: 'cafe', img: 'theme-weekend-cafe.jpg', name: { ko: '주말 카페', en: 'Weekend Café' }, sub: { ko: '리소그래프 · 카페의 오후', en: 'Risograph · café afternoon' }, ad: true },
-    { id: 'books', img: 'theme-bookshelf-nap.jpg', name: { ko: '책장 낮잠', en: 'Bookshelf Nap' }, sub: { ko: '미니멀 · 책과 고양이', en: 'Minimal · books & cat' }, ad: true }
+    { id: 'night', img: 'theme-night-focus.jpg', name: { ko: '야간 집중', en: 'Night Focus' }, sub: { ko: '미드나잇 다크 스튜디오', en: 'Midnight dark studio' }, ad: false },
+    { id: 'cat', img: 'theme-cat-desk.jpg', name: { ko: '고양이 작업실', en: 'Studio Cat' }, sub: { ko: '웜 페이퍼 미니멀', en: 'Warm paper minimal' }, ad: false },
+    { id: 'cafe', img: 'theme-weekend-cafe.jpg', name: { ko: '주말 카페', en: 'Weekend Café' }, sub: { ko: '에스프레소 · 크라프트', en: 'Espresso · kraft' }, ad: true },
+    { id: 'books', img: 'theme-bookshelf-nap.jpg', name: { ko: '책장 낮잠', en: 'Bookshelf Nap' }, sub: { ko: '서재 · 보태니컬 세이지', en: 'Library · botanical sage' }, ad: true }
   ];
+  /* 'bookshelf' is the long name some builds store — treat it as 'books' */
+  const THEME_ALIAS = { bookshelf: 'books' };
+  function normalizeThemeId(id) {
+    const v = THEME_ALIAS[id] || id;
+    for (let i = 0; i < THEMES.length; i++) { if (THEMES[i].id === v) return v; }
+    return '';
+  }
+  const THEME_PAPER = { night: '#111622', cat: '#f5efe6', cafe: '#efe4d4', books: '#e8ede7' };
   function themeById(id) {
     for (let i = 0; i < THEMES.length; i++) { if (THEMES[i].id === id) return THEMES[i]; }
     return THEMES[0];
@@ -2916,6 +3101,9 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
   function applyThemeVisual(th, animate) {
     el.body.dataset.theme = th.id;
+    document.documentElement.setAttribute('data-theme', th.id);
+    const meta = document.getElementById('metaThemeColor');
+    if (meta) meta.setAttribute('content', THEME_PAPER[th.id] || '#111622');
     if (animate) {
       el.heroImg.style.opacity = '0';
       setTimeout(function () {
@@ -2937,10 +3125,22 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     });
   }
 
+  let themeFadeTimer = null;
+  function fadeThemeColors() {
+    const root = document.documentElement;
+    root.classList.add('theme-fade');
+    if (themeFadeTimer) clearTimeout(themeFadeTimer);
+    themeFadeTimer = setTimeout(function () {
+      root.classList.remove('theme-fade');
+      themeFadeTimer = null;
+    }, 460);
+  }
+
   function pickTheme(id, save) {
-    const th = themeById(id);
+    const th = themeById(normalizeThemeId(id) || id);
     const changed = theme !== th.id;
     theme = th.id;
+    if (changed) fadeThemeColors();
     applyThemeVisual(th, changed);
     updateThemeNote();
     if (save) {
@@ -3254,8 +3454,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     const savedLang = STORE.get(K.lang);
     lang = (savedLang === 'en') ? 'en' : 'ko';
 
-    const savedTheme = STORE.get(K.theme);
-    if (savedTheme && THEMES.some(function (x) { return x.id === savedTheme; })) theme = savedTheme;
+    const savedTheme = normalizeThemeId(STORE.get(K.theme));
+    if (savedTheme) theme = savedTheme;
 
     const savedMode = STORE.get(K.mode);
     if (savedMode && MODES[savedMode]) mode = savedMode;
