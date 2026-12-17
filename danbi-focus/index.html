@@ -127,7 +127,8 @@ button:focus-visible, input:focus-visible {
   body { padding-top: 20px; }
   .track {
     grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
-    grid-template-areas: "timer schedule" "stats sound";
+    /* the two columns keep flowing on their own: the tall timer spans rows 1-2 */
+    grid-template-areas: "timer schedule" "timer sound" "stats sound";
     gap: 20px; align-items: start;
   }
   .page[data-page="timer"] { grid-area: timer; }
@@ -847,7 +848,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   </nav>
 
   <main class="track" id="track">
-    <section class="page" data-page="timer" id="pageTimer" role="tabpanel" aria-labelledby="tabTimer" aria-label="타이머">
+    <section class="page" data-page="timer" id="pageTimer" role="tabpanel" aria-label="타이머">
 
       <!-- ================= TIMER ================= -->
       <article class="print timer-card" id="timerCard">
@@ -926,7 +927,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
     </section>
 
-    <section class="page" data-page="schedule" id="pageSchedule" role="tabpanel" aria-labelledby="tabSchedule" aria-label="스케줄">
+    <section class="page" data-page="schedule" id="pageSchedule" role="tabpanel" aria-label="스케줄">
 
       <!-- ================= WEEKLY PLANNER ================= -->
       <section class="print panel planner-card" aria-labelledby="planTitle">
@@ -956,7 +957,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
     </section>
 
-    <section class="page" data-page="stats" id="pageStats" role="tabpanel" aria-labelledby="tabStats" aria-label="통계">
+    <section class="page" data-page="stats" id="pageStats" role="tabpanel" aria-label="통계">
 
       <!-- ================= FOCUS STATS ================= -->
       <section class="print panel stats-card" aria-labelledby="statsTitle">
@@ -1025,7 +1026,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
     </section>
 
-    <section class="page" data-page="sound" id="pageSound" role="tabpanel" aria-labelledby="tabSound" aria-label="사운드·테마">
+    <section class="page" data-page="sound" id="pageSound" role="tabpanel" aria-label="사운드·테마">
 
       <!-- ================= NOISE MIXER ================= -->
       <section class="print panel mixer-card" aria-labelledby="mixerTitle">
