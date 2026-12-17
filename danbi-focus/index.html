@@ -119,11 +119,113 @@ button:focus-visible, input:focus-visible {
 }
 .lang button.on { background: var(--ink); color: var(--paper-2); }
 
-.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+/* page track — mobile: horizontal swipe pages + top tabs / desktop: 2-column dashboard */
+.tabbar { display: none; }
+.track { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.page { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 @media (min-width: 880px) {
   body { padding-top: 20px; }
-  .grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 20px; align-items: start; }
+  .track {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    grid-template-areas: "timer schedule" "stats sound";
+    gap: 20px; align-items: start;
+  }
+  .page[data-page="timer"] { grid-area: timer; }
+  .page[data-page="schedule"] { grid-area: schedule; }
+  .page[data-page="stats"] { grid-area: stats; }
+  .page[data-page="sound"] { grid-area: sound; }
+}
+
+@media (max-width: 879.98px) {
+  html { height: 100%; }
+  body {
+    height: 100vh; height: 100dvh; padding: 0; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .app { flex: 1 1 auto; min-height: 0; width: 100%; max-width: none; display: flex; flex-direction: column; }
+  .top { flex: none; padding: calc(8px + env(safe-area-inset-top)) 14px 8px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-name { font-size: 18.5px; }
+  .brand-sub { font-size: 10px; letter-spacing: .14em; }
+  .lang button { padding: 5px 9px 4px; font-size: 12px; }
+
+  .tabbar { display: flex; flex: none; gap: 4px; padding: 0 10px 9px; }
+  .tab {
+    flex: 1 1 0; min-width: 0; appearance: none; cursor: pointer;
+    border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper-2);
+    color: var(--ink-2); padding: 6px 3px 5px; box-shadow: 2px 2px 0 var(--shadow);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: 11px;
+    line-height: 1.15; letter-spacing: -.01em; overflow: hidden;
+    transition: background-color .16s ease, color .16s ease, transform .1s ease;
+  }
+  .tab .tab-ico {
+    font-size: 15px; line-height: 1;
+    font-family: 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif;
+  }
+  .tab-label { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab.on { background: var(--ink); color: var(--paper-2); box-shadow: none; transform: translate(1px, 1px); }
+  .tab:active { transform: translate(1px, 1px); }
+
+  .track {
+    flex: 1 1 auto; min-height: 0; align-items: stretch;
+    display: flex; grid-template-columns: none; gap: 0;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .track::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  .page {
+    flex: 0 0 100%; width: 100%; min-width: 0; height: 100%;
+    padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
+    gap: 10px;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scroll-snap-align: start; scroll-snap-stop: always;
+  }
+  .foot { display: none; }
+
+  /* compact spacing so each panel fits inside one screen */
+  .timer-card { padding: 12px 12px 14px; }
+  .dial-wrap { width: min(62vw, 240px); margin: 8px auto 6px; }
+  .time { font-size: clamp(44px, 14vw, 58px); }
+  .time.long { font-size: clamp(32px, 10vw, 42px); }
+  .mode-label { margin-top: 6px; font-size: 11.5px; }
+  .tag-block { margin-top: 10px; }
+  .presets { gap: 5px; margin-top: 7px; }
+  .preset { padding: 6px 2px 5px; }
+  .preset.wide { padding: 6px 8px 5px; }
+  .p-num { font-size: 15px; }
+  .custom-row { margin-top: 8px; }
+  .controls { margin-top: 9px; }
+  .btn { padding: 10px 16px; font-size: 15px; }
+
+  .panel { padding: 12px; }
+  .panel-head { margin-bottom: 8px; }
+  .goal { padding: 9px 10px 10px; margin-bottom: 9px; }
+  .stats { margin-bottom: 10px; }
+  .stat { padding: 8px 5px 7px; }
+  .stat-num { font-size: 23px; }
+  .chart { height: 104px; }
+
+  .channels { gap: 6px; }
+  .ch { grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 9px; padding: 7px 8px; }
+  .ch-ico { width: 36px; height: 36px; }
+  .ch-ico svg { width: 19px; height: 19px; }
+
+  .theme-card .meta { padding: 5px 7px 6px; }
+  .t-name { font-size: 12.5px; }
+  .t-sub { font-size: 10px; }
+  .note { margin-top: 8px; font-size: 11.5px; }
+
+  /* a toast must be readable from whichever panel is open */
+  .toast.show {
+    position: fixed; z-index: 60;
+    left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    margin: 0; box-shadow: 3px 3px 0 var(--shadow);
+  }
 }
 
 .print {
@@ -374,6 +476,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 .slider {
   -webkit-appearance: none; appearance: none; width: 100%; height: 22px;
   background: transparent; margin: 0; cursor: pointer; --pct: 50%; min-width: 0;
+  /* horizontal drags belong to the slider, not to the swipe track */
+  touch-action: pan-y;
 }
 .slider::-webkit-slider-runnable-track {
   height: 8px; border-radius: 99px; border: 1px solid var(--ink);
@@ -714,8 +818,15 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     </div>
   </header>
 
-  <main class="grid">
-    <div class="col">
+  <nav class="tabbar" role="tablist" aria-label="화면 선택 / Panels" id="tabbar">
+    <button type="button" class="tab on" role="tab" id="tabTimer" data-page="timer" aria-controls="pageTimer" aria-selected="true"><span class="tab-ico" aria-hidden="true">⏱️</span><span class="tab-label" data-i18n="tabTimer">타이머</span></button>
+    <button type="button" class="tab" role="tab" id="tabSchedule" data-page="schedule" aria-controls="pageSchedule" aria-selected="false" tabindex="-1"><span class="tab-ico" aria-hidden="true">📅</span><span class="tab-label" data-i18n="tabSchedule">스케줄</span></button>
+    <button type="button" class="tab" role="tab" id="tabStats" data-page="stats" aria-controls="pageStats" aria-selected="false" tabindex="-1"><span class="tab-ico" aria-hidden="true">📊</span><span class="tab-label" data-i18n="tabStats">통계</span></button>
+    <button type="button" class="tab" role="tab" id="tabSound" data-page="sound" aria-controls="pageSound" aria-selected="false" tabindex="-1"><span class="tab-ico" aria-hidden="true">🎵</span><span class="tab-label" data-i18n="tabSound">사운드·테마</span></button>
+  </nav>
+
+  <main class="track" id="track">
+    <section class="page" data-page="timer" id="pageTimer" role="tabpanel" aria-labelledby="tabTimer" aria-label="타이머">
 
       <!-- ================= TIMER ================= -->
       <article class="print timer-card" id="timerCard">
@@ -792,6 +903,10 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
         </div>
       </article>
 
+    </section>
+
+    <section class="page" data-page="stats" id="pageStats" role="tabpanel" aria-labelledby="tabStats" aria-label="통계">
+
       <!-- ================= FOCUS STATS ================= -->
       <section class="print panel stats-card" aria-labelledby="statsTitle">
         <div class="panel-head">
@@ -857,8 +972,9 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
         <div class="tr-legend" id="tagLegend"></div>
       </section>
 
-    </div>
-    <div class="col">
+    </section>
+
+    <section class="page" data-page="schedule" id="pageSchedule" role="tabpanel" aria-labelledby="tabSchedule" aria-label="스케줄">
 
       <!-- ================= WEEKLY PLANNER ================= -->
       <section class="print panel planner-card" aria-labelledby="planTitle">
@@ -885,6 +1001,10 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
           </div>
         </form>
       </section>
+
+    </section>
+
+    <section class="page" data-page="sound" id="pageSound" role="tabpanel" aria-labelledby="tabSound" aria-label="사운드·테마">
 
       <!-- ================= NOISE MIXER ================= -->
       <section class="print panel mixer-card" aria-labelledby="mixerTitle">
@@ -968,7 +1088,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
         <p class="note" id="themeNote" data-i18n="themeNote">테마를 바꾸면 타이머 배경과 포인트 색이 함께 바뀌어요.</p>
       </section>
 
-    </div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -993,6 +1113,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     ko: {
       brandName: '단비 포커스',
       brandSub: 'DANBI FOCUS · STUDIO TIMER',
+      tabTimer: '타이머', tabSchedule: '스케줄', tabStats: '통계', tabSound: '사운드·테마',
+      panelsAria: '화면 선택',
       kickerFocus: 'FOCUS SESSION',
       kickerBreak: 'BREAK TIME',
       kickerStopwatch: 'STOPWATCH',
@@ -1051,6 +1173,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     en: {
       brandName: 'Danbi Focus',
       brandSub: 'DANBI FOCUS · STUDIO TIMER',
+      tabTimer: 'Timer', tabSchedule: 'Schedule', tabStats: 'Stats', tabSound: 'Sound',
+      panelsAria: 'Choose a panel',
       kickerFocus: 'FOCUS SESSION',
       kickerBreak: 'BREAK TIME',
       kickerStopwatch: 'STOPWATCH',
@@ -1159,7 +1283,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     logPrefix: 'danbi.log.',
     schedPrefix: 'danbi.schedule.',
     schedDone: function (id) { return 'danbi.schedule.' + id + '.done'; },
-    plannerDay: 'danbi.plannerDay'
+    plannerDay: 'danbi.plannerDay',
+    panel: 'danbi.panel'
   };
   const TAGS = ['study', 'work', 'read', 'code', 'etc'];
   const TAG_VAR = { study: '--tag-study', work: '--tag-work', read: '--tag-read', code: '--tag-code', etc: '--tag-etc' };
@@ -1521,7 +1646,11 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     afTarget: $('#afTarget'),
     afTask: $('#afTask'),
     afTags: $('#afTags'),
-    afAdd: $('#afAdd')
+    afAdd: $('#afAdd'),
+    track: $('#track'),
+    tabbar: $('#tabbar'),
+    tabs: $$('.tab'),
+    pages: $$('.page')
   };
 
   /* =========================================================
@@ -2341,7 +2470,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     setMode('custom', true);
     startTimer();
     showToast(t('toastSchedStart', { n: min, tag: t('tags.' + item.tag) }), 3400);
-    try { el.timerCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    goToPage('timer', true);
   }
 
   /* =========================================================
@@ -2570,6 +2699,10 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     syncControls();
     var presetGroup = $('.presets');
     if (presetGroup) presetGroup.setAttribute('aria-label', t('presetsAria'));
+    if (el.tabbar) el.tabbar.setAttribute('aria-label', t('panelsAria'));
+    el.pages.forEach(function (p, i) {
+      if (p && PAGES[i]) p.setAttribute('aria-label', t('tab' + PAGES[i].charAt(0).toUpperCase() + PAGES[i].slice(1)));
+    });
     renderTagChips();
     renderStats();
     renderPlanner();
@@ -2630,6 +2763,96 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       slider.addEventListener('change', function () {
         STORE.set(K.vol(id), String(vol));
       });
+    });
+  }
+
+  /* =========================================================
+     18b. Panel navigation — swipe track (mobile) / dashboard (desktop)
+     ========================================================= */
+  const PAGES = ['timer', 'schedule', 'stats', 'sound'];
+  const MQ_WIDE = (window.matchMedia ? window.matchMedia('(min-width: 880px)') : null);
+  let activeIdx = 0;
+  let scrollRaf = null;
+  let resizeTimer = null;
+
+  function isWide() { return MQ_WIDE ? MQ_WIDE.matches : (window.innerWidth >= 880); }
+
+  function setActiveIdx(i, save) {
+    activeIdx = clampNum(Math.round(i), 0, PAGES.length - 1);
+    el.tabs.forEach(function (b, k) {
+      const on = (k === activeIdx);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (save !== false) SESS.set(K.panel, String(activeIdx));
+  }
+
+  function snapToIdx(i, smooth) {
+    const w = el.track.clientWidth || 1;
+    const left = clampNum(i, 0, PAGES.length - 1) * w;
+    if (smooth) {
+      try { el.track.scrollTo({ left: left, behavior: 'smooth' }); }
+      catch (e) { el.track.scrollLeft = left; }
+    } else {
+      el.track.scrollLeft = left;
+    }
+  }
+
+  function goToPage(name, smooth) {
+    const i = PAGES.indexOf(name);
+    if (i < 0) return;
+    if (isWide()) {
+      setActiveIdx(i);
+      const p = el.pages[i];
+      if (smooth && p && p.scrollIntoView) {
+        try { p.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+      return;
+    }
+    setActiveIdx(i);
+    snapToIdx(i, smooth !== false);
+  }
+
+  function onTrackScroll() {
+    if (isWide()) return;
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(function () {
+      scrollRaf = null;
+      const w = el.track.clientWidth || 1;
+      const i = Math.round(el.track.scrollLeft / w);
+      if (i !== activeIdx) setActiveIdx(i);
+    });
+  }
+
+  function initPanels() {
+    const saved = parseInt(SESS.get(K.panel), 10);
+    if (isFinite(saved) && saved >= 0 && saved < PAGES.length) activeIdx = saved;
+    setActiveIdx(activeIdx, false);
+    if (!isWide()) el.track.scrollLeft = activeIdx * (el.track.clientWidth || 1);
+
+    el.tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { goToPage(PAGES[i], true); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = clampNum(activeIdx + (e.key === 'ArrowRight' ? 1 : -1), 0, PAGES.length - 1);
+        goToPage(PAGES[next], true);
+        if (el.tabs[next]) { try { el.tabs[next].focus(); } catch (err) {} }
+      });
+    });
+
+    el.track.addEventListener('scroll', onTrackScroll, { passive: true });
+
+    window.addEventListener('resize', function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resizeTimer = null;
+        if (!el.track) return;
+        if (isWide()) { el.track.scrollLeft = 0; return; }
+        const w = el.track.clientWidth || 1;
+        if (Math.abs(el.track.scrollLeft - activeIdx * w) > 4) el.track.scrollLeft = activeIdx * w;
+      }, 160);
     });
   }
 
@@ -2770,6 +2993,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     initMixer();
     initEvents();
     applyLanguage(lang, false);
+    initPanels();
     renderTimer();
     initPwa();
   }
