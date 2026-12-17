@@ -765,19 +765,19 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
 /* ---------- mobile density (kept last so it wins over the base rules) ---------- */
 @media (max-width: 879.98px) {
-  .timer-card { padding: 12px 12px 14px; }
-  .dial-wrap { width: min(62vw, 240px); margin: 8px auto 6px; }
-  .time { font-size: clamp(44px, 14vw, 58px); }
+  .timer-card { padding: 14px 14px 16px; }
+  .dial-wrap { width: min(74vw, 288px); margin: 12px auto 9px; }
+  .time { font-size: clamp(48px, 15.5vw, 64px); }
   .time.long { font-size: clamp(32px, 10vw, 42px); }
-  .mode-label { margin-top: 6px; font-size: 11.5px; }
-  .tag-block { margin-top: 10px; }
+  .mode-label { margin-top: 8px; font-size: 12px; }
+  .tag-block { margin-top: 11px; }
   .presets { gap: 5px; margin-top: 7px; }
-  .preset { padding: 6px 2px 5px; }
-  .preset.wide { padding: 6px 8px 5px; }
+  .preset { padding: 8px 2px 7px; }
+  .preset.wide { padding: 7px 8px 6px; }
   .p-num { font-size: 15px; }
   .custom-row { margin-top: 8px; }
-  .controls { margin-top: 9px; }
-  .btn { padding: 10px 16px; font-size: 15px; }
+  .controls { margin-top: 11px; }
+  .btn { padding: 12px 18px; font-size: 15.5px; }
 
   .panel { padding: 12px; }
   .panel-head { margin-bottom: 8px; }
@@ -918,6 +918,36 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
     </section>
 
+    <section class="page" data-page="schedule" id="pageSchedule" role="tabpanel" aria-labelledby="tabSchedule" aria-label="스케줄">
+
+      <!-- ================= WEEKLY PLANNER ================= -->
+      <section class="print panel planner-card" aria-labelledby="planTitle">
+        <div class="panel-head">
+          <h2 id="planTitle" data-i18n="plannerTitle">주간 공부 스케줄</h2>
+          <span class="micro" data-i18n="plannerSub">WEEKLY PLANNER</span>
+        </div>
+        <div class="week-rate">
+          <span class="week-rate-text" id="weekRateText">이번 주 0 / 0</span>
+          <span class="week-rate-bar" id="weekRateBar"><span id="weekRateFill"></span></span>
+        </div>
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="요일 선택"></div>
+        <div class="day-items" id="dayItems"></div>
+        <button type="button" class="add-toggle" id="addToggle" aria-expanded="false">+ 일정 추가</button>
+        <form class="add-form" id="addForm" hidden>
+          <div class="af-row">
+            <label class="af-field af-time"><span data-i18n="addTime">시간</span><input type="time" id="afTime" value="19:00"></label>
+            <label class="af-field af-target"><span data-i18n="addTarget">목표 분</span><input type="number" id="afTarget" min="5" max="180" step="5" value="50" inputmode="numeric"></label>
+          </div>
+          <label class="af-field"><span data-i18n="addTask">할 일 / 과목</span><input type="text" id="afTask" maxlength="40"></label>
+          <div class="af-row">
+            <div class="af-tags" id="afTags" role="group" aria-label="Tag"></div>
+            <button type="submit" class="btn primary sm" id="afAdd" data-i18n="addBtn">추가</button>
+          </div>
+        </form>
+      </section>
+
+    </section>
+
     <section class="page" data-page="stats" id="pageStats" role="tabpanel" aria-labelledby="tabStats" aria-label="통계">
 
       <!-- ================= FOCUS STATS ================= -->
@@ -983,36 +1013,6 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
         </div>
         <div class="tr-bar" id="tagBar"></div>
         <div class="tr-legend" id="tagLegend"></div>
-      </section>
-
-    </section>
-
-    <section class="page" data-page="schedule" id="pageSchedule" role="tabpanel" aria-labelledby="tabSchedule" aria-label="스케줄">
-
-      <!-- ================= WEEKLY PLANNER ================= -->
-      <section class="print panel planner-card" aria-labelledby="planTitle">
-        <div class="panel-head">
-          <h2 id="planTitle" data-i18n="plannerTitle">주간 공부 스케줄</h2>
-          <span class="micro" data-i18n="plannerSub">WEEKLY PLANNER</span>
-        </div>
-        <div class="week-rate">
-          <span class="week-rate-text" id="weekRateText">이번 주 0 / 0</span>
-          <span class="week-rate-bar" id="weekRateBar"><span id="weekRateFill"></span></span>
-        </div>
-        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="요일 선택"></div>
-        <div class="day-items" id="dayItems"></div>
-        <button type="button" class="add-toggle" id="addToggle" aria-expanded="false">+ 일정 추가</button>
-        <form class="add-form" id="addForm" hidden>
-          <div class="af-row">
-            <label class="af-field af-time"><span data-i18n="addTime">시간</span><input type="time" id="afTime" value="19:00"></label>
-            <label class="af-field af-target"><span data-i18n="addTarget">목표 분</span><input type="number" id="afTarget" min="5" max="180" step="5" value="50" inputmode="numeric"></label>
-          </div>
-          <label class="af-field"><span data-i18n="addTask">할 일 / 과목</span><input type="text" id="afTask" maxlength="40"></label>
-          <div class="af-row">
-            <div class="af-tags" id="afTags" role="group" aria-label="Tag"></div>
-            <button type="submit" class="btn primary sm" id="afAdd" data-i18n="addBtn">추가</button>
-          </div>
-        </form>
       </section>
 
     </section>
