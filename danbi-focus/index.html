@@ -764,6 +764,77 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 .af-tags .tag-chip { font-size: 11.5px; padding: 3px 8px 2px; }
 #afAdd { margin-left: auto; }
 
+/* ---------- month calendar (inside the weekly planner) ---------- */
+.month-cal {
+  border: 1.5px solid var(--rule); border-radius: 5px; background: var(--paper);
+  padding: 7px 8px 6px; margin-bottom: 10px;
+}
+.mc-head { display: flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+.mc-nav {
+  appearance: none; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper-2);
+  color: var(--ink); width: 24px; height: 22px; flex: none; display: grid; place-items: center;
+  font-size: 8.5px; line-height: 1; cursor: pointer; padding: 0; box-shadow: 1.5px 1.5px 0 var(--shadow);
+}
+.mc-nav:active { transform: translate(1px, 1px); box-shadow: none; }
+.mc-title {
+  flex: 1 1 auto; min-width: 0; text-align: center;
+  font-family: 'Hahmlet', 'Pretendard', serif; font-weight: 800; font-size: 13px;
+  letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mc-today {
+  appearance: none; border: 1.5px solid var(--accent-2); border-radius: 99px; background: var(--paper-2);
+  color: var(--accent-2); font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 700;
+  font-size: 10.5px; letter-spacing: .05em; padding: 2px 7px 1px; cursor: pointer; line-height: 1.35;
+  flex: none; box-shadow: 1.5px 1.5px 0 var(--shadow); white-space: nowrap;
+}
+.mc-today:active { transform: translate(1px, 1px); box-shadow: none; }
+.mc-dow, .mc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.mc-dow { margin-bottom: 3px; }
+.mc-dow span {
+  text-align: center; font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 9.5px; font-weight: 700; letter-spacing: .06em; color: var(--ink-3);
+  text-transform: uppercase; line-height: 1.4;
+}
+.mc-dow span:nth-child(6) { color: var(--accent); }
+.mc-dow span:nth-child(7) { color: var(--accent-2); }
+.mc-cell {
+  position: relative; appearance: none; border: 1.5px solid transparent; border-radius: 4px;
+  background: transparent; color: var(--ink); cursor: pointer; padding: 0; min-width: 0;
+  height: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; overflow: hidden;
+}
+.mc-cell:hover { border-color: var(--rule); }
+.mc-num {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 12px; font-weight: 700;
+  line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums;
+}
+.mc-cell.out { color: var(--ink-3); opacity: .45; }
+.mc-cell.today { border-color: var(--accent-2); }
+.mc-cell.today .mc-num { color: var(--accent-2); }
+.mc-cell.sel { background: var(--ink); border-color: var(--ink); }
+.mc-cell.sel .mc-num { color: var(--paper-2); }
+.mc-cell.sel.today { box-shadow: inset 0 0 0 1.5px var(--accent-2); }
+.mc-dots { display: flex; align-items: center; gap: 2px; height: 4px; }
+.mc-dot { display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
+.mc-dot.s { background: var(--accent); }
+.mc-dot.f { background: var(--accent-2); }
+.mc-cell.sel .mc-dot { box-shadow: 0 0 0 1px var(--paper-2); }
+.mc-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--rule);
+}
+.mc-sum {
+  min-width: 0; font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px;
+  font-weight: 700; letter-spacing: .03em; color: var(--ink-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mc-legend { display: flex; align-items: center; gap: 7px; flex: none; }
+.mc-lg {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: .04em; color: var(--ink-3);
+}
+
 /* ---------- mobile density (kept last so it wins over the base rules) ---------- */
 @media (max-width: 879.98px) {
   /* each panel reads as one full sheet */
@@ -809,6 +880,17 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   .t-name { font-size: 12.5px; }
   .t-sub { font-size: 9.5px; }
   .note { margin-top: 7px; font-size: 11px; }
+
+  /* compact month calendar so the day tabs, list and add button stay in reach */
+  .month-cal { padding: 6px 6px 5px; margin-bottom: 8px; }
+  .mc-head { gap: 3px; margin-bottom: 4px; }
+  .mc-nav { width: 23px; height: 21px; }
+  .mc-title { font-size: 12.5px; }
+  .mc-cell { height: 28px; }
+  .mc-num { font-size: 11.5px; }
+  .mc-foot { margin-top: 4px; padding-top: 4px; }
+  .mc-sum { font-size: 10.5px; }
+  .mc-lg { font-size: 9.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -937,6 +1019,23 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
         <div class="week-rate">
           <span class="week-rate-text" id="weekRateText">이번 주 0 / 0</span>
           <span class="week-rate-bar" id="weekRateBar"><span id="weekRateFill"></span></span>
+        </div>
+        <div class="month-cal" id="monthCal">
+          <div class="mc-head">
+            <button type="button" class="mc-nav" id="calPrev" aria-label="이전 달">◀</button>
+            <span class="mc-title" id="calTitle">2026년 12월</span>
+            <button type="button" class="mc-nav" id="calNext" aria-label="다음 달">▶</button>
+            <button type="button" class="mc-today" id="calToday">오늘</button>
+          </div>
+          <div class="mc-dow" id="calDow" aria-hidden="true"></div>
+          <div class="mc-grid" id="calGrid" role="group" aria-label="월간 달력"></div>
+          <div class="mc-foot">
+            <span class="mc-sum" id="calSum"></span>
+            <span class="mc-legend" aria-hidden="true">
+              <span class="mc-lg"><i class="mc-dot s"></i><span data-i18n="legendSched">계획</span></span>
+              <span class="mc-lg"><i class="mc-dot f"></i><span data-i18n="legendFocus">집중</span></span>
+            </span>
+          </div>
         </div>
         <div class="day-tabs" id="dayTabs" role="tablist" aria-label="요일 선택"></div>
         <div class="day-items" id="dayItems"></div>
@@ -1174,6 +1273,12 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       swBusy: '스톱워치 기록이 아직 저장되지 않았어요. 먼저 저장하거나 리셋해 주세요.',
       plannerTitle: '주간 공부 스케줄', plannerSub: 'WEEKLY PLANNER',
       weekRate: '이번 주 {d} / {t} 완료', weekRateAria: '이번 주 스케줄 {p}퍼센트 완료',
+      calAria: '월간 달력', calPrev: '이전 달', calNext: '다음 달', calToday: '오늘',
+      calMonth: '{y}년 {m}월',
+      monthsShort: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
+      calSummary: '{md} · 일정 {c}개 · 집중 {n}분',
+      calCellAria: '{md} · 일정 {c}개 · 집중 {n}분',
+      legendSched: '계획', legendFocus: '집중',
       addOpen: '+ 일정 추가', addClose: '닫기', addBtn: '추가',
       addTime: '시간', addTarget: '목표 분', addTask: '할 일 / 과목',
       taskPlaceholder: '예: 수학 오답 정리',
@@ -1234,6 +1339,12 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       swBusy: 'Your stopwatch time isn’t saved yet. Save it or reset first.',
       plannerTitle: 'Weekly Study Plan', plannerSub: 'WEEKLY PLANNER',
       weekRate: 'This week {d} / {t} done', weekRateAria: 'This week’s plan {p} percent done',
+      calAria: 'Month calendar', calPrev: 'Previous month', calNext: 'Next month', calToday: 'Today',
+      calMonth: '{mon} {y}',
+      monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      calSummary: '{md} · {c} planned · {n} min',
+      calCellAria: '{md} · {c} planned · {n} min',
+      legendSched: 'Plan', legendFocus: 'Focus',
       addOpen: '+ Add a session', addClose: 'Close', addBtn: 'Add',
       addTime: 'Time', addTarget: 'Target min', addTask: 'Task / subject',
       taskPlaceholder: 'e.g. Math review',
@@ -1305,6 +1416,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     schedPrefix: 'danbi.schedule.',
     schedDone: function (id) { return 'danbi.schedule.' + id + '.done'; },
     plannerDay: 'danbi.plannerDay',
+    calSel: 'danbi.calSel',
+    calMonth: 'danbi.calMonth',
     panel: 'danbi.panel'
   };
   const TAGS = ['study', 'work', 'read', 'code', 'etc'];
@@ -1581,6 +1694,9 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   let goalMin = 120;
   let schedDay = null;
   let planTag = 'study';
+  /* month calendar: the selected date is the source of truth for the day tab */
+  let selDate = null;
+  let calCursor = null;
 
   const T = {
     durationMs: 25 * 60000,
@@ -1658,6 +1774,14 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     tagTotal: $('#tagTotal'),
     dayTabs: $('#dayTabs'),
     dayItems: $('#dayItems'),
+    monthCal: $('#monthCal'),
+    calTitle: $('#calTitle'),
+    calDow: $('#calDow'),
+    calGrid: $('#calGrid'),
+    calSum: $('#calSum'),
+    calPrev: $('#calPrev'),
+    calNext: $('#calNext'),
+    calToday: $('#calToday'),
     weekRateText: $('#weekRateText'),
     weekRateBar: $('#weekRateBar'),
     weekRateFill: $('#weekRateFill'),
@@ -2400,6 +2524,139 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     return wrap;
   }
 
+  /* --- month calendar (sits above the weekday tabs) -------------------- */
+  let plannerItems = [];
+
+  function dateFromStr(s) {
+    const p = String(s || '').split('-');
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function validDateStr(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+    const d = dateFromStr(s);
+    return isFinite(d.getTime()) && ymd(d) === String(s);
+  }
+  function dowOf(dateStr) { return (dateFromStr(dateStr).getDay() + 6) % 7; }
+  /* Monday-based week: the date in the anchor's week that falls on weekday idx */
+  function dateForDow(idx, refStr) {
+    const base = dateFromStr(validDateStr(refStr) ? refStr : todayStr());
+    const mon = mondayOf(base);
+    return ymd(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + idx));
+  }
+  function mdLabel(d) {
+    const wd = I18N[lang].weekdaysFull[(d.getDay() + 6) % 7];
+    if (lang === 'ko') return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + wd + ')';
+    return I18N[lang].monthsShort[d.getMonth()] + ' ' + d.getDate() + ' (' + wd + ')';
+  }
+  function calMonthLabel(y, m) {
+    if (lang === 'ko') return t('calMonth', { y: y, m: m + 1 });
+    return t('calMonth', { mon: I18N.en.monthsShort[m], y: y });
+  }
+  function ensureCalCursor() {
+    if (calCursor && isFinite(calCursor.y) && isFinite(calCursor.m)) return;
+    const d = dateFromStr(validDateStr(selDate) ? selDate : todayStr());
+    calCursor = { y: d.getFullYear(), m: d.getMonth() };
+  }
+  function saveCalSession() {
+    ensureCalCursor();
+    SESS.set(K.calSel, selDate);
+    SESS.set(K.calMonth, calCursor.y + '-' + pad2(calCursor.m + 1));
+    SESS.set(K.plannerDay, String(schedDay));
+  }
+
+  function selectDate(d) {
+    selDate = ymd(d);
+    schedDay = (d.getDay() + 6) % 7;
+    calCursor = { y: d.getFullYear(), m: d.getMonth() };
+    saveCalSession();
+    renderPlanner();
+  }
+
+  function shiftMonth(delta) {
+    ensureCalCursor();
+    const d = new Date(calCursor.y, calCursor.m + delta, 1);
+    calCursor = { y: d.getFullYear(), m: d.getMonth() };
+    SESS.set(K.calMonth, calCursor.y + '-' + pad2(calCursor.m + 1));
+    renderCalendar(plannerItems);
+  }
+
+  function renderCalendar(items) {
+    if (!el.calGrid) return;
+    const list = items || plannerItems || [];
+    ensureCalCursor();
+    const y = calCursor.y, m = calCursor.m;
+    const todayK = todayStr();
+
+    el.calTitle.textContent = calMonthLabel(y, m);
+    el.calGrid.setAttribute('aria-label', t('calAria'));
+    el.calPrev.setAttribute('aria-label', t('calPrev'));
+    el.calNext.setAttribute('aria-label', t('calNext'));
+    el.calToday.setAttribute('aria-label', t('calToday'));
+    el.calToday.textContent = t('calToday');
+
+    el.calDow.innerHTML = '';
+    for (let i = 0; i < 7; i++) {
+      const s = document.createElement('span');
+      s.textContent = I18N[lang].weekdaysFull[i];
+      el.calDow.appendChild(s);
+    }
+
+    const perDow = [0, 0, 0, 0, 0, 0, 0];
+    list.forEach(function (it) { perDow[it.day]++; });
+
+    const first = new Date(y, m, 1);
+    const offset = (first.getDay() + 6) % 7;
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const rows = Math.ceil((offset + daysInMonth) / 7);
+
+    el.calGrid.innerHTML = '';
+    for (let i = 0; i < rows * 7; i++) {
+      const d = new Date(y, m, 1 - offset + i);
+      const key = ymd(d);
+      const dow = (d.getDay() + 6) % 7;
+      const plans = perDow[dow];
+      const mins = getDay(key).minutes;
+
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mc-cell'
+        + (d.getMonth() !== m ? ' out' : '')
+        + (key === todayK ? ' today' : '')
+        + (key === selDate ? ' sel' : '');
+      b.dataset.date = key;
+      b.setAttribute('aria-pressed', key === selDate ? 'true' : 'false');
+      b.setAttribute('aria-label', t('calCellAria', { md: mdLabel(d), c: plans, n: mins }));
+
+      const num = document.createElement('span');
+      num.className = 'mc-num';
+      num.textContent = String(d.getDate());
+      b.appendChild(num);
+
+      const dots = document.createElement('span');
+      dots.className = 'mc-dots';
+      if (plans > 0) {
+        const ds = document.createElement('i');
+        ds.className = 'mc-dot s';
+        dots.appendChild(ds);
+      }
+      if (mins > 0) {
+        const df = document.createElement('i');
+        df.className = 'mc-dot f';
+        dots.appendChild(df);
+      }
+      b.appendChild(dots);
+
+      b.addEventListener('click', function () { selectDate(d); });
+      el.calGrid.appendChild(b);
+    }
+
+    const sel = dateFromStr(validDateStr(selDate) ? selDate : todayK);
+    const selDow = (sel.getDay() + 6) % 7;
+    el.calSum.textContent = t('calSummary', {
+      md: mdLabel(sel), c: perDow[selDow], n: getDay(ymd(sel)).minutes
+    });
+  }
+
   function renderFormTags() {
     if (!el.afTags) return;
     el.afTags.innerHTML = '';
@@ -2426,9 +2683,11 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
   function renderPlanner() {
     const items = readSchedule();
+    plannerItems = items;
     const wk = weekKey();
     const todayIdx = (new Date().getDay() + 6) % 7;
-    if (schedDay == null || schedDay < 0 || schedDay > 6) schedDay = todayIdx;
+    if (!validDateStr(selDate)) selDate = todayStr();
+    if (schedDay == null || schedDay < 0 || schedDay > 6) schedDay = dowOf(selDate);
 
     const total = items.length;
     let done = 0;
@@ -2457,7 +2716,10 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       b.appendChild(dot);
       b.addEventListener('click', function () {
         schedDay = i;
-        SESS.set(K.plannerDay, String(i));
+        selDate = dateForDow(i, selDate);
+        const sd = dateFromStr(selDate);
+        calCursor = { y: sd.getFullYear(), m: sd.getMonth() };
+        saveCalSession();
         renderPlanner();
       });
       el.dayTabs.appendChild(b);
@@ -2475,6 +2737,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     }
 
     renderFormTags();
+    renderCalendar(items);
     el.addToggle.textContent = el.addForm.hidden ? t('addOpen') : t('addClose');
   }
 
@@ -2932,6 +3195,10 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       el.goalInput.value = String(goalMin);
     });
 
+    if (el.calPrev) el.calPrev.addEventListener('click', function () { shiftMonth(-1); });
+    if (el.calNext) el.calNext.addEventListener('click', function () { shiftMonth(1); });
+    if (el.calToday) el.calToday.addEventListener('click', function () { selectDate(new Date()); });
+
     el.addToggle.addEventListener('click', function () {
       const open = el.addForm.hidden;
       el.addForm.hidden = !open;
@@ -3005,6 +3272,23 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
     const savedPlanDay = parseInt(SESS.get(K.plannerDay), 10);
     if (isFinite(savedPlanDay) && savedPlanDay >= 0 && savedPlanDay <= 6) schedDay = savedPlanDay;
+    /* the calendar's selected date leads; the weekday tab follows it */
+    const savedSel = SESS.get(K.calSel);
+    if (validDateStr(savedSel)) {
+      selDate = savedSel;
+      if (schedDay == null || schedDay < 0 || schedDay > 6) schedDay = dowOf(selDate);
+    } else if (schedDay != null && schedDay >= 0 && schedDay <= 6) {
+      selDate = dateForDow(schedDay, todayStr());
+    } else {
+      selDate = todayStr();
+      schedDay = dowOf(selDate);
+    }
+    const savedMonth = SESS.get(K.calMonth);
+    if (/^\d{4}-\d{2}$/.test(String(savedMonth || ''))) {
+      const p = String(savedMonth).split('-');
+      const cy = parseInt(p[0], 10), cm = parseInt(p[1], 10) - 1;
+      if (isFinite(cy) && isFinite(cm) && cm >= 0 && cm <= 11) calCursor = { y: cy, m: cm };
+    }
 
     T.durationMs = durationFor(mode);
     T.remainingMs = T.durationMs;
