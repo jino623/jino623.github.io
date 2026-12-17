@@ -455,6 +455,235 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   font-weight: 600; letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase;
 }
 
+/* ---------- focus tags ---------- */
+:root {
+  --tag-study: #2f6f6a;
+  --tag-work: #33568f;
+  --tag-read: #c4872b;
+  --tag-code: #b1562f;
+  --tag-etc: #8b7f6a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tag-study: #7cc3bd;
+    --tag-work: #93b4ea;
+    --tag-read: #e8b766;
+    --tag-code: #ef9a74;
+    --tag-etc: #a99a82;
+  }
+}
+.tag-block { margin-top: 12px; }
+.tag-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.tag-label {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 700; font-size: 11px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2);
+}
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-chip {
+  appearance: none; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  border: 1.5px solid var(--ink); border-radius: 99px; background: var(--paper-2);
+  color: var(--ink); padding: 4px 10px 3px; font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px; font-weight: 700; line-height: 1.3; white-space: nowrap;
+  box-shadow: 1.5px 1.5px 0 var(--shadow);
+  transition: transform .08s ease, box-shadow .08s ease, background .16s ease, color .16s ease;
+}
+.tag-chip .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--tc, var(--ink-3));
+  border: 1px solid var(--ink); flex: none;
+}
+.tag-chip:active { transform: translate(1px, 1px); box-shadow: none; }
+.tag-chip.on { background: var(--tc, var(--ink)); color: var(--on-accent); }
+.tag-chip.on .dot { background: var(--on-accent); }
+
+/* ---------- stopwatch ---------- */
+.preset.wide {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: center;
+  gap: 7px; padding: 8px 10px 7px;
+}
+.preset.wide .p-num { font-size: 15px; }
+.preset.wide .p-name { font-size: 12.5px; }
+.sw-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 8px; }
+.btn.sm { padding: 9px 12px 8px; font-size: 14px; }
+.btn.dim { opacity: .5; }
+.lap-list {
+  list-style: none; margin: 10px 0 0; padding: 8px 0 0;
+  border-top: 1.5px dashed var(--rule); max-height: 138px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2px; -webkit-overflow-scrolling: touch;
+}
+.lap-row {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: baseline;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.lap-i { color: var(--ink-3); font-size: 10.5px; letter-spacing: .04em; }
+.lap-total { text-align: right; color: var(--ink); font-weight: 600; }
+
+/* ---------- goal / streak ---------- */
+.goal {
+  border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper-2);
+  padding: 10px 11px 11px; box-shadow: 2px 2px 0 var(--shadow); margin-bottom: 11px;
+}
+.goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.goal-kicker {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 700; font-size: 11.5px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2);
+}
+.goal-steppers { display: flex; align-items: center; gap: 4px; flex: none; }
+.step.sm { width: 25px; height: 25px; font-size: 15px; box-shadow: 1.5px 1.5px 0 var(--shadow); }
+.goal-input {
+  width: 56px; text-align: center; font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 4px;
+  background: var(--paper-2); color: var(--ink); padding: 3px 2px;
+  -moz-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums;
+}
+.goal-input::-webkit-outer-spin-button,
+.goal-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.goal-mid { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 5px; }
+.goal-pct {
+  font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif; font-weight: 700;
+  font-size: 31px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+.goal-sub {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; color: var(--ink-2); white-space: nowrap;
+}
+.goal-bar {
+  height: 12px; border: 1.5px solid var(--ink); border-radius: 99px;
+  background: var(--paper-3); overflow: hidden; margin-top: 7px;
+}
+.goal-fill {
+  display: block; height: 100%; width: 0%; background-color: var(--accent-2);
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .24) 0 4px, transparent 4px 9px);
+  transition: width .45s ease;
+}
+.goal.reached .goal-fill { background-color: var(--accent); }
+.goal-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 8px; flex-wrap: wrap; }
+.streak {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: .04em; color: var(--ink-2);
+}
+.streak b { font-family: 'Bodoni Moda', 'Hahmlet', serif; font-size: 17px; color: var(--ink); }
+.streak-mark { color: var(--accent-2); font-size: 11px; }
+.stat-sub {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10.5px; font-weight: 600;
+  letter-spacing: .04em; color: var(--ink-3); margin-top: 1px;
+}
+
+/* ---------- tag ratio ---------- */
+.tr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 0 6px; }
+.tr-bar { display: flex; height: 17px; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; background: var(--paper-3); }
+.tr-seg { height: 100%; min-width: 0; transition: width .4s ease; }
+.tr-seg + .tr-seg { border-left: 1px solid var(--paper-2); }
+.tr-seg.untagged {
+  background-color: var(--paper-3);
+  background-image: repeating-linear-gradient(45deg, var(--ink-3) 0 2px, transparent 2px 6px);
+  opacity: .7;
+}
+.tr-legend { display: flex; flex-wrap: wrap; gap: 5px 13px; margin-top: 8px; }
+.tr-item { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); }
+.tr-dot { width: 9px; height: 9px; border-radius: 2px; background: var(--ink-3); border: 1px solid var(--ink); flex: none; }
+.tr-item b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; color: var(--ink); }
+.tr-min { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10.5px; color: var(--ink-3); letter-spacing: .03em; }
+.tr-empty { font-size: 12.5px; color: var(--ink-3); padding: 2px 0 0; }
+
+/* ---------- weekly planner ---------- */
+.week-rate { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.week-rate-text {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: .04em; color: var(--ink-2); white-space: nowrap;
+}
+.week-rate-bar {
+  display: block; flex: 1; min-width: 0; height: 9px; border: 1.5px solid var(--ink);
+  border-radius: 99px; background: var(--paper-3); overflow: hidden;
+}
+.week-rate-bar span { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .35s ease; }
+.day-tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.day-tab {
+  appearance: none; border: 1.5px solid var(--ink); background: var(--paper-2); color: var(--ink);
+  border-radius: 4px; padding: 6px 2px 5px; cursor: pointer; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  box-shadow: 1.5px 1.5px 0 var(--shadow);
+}
+.day-tab .dt-name {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-weight: 700; font-size: 12px;
+  letter-spacing: .04em; line-height: 1; white-space: nowrap;
+}
+.day-tab .dt-dot { width: 5px; height: 5px; border-radius: 50%; background: transparent; border: 1px solid var(--ink-3); }
+.day-tab.has .dt-dot { background: var(--ink-2); border-color: var(--ink-2); }
+.day-tab.today .dt-name { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 2px; }
+.day-tab.today:not(.sel) { border-color: var(--accent-2); box-shadow: 1.5px 1.5px 0 var(--accent-2); }
+.day-tab.sel { background: var(--ink); color: var(--paper-2); box-shadow: none; transform: translate(1px, 1px); }
+.day-tab.sel .dt-dot { border-color: var(--paper-3); }
+.day-tab.sel.has .dt-dot { background: var(--accent-2); border-color: var(--accent-2); }
+.day-items { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; min-height: 26px; }
+.sched-item {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  border: 1.5px solid var(--rule); border-radius: 5px; background: var(--paper-2); padding: 7px 9px;
+}
+.sched-item.done { background: var(--ch-bg); }
+.sched-item.done .sched-title { text-decoration: line-through; color: var(--ink-3); }
+.sched-check {
+  appearance: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink);
+  background: var(--paper-2); color: transparent; cursor: pointer; font-size: 12px; font-weight: 800;
+  line-height: 1; display: grid; place-items: center; padding: 0;
+}
+.sched-item.done .sched-check { background: var(--tc, var(--ink-2)); color: var(--on-accent); }
+.sched-main { min-width: 0; }
+.sched-line1 { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.sched-time {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; font-weight: 600;
+  color: var(--ink); flex: none; font-variant-numeric: tabular-nums;
+}
+.sched-title { font-size: 14px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sched-line2 { display: flex; align-items: center; gap: 5px; margin-top: 2px; flex-wrap: wrap; }
+.sched-chip {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: .03em; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 99px;
+  padding: 1px 6px 0; line-height: 1.4; white-space: nowrap;
+}
+.sched-acts { display: flex; align-items: center; gap: 3px; flex: none; }
+.sched-play {
+  appearance: none; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--paper-2);
+  color: var(--ink); font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: 11.5px;
+  padding: 4px 9px 3px; cursor: pointer; white-space: nowrap; box-shadow: 1.5px 1.5px 0 var(--shadow);
+}
+.sched-play:active { transform: translate(1px, 1px); box-shadow: none; }
+.sched-del {
+  appearance: none; border: 0; background: transparent; color: var(--ink-3); font-size: 14px;
+  line-height: 1; cursor: pointer; padding: 5px 3px; border-radius: 4px; min-width: 22px;
+}
+.sched-del.arm { color: var(--accent-2); font-size: 10.5px; font-weight: 800; letter-spacing: .02em; }
+.empty {
+  text-align: center; font-size: 12.5px; color: var(--ink-3); padding: 14px 6px;
+  border: 1.5px dashed var(--rule); border-radius: 5px; line-height: 1.5;
+}
+.add-toggle {
+  width: 100%; margin-top: 10px; appearance: none; border: 1.5px dashed var(--ink-3);
+  background: transparent; color: var(--ink-2); border-radius: 5px; padding: 9px;
+  font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: 13.5px; cursor: pointer;
+}
+.add-toggle:hover { border-color: var(--ink); color: var(--ink); }
+.add-form {
+  margin-top: 10px; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper-2);
+  padding: 10px; display: flex; flex-direction: column; gap: 8px; box-shadow: 2px 2px 0 var(--shadow);
+}
+.af-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+.af-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 120px; }
+.af-field > span {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
+}
+.af-field input {
+  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink);
+  padding: 7px 8px; font-family: 'Pretendard', sans-serif; font-size: 14px; font-weight: 600;
+  width: 100%; min-width: 0;
+}
+.af-field.af-time { flex: 0 0 98px; }
+.af-field.af-target { flex: 0 0 80px; }
+.af-tags { display: flex; flex-wrap: wrap; gap: 5px; flex: 1 1 auto; }
+.af-tags .tag-chip { font-size: 11.5px; padding: 3px 8px 2px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
@@ -512,6 +741,14 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
             </div>
           </div>
 
+          <div class="tag-block">
+            <div class="tag-head">
+              <span class="tag-label" data-i18n="tagLabel">집중 태그</span>
+              <span class="hint" data-i18n="tagHint">통계에 태그별로 쌓여요</span>
+            </div>
+            <div class="tag-row" id="tagRow" role="group" aria-label="Focus tag"></div>
+          </div>
+
           <div class="presets" role="group" aria-label="Timer presets">
             <button type="button" class="preset on" data-mode="focus25" aria-pressed="true">
               <span class="p-num">25</span><span class="p-name" data-i18n="modeNames.focus25">포모도로</span>
@@ -524,6 +761,9 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
             </button>
             <button type="button" class="preset" data-mode="break5" aria-pressed="false">
               <span class="p-num">05</span><span class="p-name" data-i18n="modeNames.break5">휴식</span>
+            </button>
+            <button type="button" class="preset wide" data-mode="stopwatch" aria-pressed="false">
+              <span class="p-num" aria-hidden="true">∞</span><span class="p-name" data-i18n="modeNames.stopwatch">스톱워치 · 카운트업</span>
             </button>
           </div>
 
@@ -541,22 +781,108 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
             <button type="button" class="btn primary" id="startBtn">시작</button>
             <button type="button" class="btn ghost" id="resetBtn" data-i18n="btnReset">리셋</button>
           </div>
+          <div class="sw-row" id="swRow" hidden>
+            <button type="button" class="btn ghost sm" id="lapBtn">구간</button>
+            <button type="button" class="btn primary sm" id="saveBtn">집중 저장</button>
+          </div>
+          <ol class="lap-list" id="lapList" hidden aria-label="Lap times"></ol>
           <div class="toast" id="toast" role="status" aria-live="polite"></div>
         </div>
       </article>
 
-      <!-- ================= THEMES ================= -->
-      <section class="print panel themes-card" aria-labelledby="themesTitle">
+      <!-- ================= FOCUS STATS ================= -->
+      <section class="print panel stats-card" aria-labelledby="statsTitle">
         <div class="panel-head">
-          <h2 id="themesTitle" data-i18n="themesTitle">테마</h2>
-          <span class="micro" data-i18n="themesSub">THEMES</span>
+          <h2 id="statsTitle" data-i18n="statsTitle">집중 통계</h2>
+          <span class="micro" data-i18n="statsSub">FOCUS STATS</span>
         </div>
-        <div class="theme-grid" id="themeGrid"></div>
-        <p class="note" id="themeNote" data-i18n="themeNote">테마를 바꾸면 타이머 배경과 포인트 색이 함께 바뀌어요.</p>
+
+        <div class="goal" id="goalBox">
+          <div class="goal-top">
+            <span class="goal-kicker" data-i18n="goalTitle">오늘 목표</span>
+            <div class="goal-steppers">
+              <button type="button" class="step sm" id="goalMinus" aria-label="−15">−</button>
+              <input type="number" class="goal-input" id="goalInput" min="15" max="720" step="15" inputmode="numeric" value="120" aria-label="Daily goal (minutes)">
+              <button type="button" class="step sm" id="goalPlus" aria-label="+15">+</button>
+            </div>
+          </div>
+          <div class="goal-mid">
+            <span class="goal-pct" id="goalPct">0%</span>
+            <span class="goal-sub" id="goalSub">0 / 120분</span>
+          </div>
+          <div class="goal-bar" id="goalBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="goal-fill" id="goalFill"></span>
+          </div>
+          <div class="goal-foot">
+            <span class="streak">
+              <span class="streak-mark" aria-hidden="true">◈</span>
+              <span data-i18n="streakLabel">연속 집중</span>
+              <b id="streakNum">0</b><span data-i18n="streakUnit">일</span>
+            </span>
+            <span class="hint" data-i18n="goalHint">15분 단위로 조절</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num"><span id="statToday">0</span><small data-i18n="unitMin">분</small></div>
+            <div class="stat-label" data-i18n="statToday">오늘</div>
+            <div class="stat-sub" id="statTodayCount">0회</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span id="statWeek">0</span><small data-i18n="unitMin">분</small></div>
+            <div class="stat-label" data-i18n="statWeek">이번 주</div>
+            <div class="stat-sub" id="statWeekCount">0회</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span id="statTotal">0</span><small id="statTotalUnit">분</small></div>
+            <div class="stat-label" data-i18n="statTotal">전체 누적</div>
+            <div class="stat-sub" id="statTotalCount">0회</div>
+          </div>
+        </div>
+
+        <div class="chart-head">
+          <span class="chart-title" data-i18n="weekTitle">최근 7일</span>
+          <span class="chart-total" id="weekTotal"></span>
+        </div>
+        <div class="chart" id="chart" role="img" aria-label="최근 7일 집중 시간 막대 그래프"></div>
+
+        <div class="tr-head">
+          <span class="chart-title" data-i18n="tagRatioTitle">태그별 집중 비율</span>
+          <span class="chart-total" id="tagTotal"></span>
+        </div>
+        <div class="tr-bar" id="tagBar"></div>
+        <div class="tr-legend" id="tagLegend"></div>
       </section>
 
     </div>
     <div class="col">
+
+      <!-- ================= WEEKLY PLANNER ================= -->
+      <section class="print panel planner-card" aria-labelledby="planTitle">
+        <div class="panel-head">
+          <h2 id="planTitle" data-i18n="plannerTitle">주간 공부 스케줄</h2>
+          <span class="micro" data-i18n="plannerSub">WEEKLY PLANNER</span>
+        </div>
+        <div class="week-rate">
+          <span class="week-rate-text" id="weekRateText">이번 주 0 / 0</span>
+          <span class="week-rate-bar" id="weekRateBar"><span id="weekRateFill"></span></span>
+        </div>
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="요일 선택"></div>
+        <div class="day-items" id="dayItems"></div>
+        <button type="button" class="add-toggle" id="addToggle" aria-expanded="false">+ 일정 추가</button>
+        <form class="add-form" id="addForm" hidden>
+          <div class="af-row">
+            <label class="af-field af-time"><span data-i18n="addTime">시간</span><input type="time" id="afTime" value="19:00"></label>
+            <label class="af-field af-target"><span data-i18n="addTarget">목표 분</span><input type="number" id="afTarget" min="5" max="180" step="5" value="50" inputmode="numeric"></label>
+          </div>
+          <label class="af-field"><span data-i18n="addTask">할 일 / 과목</span><input type="text" id="afTask" maxlength="40"></label>
+          <div class="af-row">
+            <div class="af-tags" id="afTags" role="group" aria-label="Tag"></div>
+            <button type="submit" class="btn primary sm" id="afAdd" data-i18n="addBtn">추가</button>
+          </div>
+        </form>
+      </section>
 
       <!-- ================= NOISE MIXER ================= -->
       <section class="print panel mixer-card" aria-labelledby="mixerTitle">
@@ -630,31 +956,14 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
         <p class="audio-note" id="audioNote" hidden></p>
       </section>
 
-      <!-- ================= FOCUS LOG ================= -->
-      <section class="print panel log-card" aria-labelledby="logTitle">
+      <!-- ================= THEMES ================= -->
+      <section class="print panel themes-card" aria-labelledby="themesTitle">
         <div class="panel-head">
-          <h2 id="logTitle" data-i18n="logTitle">집중 기록</h2>
-          <span class="micro" data-i18n="logSub">FOCUS LOG</span>
+          <h2 id="themesTitle" data-i18n="themesTitle">테마</h2>
+          <span class="micro" data-i18n="themesSub">THEMES</span>
         </div>
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-num"><span id="statDone">0</span><small data-i18n="unitCount">회</small></div>
-            <div class="stat-label" data-i18n="statDone">오늘 완료</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num"><span id="statToday">0</span><small data-i18n="unitMin">분</small></div>
-            <div class="stat-label" data-i18n="statToday">오늘 집중</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num"><span id="statTotal">0</span><small id="statTotalUnit">분</small></div>
-            <div class="stat-label" data-i18n="statTotal">누적 집중</div>
-          </div>
-        </div>
-        <div class="chart-head">
-          <span class="chart-title" data-i18n="weekTitle">최근 7일</span>
-          <span class="chart-total" id="weekTotal"></span>
-        </div>
-        <div class="chart" id="chart" role="img" aria-label="최근 7일 집중 시간 막대 그래프"></div>
+        <div class="theme-grid" id="themeGrid"></div>
+        <p class="note" id="themeNote" data-i18n="themeNote">테마를 바꾸면 타이머 배경과 포인트 색이 함께 바뀌어요.</p>
       </section>
 
     </div>
@@ -684,8 +993,9 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       brandSub: 'DANBI FOCUS · STUDIO TIMER',
       kickerFocus: 'FOCUS SESSION',
       kickerBreak: 'BREAK TIME',
-      modeNames: { focus25: '포모도로', deep50: '딥워크', custom: '자유', break5: '휴식' },
-      modeLabel: { focus25: '포모도로 · 25분', deep50: '딥워크 · 50분', custom: '자유 · {n}분', break5: '휴식 · 5분' },
+      kickerStopwatch: 'STOPWATCH',
+      modeNames: { focus25: '포모도로', deep50: '딥워크', custom: '자유', break5: '휴식', stopwatch: '스톱워치 · 카운트업' },
+      modeLabel: { focus25: '포모도로 · 25분', deep50: '딥워크 · 50분', custom: '자유 · {n}분', break5: '휴식 · 5분', stopwatch: '스톱워치 · 카운트업' },
       btnStart: '시작', btnPause: '일시정지', btnResume: '계속', btnReset: '리셋',
       minUnit: '분',
       customHint: '1~180분 사이로 설정',
@@ -699,24 +1009,50 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       chSub: { rain: 'RAIN', fire: 'FIREPLACE', waves: 'WAVES', noise: 'FOCUS NOISE' },
       volAria: '{name} 볼륨', toggleAria: '{name} 소리 켜기/끄기',
       audioUnsupported: '이 환경에서는 Web Audio를 쓸 수 없어 백색소음과 차임벨이 재생되지 않아요. 타이머와 기록은 그대로 쓸 수 있어요.',
-      logTitle: '집중 기록', logSub: 'FOCUS LOG',
-      statDone: '오늘 완료', statToday: '오늘 집중', statTotal: '누적 집중',
-      unitCount: '회', unitMin: '분', unitHour: '시간',
+      logTitle: '집중 통계', logSub: 'FOCUS STATS', statsTitle: '집중 통계', statsSub: 'FOCUS STATS',
+      statDone: '오늘 완료', statToday: '오늘', statWeek: '이번 주', statTotal: '전체 누적',
+      unitCount: '회', unitMin: '분', unitHour: '시간', countTimes: '{n}회',
+      goalTitle: '오늘 목표', goalHint: '15분 단위로 조절', goalSub: '{cur} / {goal}분',
+      goalBarAria: '오늘 목표 {p}퍼센트, {cur}분 중 {goal}분',
+      streakLabel: '연속 집중', streakUnit: '일',
+      tagLabel: '집중 태그', tagHint: '통계에 태그별로 쌓여요',
+      tags: { study: '공부', work: '업무', read: '독서', code: '코딩', etc: '기타' },
+      tagUntagged: '미분류', tagRatioTitle: '태그별 집중 비율',
+      tagRatioEmpty: '아직 기록이 없어요. 타이머를 한 번 돌려 보세요.',
+      tagTotal: '합계 {n}분',
+      swName: '스톱워치', btnLap: '구간', btnSave: '집중 저장', lapLabel: '구간 기록',
+      toastLap: '{n}구간 · 누적 {time}',
+      toastStopwatchSaved: '{time} 집중 저장! {n}분으로 쌓았어요 · 오늘 {c}회째',
+      toastStopwatchShort: '{time} 집중을 1분으로 기록했어요 · 오늘 {c}회째',
+      toastNeedSec: '10초 이상 집중해야 저장할 수 있어요.',
+      swBusy: '스톱워치 기록이 아직 저장되지 않았어요. 먼저 저장하거나 리셋해 주세요.',
+      plannerTitle: '주간 공부 스케줄', plannerSub: 'WEEKLY PLANNER',
+      weekRate: '이번 주 {d} / {t} 완료', weekRateAria: '이번 주 스케줄 {p}퍼센트 완료',
+      addOpen: '+ 일정 추가', addClose: '닫기', addBtn: '추가',
+      addTime: '시간', addTarget: '목표 분', addTask: '할 일 / 과목',
+      taskPlaceholder: '예: 수학 오답 정리',
+      emptyDay: '이 요일에는 일정이 없어요. 아래에서 추가해 보세요.',
+      startNow: '바로 시작', startNowAria: '{title} 바로 시작',
+      doneAria: '{title} 완료 체크', deleteAria: '{title} 삭제', confirmDelete: '삭제?',
+      toastSchedAdded: '일정을 추가했어요.', toastSchedDeleted: '일정을 삭제했어요.',
+      toastSchedStart: '{tag} {n}분 집중을 시작해요.', toastNeedTitle: '할 일을 먼저 적어 주세요.',
       weekTitle: '최근 7일', weekTotal: '7일 합계 {n}분',
       ariaChart: '최근 7일 집중 시간 막대 그래프',
-      toastFocus: '{n}분 집중 완료! 오늘 {c}회째예요.',
+      toastFocus: '{n}분 집중 완료! ({tag}) 오늘 {c}회째예요.',
       toastBreak: '휴식 끝! 다시 집중해 볼까요?',
-      footer1: '단비 포커스 · 프로토타입 v0.1',
+      footer1: '단비 포커스 · 프로토타입 v0.2',
       footer2: '오프라인 동작 · 기록은 이 기기에만 저장돼요',
-      weekdays: ['일', '월', '화', '수', '목', '금', '토']
+      weekdays: ['일', '월', '화', '수', '목', '금', '토'],
+      weekdaysFull: ['월', '화', '수', '목', '금', '토', '일']
     },
     en: {
       brandName: 'Danbi Focus',
       brandSub: 'DANBI FOCUS · STUDIO TIMER',
       kickerFocus: 'FOCUS SESSION',
       kickerBreak: 'BREAK TIME',
-      modeNames: { focus25: 'Pomodoro', deep50: 'Deep Work', custom: 'Custom', break5: 'Break' },
-      modeLabel: { focus25: 'Pomodoro · 25 min', deep50: 'Deep work · 50 min', custom: 'Custom · {n} min', break5: 'Break · 5 min' },
+      kickerStopwatch: 'STOPWATCH',
+      modeNames: { focus25: 'Pomodoro', deep50: 'Deep Work', custom: 'Custom', break5: 'Break', stopwatch: 'Stopwatch · count-up' },
+      modeLabel: { focus25: 'Pomodoro · 25 min', deep50: 'Deep work · 50 min', custom: 'Custom · {n} min', break5: 'Break · 5 min', stopwatch: 'Stopwatch · count-up' },
       btnStart: 'Start', btnPause: 'Pause', btnResume: 'Resume', btnReset: 'Reset',
       minUnit: 'min',
       customHint: 'Set between 1 and 180',
@@ -730,16 +1066,41 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       chSub: { rain: 'RAIN', fire: 'FIREPLACE', waves: 'WAVES', noise: 'FOCUS NOISE' },
       volAria: '{name} volume', toggleAria: 'Toggle {name}',
       audioUnsupported: 'Web Audio isn’t available here, so the white noise and chime stay silent. The timer and log still work.',
-      logTitle: 'Focus Log', logSub: 'FOCUS LOG',
-      statDone: 'Done today', statToday: 'Focus today', statTotal: 'All-time',
-      unitCount: '', unitMin: 'min', unitHour: 'hr',
+      logTitle: 'Focus Stats', logSub: 'FOCUS STATS', statsTitle: 'Focus Stats', statsSub: 'FOCUS STATS',
+      statDone: 'Done today', statToday: 'Today', statWeek: 'This week', statTotal: 'All-time',
+      unitCount: '', unitMin: 'min', unitHour: 'hr', countTimes: '{n}×',
+      goalTitle: 'Today’s goal', goalHint: 'steps of 15 min', goalSub: '{cur} / {goal} min',
+      goalBarAria: 'Today’s goal {p} percent, {cur} of {goal} minutes',
+      streakLabel: 'Streak', streakUnit: 'days',
+      tagLabel: 'Focus tag', tagHint: 'tracked by tag in your stats',
+      tags: { study: 'Study', work: 'Work', read: 'Reading', code: 'Coding', etc: 'Other' },
+      tagUntagged: 'Untagged', tagRatioTitle: 'Focus by tag',
+      tagRatioEmpty: 'No sessions yet. Run the timer once to start.',
+      tagTotal: '{n} min total',
+      swName: 'Stopwatch', btnLap: 'Lap', btnSave: 'Save focus', lapLabel: 'Lap times',
+      toastLap: 'Lap {n} · {time} total',
+      toastStopwatchSaved: '{time} saved as {n} min · {c} today',
+      toastStopwatchShort: '{time} logged as 1 min · {c} today',
+      toastNeedSec: 'Focus for at least 10 seconds to save.',
+      swBusy: 'Your stopwatch time isn’t saved yet. Save it or reset first.',
+      plannerTitle: 'Weekly Study Plan', plannerSub: 'WEEKLY PLANNER',
+      weekRate: 'This week {d} / {t} done', weekRateAria: 'This week’s plan {p} percent done',
+      addOpen: '+ Add a session', addClose: 'Close', addBtn: 'Add',
+      addTime: 'Time', addTarget: 'Target min', addTask: 'Task / subject',
+      taskPlaceholder: 'e.g. Math review',
+      emptyDay: 'Nothing planned for this day. Add one below.',
+      startNow: 'Start now', startNowAria: 'Start {title} now',
+      doneAria: 'Tick {title} done', deleteAria: 'Delete {title}', confirmDelete: 'Delete?',
+      toastSchedAdded: 'Session added.', toastSchedDeleted: 'Session deleted.',
+      toastSchedStart: 'Starting {n} min of {tag}.', toastNeedTitle: 'Write the task first.',
       weekTitle: 'Last 7 days', weekTotal: '7-day total {n} min',
       ariaChart: 'Bar chart of focus minutes over the last 7 days',
-      toastFocus: '{n} min focus complete! That makes {c} today.',
+      toastFocus: '{n} min focus complete! ({tag}) That’s {c} today.',
       toastBreak: 'Break’s over — ready to focus again?',
-      footer1: 'Danbi Focus · prototype v0.1',
+      footer1: 'Danbi Focus · prototype v0.2',
       footer2: 'Works offline · records stay on this device',
-      weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+      weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      weekdaysFull: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
     }
   };
 
@@ -764,6 +1125,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   const STORE = {
     get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { window.localStorage.setItem(k, String(v)); } catch (e) {} },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} },
     keys: function () {
       const out = [];
       try {
@@ -775,16 +1137,29 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       return out;
     }
   };
+  const SESS = {
+    get: function (k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.sessionStorage.setItem(k, String(v)); } catch (e) {} }
+  };
   const K = {
     lang: 'danbi.lang',
     theme: 'danbi.theme',
     mode: 'danbi.mode',
     custom: 'danbi.customMin',
+    tag: 'danbi.tag',
+    goal: 'danbi.goalMin',
     vol: function (id) { return 'danbi.vol.' + id; },
     dayPrefix: 'danbi.day.',
     dayDone: function (d) { return 'danbi.day.' + d + '.done'; },
-    dayMin: function (d) { return 'danbi.day.' + d + '.minutes'; }
+    dayMin: function (d) { return 'danbi.day.' + d + '.minutes'; },
+    logPrefix: 'danbi.log.',
+    schedPrefix: 'danbi.schedule.',
+    schedDone: function (id) { return 'danbi.schedule.' + id + '.done'; },
+    plannerDay: 'danbi.plannerDay'
   };
+  const TAGS = ['study', 'work', 'read', 'code', 'etc'];
+  const TAG_VAR = { study: '--tag-study', work: '--tag-work', read: '--tag-read', code: '--tag-code', etc: '--tag-etc' };
+  function tagColor(id) { return 'var(' + (TAG_VAR[id] || '--tag-etc') + ')'; }
 
   /* =========================================================
      3. Themes
@@ -1042,7 +1417,8 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     focus25: { kind: 'focus', mins: 25 },
     deep50: { kind: 'focus', mins: 50 },
     custom: { kind: 'focus', mins: null },
-    break5: { kind: 'break', mins: 5 }
+    break5: { kind: 'break', mins: 5 },
+    stopwatch: { kind: 'stopwatch', mins: null }
   };
   const CH_IDS = ['rain', 'fire', 'waves', 'noise'];
   const DIAL_R = 126;
@@ -1051,6 +1427,10 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   let theme = 'night';
   let mode = 'focus25';
   let customMin = 15;
+  let curTag = 'study';
+  let goalMin = 120;
+  let schedDay = null;
+  let planTag = 'study';
 
   const T = {
     durationMs: 25 * 60000,
@@ -1059,7 +1439,11 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     endAt: 0,
     tickId: null,
     finishId: null,
-    doneToken: 0
+    doneToken: 0,
+    elapsedMs: 0,
+    baseElapsed: 0,
+    segStart: 0,
+    laps: []
   };
 
   function durationFor(m) {
@@ -1090,17 +1474,49 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     customPresetNum: $('#customPresetNum'),
     startBtn: $('#startBtn'),
     resetBtn: $('#resetBtn'),
+    swRow: $('#swRow'),
+    lapBtn: $('#lapBtn'),
+    saveBtn: $('#saveBtn'),
+    lapList: $('#lapList'),
+    tagRow: $('#tagRow'),
     toast: $('#toast'),
     timerCard: $('#timerCard'),
     themeGrid: $('#themeGrid'),
     themeNote: $('#themeNote'),
     audioNote: $('#audioNote'),
-    statDone: $('#statDone'),
+    goalBox: $('#goalBox'),
+    goalPct: $('#goalPct'),
+    goalSub: $('#goalSub'),
+    goalFill: $('#goalFill'),
+    goalBar: $('#goalBar'),
+    goalInput: $('#goalInput'),
+    goalMinus: $('#goalMinus'),
+    goalPlus: $('#goalPlus'),
+    streakNum: $('#streakNum'),
     statToday: $('#statToday'),
+    statWeek: $('#statWeek'),
     statTotal: $('#statTotal'),
     statTotalUnit: $('#statTotalUnit'),
+    statTodayCount: $('#statTodayCount'),
+    statWeekCount: $('#statWeekCount'),
+    statTotalCount: $('#statTotalCount'),
     chart: $('#chart'),
-    weekTotal: $('#weekTotal')
+    weekTotal: $('#weekTotal'),
+    tagBar: $('#tagBar'),
+    tagLegend: $('#tagLegend'),
+    tagTotal: $('#tagTotal'),
+    dayTabs: $('#dayTabs'),
+    dayItems: $('#dayItems'),
+    weekRateText: $('#weekRateText'),
+    weekRateBar: $('#weekRateBar'),
+    weekRateFill: $('#weekRateFill'),
+    addToggle: $('#addToggle'),
+    addForm: $('#addForm'),
+    afTime: $('#afTime'),
+    afTarget: $('#afTarget'),
+    afTask: $('#afTask'),
+    afTags: $('#afTags'),
+    afAdd: $('#afAdd')
   };
 
   /* =========================================================
@@ -1141,7 +1557,39 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     }
   }
 
+  function fmtStopwatch(ms) {
+    const sec = Math.floor(Math.max(0, ms) / 1000);
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    return h > 0 ? (h + ':' + pad2(m) + ':' + pad2(s)) : (pad2(m) + ':' + pad2(s));
+  }
+
+  function renderStopwatch() {
+    const ms = Math.max(0, T.elapsedMs);
+    const txt = fmtStopwatch(ms);
+    el.time.textContent = txt;
+    if (txt.length > 5) el.time.classList.add('long'); else el.time.classList.remove('long');
+
+    const prog = (ms % 60000) / 60000;
+    el.prog.style.strokeDasharray = CIRC.toFixed(2) + ' ' + CIRC.toFixed(2);
+    el.prog.style.strokeDashoffset = (CIRC * (1 - prog)).toFixed(2);
+    el.prog.style.opacity = ms > 0 ? '1' : '0';
+    if (ms > 0) {
+      const ang = (-90 + 360 * prog) * Math.PI / 180;
+      el.knob.setAttribute('cx', (160 + DIAL_R * Math.cos(ang)).toFixed(2));
+      el.knob.setAttribute('cy', (160 + DIAL_R * Math.sin(ang)).toFixed(2));
+      el.knob.setAttribute('opacity', '1');
+    } else {
+      el.knob.setAttribute('opacity', '0');
+    }
+
+    el.saveBtn.classList.toggle('dim', ms < 10000);
+    el.lapBtn.classList.toggle('dim', ms <= 0);
+  }
+
   function renderTimer() {
+    if (mode === 'stopwatch') { renderStopwatch(); return; }
     const total = T.durationMs;
     const rem = Math.max(0, T.remainingMs);
     const sec = Math.ceil(rem / 1000);
@@ -1168,6 +1616,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
   function updateKicker() {
     const cfg = MODES[mode];
+    if (mode === 'stopwatch') { el.kickerText.textContent = t('kickerStopwatch'); return; }
     el.kickerText.textContent = (cfg && cfg.kind === 'break') ? t('kickerBreak') : t('kickerFocus');
   }
 
@@ -1179,10 +1628,18 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   function syncControls() {
     let label = t('btnStart');
     if (T.running) label = t('btnPause');
+    else if (mode === 'stopwatch') label = T.elapsedMs > 0 ? t('btnResume') : t('btnStart');
     else if (T.remainingMs < T.durationMs - 50) label = t('btnResume');
     el.startBtn.textContent = label;
     el.startBtn.setAttribute('aria-label', label);
     el.body.classList.toggle('running', T.running);
+
+    const sw = (mode === 'stopwatch');
+    el.swRow.hidden = !sw;
+    el.lapList.hidden = !sw || T.laps.length === 0;
+    el.lapBtn.textContent = t('btnLap');
+    el.saveBtn.textContent = t('btnSave');
+    el.lapList.setAttribute('aria-label', t('lapLabel'));
   }
 
   function syncPresets() {
@@ -1207,6 +1664,11 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
   function tick() {
     if (!T.running) return;
+    if (mode === 'stopwatch') {
+      T.elapsedMs = T.baseElapsed + (Date.now() - T.segStart);
+      renderStopwatch();
+      return;
+    }
     T.remainingMs = T.endAt - Date.now();
     if (T.remainingMs <= 0) {
       T.remainingMs = 0;
@@ -1239,9 +1701,9 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     Sound.chime();
 
     if (!isBreak) {
-      const c = addRecord(mins);
-      showToast(t('toastFocus', { n: mins, c: c }), 4200);
-      renderLog();
+      const c = addRecord(mins, mins * 60, curTag, mode);
+      showToast(t('toastFocus', { n: mins, c: c, tag: t('tags.' + curTag) }), 4200);
+      renderStats();
     } else {
       showToast(t('toastBreak'), 3600);
     }
@@ -1263,11 +1725,21 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     if (T.running) return;
     clearFinish();
     T.doneToken++;
+    Sound.unlock();
+    if (mode === 'stopwatch') {
+      T.baseElapsed = T.elapsedMs;
+      T.segStart = Date.now();
+      T.running = true;
+      clearTick();
+      T.tickId = setInterval(tick, 200);
+      syncControls();
+      renderStopwatch();
+      return;
+    }
     if (T.remainingMs <= 0) {
       T.durationMs = durationFor(mode);
       T.remainingMs = T.durationMs;
     }
-    Sound.unlock();
     T.running = true;
     T.endAt = Date.now() + T.remainingMs;
     clearTick();
@@ -1278,7 +1750,12 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
   function pauseTimer() {
     if (!T.running) return;
-    T.remainingMs = Math.max(0, T.endAt - Date.now());
+    if (mode === 'stopwatch') {
+      T.elapsedMs = T.baseElapsed + (Date.now() - T.segStart);
+      T.baseElapsed = T.elapsedMs;
+    } else {
+      T.remainingMs = Math.max(0, T.endAt - Date.now());
+    }
     T.running = false;
     clearTick();
     syncControls();
@@ -1290,10 +1767,20 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     clearFinish();
     T.running = false;
     T.doneToken++;
+    hideToast();
+    el.timerCard.classList.remove('done');
+    if (mode === 'stopwatch') {
+      T.elapsedMs = 0;
+      T.baseElapsed = 0;
+      T.laps = [];
+      renderLaps();
+      syncControls();
+      updateModeLabel();
+      renderStopwatch();
+      return;
+    }
     T.durationMs = durationFor(mode);
     T.remainingMs = T.durationMs;
-    el.timerCard.classList.remove('done');
-    hideToast();
     syncControls();
     updateModeLabel();
     renderTimer();
@@ -1301,10 +1788,23 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
   function setMode(m, save) {
     if (!MODES[m]) return;
+    if (mode === 'stopwatch' && m !== 'stopwatch') {
+      const pe = T.running ? (T.baseElapsed + (Date.now() - T.segStart)) : T.elapsedMs;
+      if (pe >= 10000) {
+        showToast(t('swBusy'), 4400);
+        return;
+      }
+    }
     clearTick();
     clearFinish();
     T.running = false;
     T.doneToken++;
+    if (mode === 'stopwatch' && m !== 'stopwatch') {
+      T.elapsedMs = 0;
+      T.baseElapsed = 0;
+      T.laps = [];
+      renderLaps();
+    }
     mode = m;
     T.durationMs = durationFor(mode);
     T.remainingMs = T.durationMs;
@@ -1352,14 +1852,50 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     };
   }
 
-  function addRecord(mins) {
+  function addRecord(mins, sec, tag, modeId) {
     const d = todayStr();
     const cur = getDay(d);
     const nextDone = cur.done + 1;
     const nextMin = cur.minutes + mins;
     STORE.set(K.dayDone(d), String(nextDone));
     STORE.set(K.dayMin(d), String(nextMin));
+    try {
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      STORE.set(K.logPrefix + id, JSON.stringify({
+        d: d,
+        m: mins,
+        s: (sec == null ? mins * 60 : sec),
+        tag: (TAGS.indexOf(tag) >= 0 ? tag : curTag),
+        mode: modeId || mode,
+        t: Date.now()
+      }));
+    } catch (e) {}
     return nextDone;
+  }
+
+  function totalSessions() {
+    let sum = 0;
+    STORE.keys().forEach(function (k) {
+      if (k.indexOf(K.dayPrefix) === 0 && k.slice(-5) === '.done') {
+        const v = parseInt(STORE.get(k) || '0', 10);
+        if (isFinite(v) && v > 0) sum += v;
+      }
+    });
+    return sum;
+  }
+
+  function readSessions() {
+    const out = [];
+    STORE.keys().forEach(function (k) {
+      if (k.indexOf(K.logPrefix) !== 0) return;
+      const raw = STORE.get(k);
+      if (!raw) return;
+      try {
+        const o = JSON.parse(raw);
+        if (o && typeof o.d === 'string') out.push(o);
+      } catch (e) {}
+    });
+    return out;
   }
 
   function totalMinutes() {
@@ -1383,21 +1919,59 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     return out;
   }
 
-  function renderLog() {
-    const today = getDay(todayStr());
-    el.statDone.textContent = String(today.done);
-    el.statToday.textContent = String(today.minutes);
-
-    const total = totalMinutes();
-    if (total >= 120) {
-      const h = total / 60;
-      el.statTotal.textContent = (h >= 100 ? String(Math.round(h)) : h.toFixed(1).replace(/\.0$/, ''));
-      el.statTotalUnit.textContent = t('unitHour');
-    } else {
-      el.statTotal.textContent = String(total);
-      el.statTotalUnit.textContent = t('unitMin');
+  function mondayOf(date) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const dow = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - dow);
+    return d;
+  }
+  function weekRange() {
+    const m = mondayOf(new Date());
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      days.push(ymd(new Date(m.getFullYear(), m.getMonth(), m.getDate() + i)));
     }
+    return { monday: m, days: days };
+  }
+  function weekKey() { return ymd(mondayOf(new Date())); }
 
+  function streakDays() {
+    let n = 0;
+    const now = new Date();
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (getDay(ymd(d)).minutes <= 0) d.setDate(d.getDate() - 1);
+    while (n < 3650 && getDay(ymd(d)).minutes > 0) {
+      n++;
+      d.setDate(d.getDate() - 1);
+    }
+    return n;
+  }
+
+  /* =========================================================
+     11. Daily goal & focus stats
+     ========================================================= */
+  function renderGoal() {
+    const today = getDay(todayStr());
+    const pct = goalMin > 0 ? Math.max(0, Math.round(today.minutes / goalMin * 100)) : 0;
+    el.goalPct.textContent = pct + '%';
+    el.goalFill.style.width = clampNum(pct, 0, 100) + '%';
+    el.goalSub.textContent = t('goalSub', { cur: today.minutes, goal: goalMin });
+    el.goalBox.classList.toggle('reached', today.minutes >= goalMin && goalMin > 0);
+    el.goalInput.value = String(goalMin);
+    el.goalBar.setAttribute('aria-valuenow', String(clampNum(pct, 0, 100)));
+    el.goalBar.setAttribute('aria-label', t('goalBarAria', { p: pct, cur: today.minutes, goal: goalMin }));
+  }
+
+  function setGoal(v, save) {
+    const n = Math.round(Number(v));
+    if (!isFinite(n)) return;
+    goalMin = clampNum(n, 15, 720);
+    el.goalInput.value = String(goalMin);
+    if (save) STORE.set(K.goal, String(goalMin));
+    renderGoal();
+  }
+
+  function renderChart() {
     const days = last7Days();
     const vals = days.map(function (d) { return getDay(d.date).minutes; });
     const max = Math.max.apply(null, [1].concat(vals));
@@ -1406,6 +1980,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     days.forEach(function (d, i) {
       const v = vals[i];
       weekSum += v;
+
       const col = document.createElement('div');
       col.className = 'bar-col' + (d.isToday ? ' today' : '');
 
@@ -1431,8 +2006,440 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     el.weekTotal.textContent = t('weekTotal', { n: weekSum });
   }
 
+  function renderStats() {
+    const today = getDay(todayStr());
+    const wk = weekRange();
+    let weekMin = 0;
+    let weekDone = 0;
+    wk.days.forEach(function (ds) {
+      const g = getDay(ds);
+      weekMin += g.minutes;
+      weekDone += g.done;
+    });
+
+    el.statToday.textContent = String(today.minutes);
+    el.statWeek.textContent = String(weekMin);
+    el.statTodayCount.textContent = t('countTimes', { n: today.done });
+    el.statWeekCount.textContent = t('countTimes', { n: weekDone });
+
+    const total = totalMinutes();
+    if (total >= 120) {
+      const h = total / 60;
+      el.statTotal.textContent = (h >= 100 ? String(Math.round(h)) : h.toFixed(1).replace(/\.0$/, ''));
+      el.statTotalUnit.textContent = t('unitHour');
+    } else {
+      el.statTotal.textContent = String(total);
+      el.statTotalUnit.textContent = t('unitMin');
+    }
+    el.statTotalCount.textContent = t('countTimes', { n: totalSessions() });
+
+    el.streakNum.textContent = String(streakDays());
+    renderGoal();
+    renderChart();
+    renderTagRatio();
+  }
+
   /* =========================================================
-     11. Theme UI
+     12. Tag ratio
+     ========================================================= */
+  function renderTagRatio() {
+    const sess = readSessions();
+    const sums = {};
+    TAGS.forEach(function (id) { sums[id] = 0; });
+    let logged = 0;
+    sess.forEach(function (s) {
+      const m = (typeof s.m === 'number' && isFinite(s.m)) ? s.m : parseInt(s.m, 10);
+      if (!isFinite(m) || m <= 0) return;
+      if (sums[s.tag] == null) sums.etc += m; else sums[s.tag] += m;
+      logged += m;
+    });
+    const untagged = Math.max(0, totalMinutes() - logged);
+    const grand = logged + untagged;
+
+    el.tagBar.innerHTML = '';
+    el.tagLegend.innerHTML = '';
+
+    if (grand <= 0) {
+      el.tagTotal.textContent = '';
+      el.tagBar.hidden = true;
+      const p = document.createElement('p');
+      p.className = 'tr-empty';
+      p.textContent = t('tagRatioEmpty');
+      el.tagLegend.appendChild(p);
+      return;
+    }
+    el.tagBar.hidden = false;
+
+    const segs = [];
+    TAGS.forEach(function (id) {
+      if (sums[id] > 0) segs.push({ id: id, m: sums[id], color: tagColor(id), label: t('tags.' + id) });
+    });
+    if (untagged > 0) segs.push({ id: 'untagged', m: untagged, color: '', label: t('tagUntagged') });
+
+    segs.forEach(function (s) {
+      const seg = document.createElement('span');
+      seg.className = 'tr-seg' + (s.id === 'untagged' ? ' untagged' : '');
+      if (s.color) seg.style.background = s.color;
+      seg.style.width = (s.m / grand * 100).toFixed(2) + '%';
+      seg.title = s.label + ' · ' + s.m + ' ' + t('unitMin');
+      el.tagBar.appendChild(seg);
+
+      const it = document.createElement('span');
+      it.className = 'tr-item';
+      const dot = document.createElement('span');
+      dot.className = 'tr-dot';
+      if (s.color) dot.style.background = s.color;
+      const nm = document.createElement('span');
+      nm.textContent = s.label;
+      const vv = document.createElement('b');
+      vv.textContent = Math.round(s.m / grand * 100) + '%';
+      const mm = document.createElement('span');
+      mm.className = 'tr-min';
+      mm.textContent = s.m + t('unitMin');
+      it.appendChild(dot);
+      it.appendChild(nm);
+      it.appendChild(vv);
+      it.appendChild(mm);
+      el.tagLegend.appendChild(it);
+    });
+    el.tagTotal.textContent = t('tagTotal', { n: grand });
+  }
+
+  /* =========================================================
+     13. Weekly study planner
+     ========================================================= */
+  function readSchedule() {
+    const out = [];
+    STORE.keys().forEach(function (k) {
+      if (k.indexOf(K.schedPrefix) !== 0) return;
+      if (k.slice(-5) === '.done') return;
+      const id = k.slice(K.schedPrefix.length);
+      if (!id) return;
+      const raw = STORE.get(k);
+      if (!raw) return;
+      try {
+        const o = JSON.parse(raw);
+        if (!o || typeof o.title !== 'string') return;
+        const day = parseInt(o.day, 10);
+        const min = parseInt(o.min, 10);
+        out.push({
+          id: id,
+          day: clampNum(isFinite(day) ? day : 0, 0, 6),
+          time: (typeof o.time === 'string' && /^\d{1,2}:\d{2}$/.test(o.time)) ? o.time : '',
+          title: String(o.title).slice(0, 60),
+          min: clampNum(isFinite(min) ? min : 50, 1, 180),
+          tag: (TAGS.indexOf(o.tag) >= 0) ? o.tag : 'etc',
+          doneWeek: STORE.get(K.schedDone(id)) || ''
+        });
+      } catch (e) {}
+    });
+    out.sort(function (a, b) {
+      if (a.day !== b.day) return a.day - b.day;
+      return String(a.time).localeCompare(String(b.time));
+    });
+    return out;
+  }
+
+  function addScheduleItem(day, time, title, min, tag) {
+    const id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    STORE.set(K.schedPrefix + id, JSON.stringify({
+      day: day, time: time, title: title, min: min, tag: tag
+    }));
+    return id;
+  }
+
+  function toggleScheduleDone(item) {
+    const wk = weekKey();
+    if (item.doneWeek === wk) STORE.del(K.schedDone(item.id));
+    else STORE.set(K.schedDone(item.id), wk);
+    renderPlanner();
+  }
+
+  let armTimer = null;
+  function askDeleteSchedule(item, btn) {
+    if (btn.dataset.armed === '1') {
+      if (armTimer) { clearTimeout(armTimer); armTimer = null; }
+      STORE.del(K.schedPrefix + item.id);
+      STORE.del(K.schedDone(item.id));
+      renderPlanner();
+      showToast(t('toastSchedDeleted'), 2600);
+      return;
+    }
+    btn.dataset.armed = '1';
+    btn.classList.add('arm');
+    btn.textContent = t('confirmDelete');
+    if (armTimer) clearTimeout(armTimer);
+    armTimer = setTimeout(function () {
+      armTimer = null;
+      btn.dataset.armed = '';
+      btn.classList.remove('arm');
+      btn.textContent = '✕';
+    }, 3200);
+  }
+
+  function schedNode(item) {
+    const wk = weekKey();
+    const doneNow = item.doneWeek === wk;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'sched-item' + (doneNow ? ' done' : '');
+    wrap.style.setProperty('--tc', tagColor(item.tag));
+
+    const chk = document.createElement('button');
+    chk.type = 'button';
+    chk.className = 'sched-check';
+    chk.setAttribute('aria-pressed', doneNow ? 'true' : 'false');
+    chk.setAttribute('aria-label', t('doneAria', { title: item.title }));
+    chk.textContent = '✓';
+    chk.addEventListener('click', function () { toggleScheduleDone(item); });
+    wrap.appendChild(chk);
+
+    const main = document.createElement('div');
+    main.className = 'sched-main';
+    const l1 = document.createElement('div');
+    l1.className = 'sched-line1';
+    const tm = document.createElement('span');
+    tm.className = 'sched-time';
+    tm.textContent = item.time || '--:--';
+    const ti = document.createElement('span');
+    ti.className = 'sched-title';
+    ti.textContent = item.title;
+    l1.appendChild(tm);
+    l1.appendChild(ti);
+    const l2 = document.createElement('div');
+    l2.className = 'sched-line2';
+    const mc = document.createElement('span');
+    mc.className = 'sched-chip';
+    mc.textContent = item.min + t('unitMin');
+    const tc = document.createElement('span');
+    tc.className = 'sched-chip';
+    tc.textContent = t('tags.' + item.tag);
+    tc.style.color = tagColor(item.tag);
+    tc.style.borderColor = tagColor(item.tag);
+    l2.appendChild(mc);
+    l2.appendChild(tc);
+    main.appendChild(l1);
+    main.appendChild(l2);
+    wrap.appendChild(main);
+
+    const acts = document.createElement('div');
+    acts.className = 'sched-acts';
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'sched-play';
+    play.textContent = t('startNow');
+    play.setAttribute('aria-label', t('startNowAria', { title: item.title }));
+    play.addEventListener('click', function () { startFromSchedule(item); });
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'sched-del';
+    del.textContent = '✕';
+    del.setAttribute('aria-label', t('deleteAria', { title: item.title }));
+    del.addEventListener('click', function () { askDeleteSchedule(item, del); });
+    acts.appendChild(play);
+    acts.appendChild(del);
+    wrap.appendChild(acts);
+
+    return wrap;
+  }
+
+  function renderFormTags() {
+    if (!el.afTags) return;
+    el.afTags.innerHTML = '';
+    TAGS.forEach(function (id) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tag-chip' + (id === planTag ? ' on' : '');
+      b.style.setProperty('--tc', tagColor(id));
+      b.setAttribute('aria-pressed', id === planTag ? 'true' : 'false');
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      const nm = document.createElement('span');
+      nm.textContent = t('tags.' + id);
+      b.appendChild(dot);
+      b.appendChild(nm);
+      b.addEventListener('click', function () {
+        planTag = id;
+        renderFormTags();
+      });
+      el.afTags.appendChild(b);
+    });
+    el.afTags.setAttribute('aria-label', t('tagLabel'));
+  }
+
+  function renderPlanner() {
+    const items = readSchedule();
+    const wk = weekKey();
+    const todayIdx = (new Date().getDay() + 6) % 7;
+    if (schedDay == null || schedDay < 0 || schedDay > 6) schedDay = todayIdx;
+
+    const total = items.length;
+    let done = 0;
+    items.forEach(function (it) { if (it.doneWeek === wk) done++; });
+    const pct = total ? Math.round(done / total * 100) : 0;
+    el.weekRateText.textContent = t('weekRate', { d: done, t: total });
+    el.weekRateFill.style.width = pct + '%';
+    el.weekRateBar.setAttribute('aria-label', t('weekRateAria', { p: pct }));
+
+    el.dayTabs.innerHTML = '';
+    for (let i = 0; i < 7; i++) {
+      const cnt = items.filter(function (it) { return it.day === i; }).length;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day-tab' + (i === schedDay ? ' sel' : '') + (i === todayIdx ? ' today' : '') + (cnt ? ' has' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === schedDay ? 'true' : 'false');
+      b.setAttribute('aria-label', I18N[lang].weekdaysFull[i] + (cnt ? ' · ' + cnt : ''));
+      const nm = document.createElement('span');
+      nm.className = 'dt-name';
+      nm.textContent = I18N[lang].weekdaysFull[i];
+      const dot = document.createElement('span');
+      dot.className = 'dt-dot';
+      b.appendChild(nm);
+      b.appendChild(dot);
+      b.addEventListener('click', function () {
+        schedDay = i;
+        SESS.set(K.plannerDay, String(i));
+        renderPlanner();
+      });
+      el.dayTabs.appendChild(b);
+    }
+
+    el.dayItems.innerHTML = '';
+    const list = items.filter(function (it) { return it.day === schedDay; });
+    if (!list.length) {
+      const p = document.createElement('div');
+      p.className = 'empty';
+      p.textContent = t('emptyDay');
+      el.dayItems.appendChild(p);
+    } else {
+      list.forEach(function (it) { el.dayItems.appendChild(schedNode(it)); });
+    }
+
+    renderFormTags();
+    el.addToggle.textContent = el.addForm.hidden ? t('addOpen') : t('addClose');
+  }
+
+  function startFromSchedule(item) {
+    if (mode === 'stopwatch' && currentElapsed() >= 10000) {
+      showToast(t('swBusy'), 4400);
+      return;
+    }
+    const min = clampNum(Math.round(Number(item.min) || 50), 1, 180);
+    setTag(item.tag, true);
+    customMin = min;
+    el.customInput.value = String(customMin);
+    el.customPresetNum.textContent = String(customMin);
+    STORE.set(K.custom, String(customMin));
+    setMode('custom', true);
+    startTimer();
+    showToast(t('toastSchedStart', { n: min, tag: t('tags.' + item.tag) }), 3400);
+    try { el.timerCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+
+  /* =========================================================
+     14. Stopwatch actions
+     ========================================================= */
+  function currentElapsed() {
+    if (mode !== 'stopwatch') return 0;
+    return T.running ? (T.baseElapsed + (Date.now() - T.segStart)) : T.elapsedMs;
+  }
+
+  function renderLaps() {
+    el.lapList.innerHTML = '';
+    if (!T.laps.length) { el.lapList.hidden = true; return; }
+    el.lapList.hidden = false;
+    for (let i = T.laps.length - 1; i >= 0; i--) {
+      const lap = T.laps[i];
+      const li = document.createElement('li');
+      li.className = 'lap-row';
+      const a = document.createElement('span');
+      a.className = 'lap-i';
+      a.textContent = t('btnLap') + ' ' + (i + 1);
+      const b = document.createElement('span');
+      b.className = 'lap-split';
+      b.textContent = '+' + fmtStopwatch(lap.split);
+      const c = document.createElement('span');
+      c.className = 'lap-total';
+      c.textContent = fmtStopwatch(lap.total);
+      li.appendChild(a);
+      li.appendChild(b);
+      li.appendChild(c);
+      el.lapList.appendChild(li);
+    }
+    el.lapList.setAttribute('aria-label', t('lapLabel'));
+  }
+
+  function takeLap() {
+    if (mode !== 'stopwatch') return;
+    const ms = currentElapsed();
+    if (ms <= 0) return;
+    const prev = T.laps.length ? T.laps[T.laps.length - 1].total : 0;
+    T.laps.push({ total: ms, split: Math.max(0, ms - prev) });
+    renderLaps();
+    showToast(t('toastLap', { n: T.laps.length, time: fmtStopwatch(ms) }), 2000);
+  }
+
+  function saveStopwatch() {
+    if (mode !== 'stopwatch') return;
+    const ms = currentElapsed();
+    const sec = Math.floor(ms / 1000);
+    if (sec < 10) { showToast(t('toastNeedSec'), 3000); return; }
+    if (T.running) {
+      T.running = false;
+      clearTick();
+    }
+    const mins = Math.max(1, Math.round(sec / 60));
+    const c = addRecord(mins, sec, curTag, 'stopwatch');
+    Sound.chime();
+
+    el.timerCard.classList.remove('done');
+    void el.timerCard.offsetWidth;
+    el.timerCard.classList.add('done');
+
+    T.elapsedMs = 0;
+    T.baseElapsed = 0;
+    T.laps = [];
+    renderLaps();
+    syncControls();
+    renderStopwatch();
+    renderStats();
+
+    if (sec < 60) showToast(t('toastStopwatchShort', { time: fmtStopwatch(ms), c: c }), 4400);
+    else showToast(t('toastStopwatchSaved', { time: fmtStopwatch(ms), n: mins, c: c }), 4600);
+  }
+
+  /* =========================================================
+     15. Tag chips on the timer
+     ========================================================= */
+  function renderTagChips() {
+    el.tagRow.innerHTML = '';
+    TAGS.forEach(function (id) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tag-chip' + (id === curTag ? ' on' : '');
+      b.style.setProperty('--tc', tagColor(id));
+      b.setAttribute('aria-pressed', id === curTag ? 'true' : 'false');
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      const nm = document.createElement('span');
+      nm.textContent = t('tags.' + id);
+      b.appendChild(dot);
+      b.appendChild(nm);
+      b.addEventListener('click', function () { setTag(id, true); });
+      el.tagRow.appendChild(b);
+    });
+    el.tagRow.setAttribute('aria-label', t('tagLabel'));
+  }
+
+  function setTag(id, save) {
+    curTag = (TAGS.indexOf(id) >= 0) ? id : 'etc';
+    if (save) STORE.set(K.tag, curTag);
+    renderTagChips();
+  }
+
+  /* =========================================================
+     16. Theme UI
      ========================================================= */
   function updateThemeNote() {
     const th = themeById(theme);
@@ -1522,7 +2529,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   }
 
   /* =========================================================
-     12. Language
+     17. Language
      ========================================================= */
   function applyLanguage(l, save) {
     lang = (l === 'en') ? 'en' : 'ko';
@@ -1554,7 +2561,10 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
     updateModeLabel();
     syncPresets();
     syncControls();
-    renderLog();
+    renderTagChips();
+    renderStats();
+    renderPlanner();
+    renderTimer();
 
     if (!Sound.supported()) el.audioNote.textContent = t('audioUnsupported');
 
@@ -1562,7 +2572,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   }
 
   /* =========================================================
-     13. Noise mixer wiring
+     18. Noise mixer wiring
      ========================================================= */
   function updateSliderUI(slider, v) {
     slider.style.setProperty('--pct', v + '%');
@@ -1615,7 +2625,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   }
 
   /* =========================================================
-     14. Event wiring
+     19. Event wiring
      ========================================================= */
   function initEvents() {
     $$('.lang button').forEach(function (b) {
@@ -1651,6 +2661,48 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
       el.customInput.value = String(customMin);
     });
 
+    el.lapBtn.addEventListener('click', takeLap);
+    el.saveBtn.addEventListener('click', saveStopwatch);
+
+    el.goalMinus.addEventListener('click', function () { setGoal(goalMin - 15, true); });
+    el.goalPlus.addEventListener('click', function () { setGoal(goalMin + 15, true); });
+    el.goalInput.addEventListener('input', function () {
+      const v = parseInt(el.goalInput.value, 10);
+      if (isFinite(v) && v >= 15 && v <= 720) setGoal(v, false);
+    });
+    el.goalInput.addEventListener('change', function () {
+      const v = parseInt(el.goalInput.value, 10);
+      setGoal(isFinite(v) ? v : goalMin, true);
+    });
+    el.goalInput.addEventListener('blur', function () {
+      el.goalInput.value = String(goalMin);
+    });
+
+    el.addToggle.addEventListener('click', function () {
+      const open = el.addForm.hidden;
+      el.addForm.hidden = !open;
+      el.addToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      el.addToggle.textContent = open ? t('addClose') : t('addOpen');
+      if (open) { try { el.afTask.focus(); } catch (e) {} }
+    });
+
+    el.addForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const title = String(el.afTask.value || '').trim();
+      if (!title) {
+        showToast(t('toastNeedTitle'), 2600);
+        try { el.afTask.focus(); } catch (err) {}
+        return;
+      }
+      const timeOk = /^\d{2}:\d{2}$/.test(el.afTime.value);
+      const min = clampNum(parseInt(el.afTarget.value, 10) || 50, 5, 180);
+      addScheduleItem(schedDay, timeOk ? el.afTime.value : '', title.slice(0, 40), min, planTag);
+      el.afTask.value = '';
+      el.afTarget.value = '50';
+      renderPlanner();
+      showToast(t('toastSchedAdded'), 2600);
+    });
+
     // pause when the tab goes to the background: keep running (timestamp based) —
     // on return, the next tick catches up; nothing to do here.
     document.addEventListener('visibilitychange', function () {
@@ -1659,7 +2711,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   }
 
   /* =========================================================
-     15. PWA manifest (GitHub Pages copy only — relative fetch, so skipped in mini-app)
+     20. PWA manifest (GitHub Pages copy only — relative fetch, so skipped in mini-app)
      ========================================================= */
   function initPwa() {
     try {
@@ -1675,7 +2727,7 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
   }
 
   /* =========================================================
-     16. Init — reads saved values only (no writes at load)
+     21. Init — reads saved values only (no writes at load)
      ========================================================= */
   function init() {
     const savedLang = STORE.get(K.lang);
@@ -1689,6 +2741,16 @@ svg.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: vi
 
     const savedCustom = parseInt(STORE.get(K.custom), 10);
     if (isFinite(savedCustom)) customMin = clampNum(savedCustom, 1, 180);
+
+    const savedTag = STORE.get(K.tag);
+    if (savedTag && TAGS.indexOf(savedTag) >= 0) curTag = savedTag;
+    planTag = curTag;
+
+    const savedGoal = parseInt(STORE.get(K.goal), 10);
+    if (isFinite(savedGoal)) goalMin = clampNum(savedGoal, 15, 720);
+
+    const savedPlanDay = parseInt(SESS.get(K.plannerDay), 10);
+    if (isFinite(savedPlanDay) && savedPlanDay >= 0 && savedPlanDay <= 6) schedDay = savedPlanDay;
 
     T.durationMs = durationFor(mode);
     T.remainingMs = T.durationMs;
