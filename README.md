@@ -3,13 +3,14 @@
 Source for **[jino623.github.io](https://jino623.github.io/)** — the storefront hub of a one-person
 studio in Seoul selling digital goods and studio tools in English and Korean (KR/EN).
 
-Two product lines and two free tools:
+Two product lines, two free tools and one free web app:
 
 | Page | What it is |
 |---|---|
 | [jino623.github.io](https://jino623.github.io/) | Hub: both paid packs, both free tools, one page |
 | [freelance-os](https://jino623.github.io/freelance-os/) | Free calculator: what a freelancer actually keeps from an overseas payment after platform fee, FX spread, 3.3% withholding and May income tax. No signup, nothing leaves the browser. |
 | [studio](https://jino623.github.io/studio/) | One-page service: e-commerce PDP conversion redesign for food & supplement sellers in Korea (free purchase-resistance diagnosis → copy & structure kit → 5-day sprint). |
+| [danbi-focus](https://jino623.github.io/danbi-focus/) | Free focus timer web app: focus timer & lap stopwatch, four-channel white-noise mixer (rain, fireplace, waves, focus noise), weekly study planner, focus stats and four themes. Opens in the browser; records stay on the device. |
 
 ## Digital products (Gumroad, instant download)
 
@@ -33,11 +34,12 @@ solo studio tools · GitHub Pages static site (no build step, no framework, no t
 
 ```
 index.html            hub (single file, inline CSS/JS)
+danbi-focus/          free focus timer web app (single file, PWA manifest)
 freelance-os/         free payout calculator (single file)
 studio/               one-page service site (single file)
 assets/               product images used by the pages
 robots.txt            allow all + sitemap pointer
-sitemap.xml           /, /freelance-os/, /studio/
+sitemap.xml           /, /danbi-focus/, /freelance-os/, /studio/
 ```
 
 Every page is a single self-contained HTML file: no build step, no CDN, no external fonts,

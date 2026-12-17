@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>단비아트 — 서울에서 만드는 디지털 굿즈와 스튜디오 도구</title>
-<meta name="description" content="리스그래프 프린트 6점($14.99) · 프리랜서 서류 4종($19) · 2027 플래너 키트($14) · 무료 배경화면과 인보이스($0+). 단일 HTML 파일, A4 인쇄용. 무료 도구 2종도 함께.">
+<meta name="description" content="리스그래프 프린트 6점($14.99) · 프리랜서 서류 4종($19) · 2027 플래너 키트($14) · 무료 배경화면과 인보이스($0+). 단일 HTML 파일, A4 인쇄용. 무료 계산기·상세페이지 진단과 집중 타이머 '단비 포커스'도 함께.">
 <meta name="theme-color" content="#F7F2E9">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://jino623.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="단비아트 · DANBI ART">
 <meta property="og:title" content="단비아트 — 서울에서 만드는 디지털 굿즈와 스튜디오 도구">
-<meta property="og:description" content="Seoul Modernist 리스그래프 프린트 6점 · Global Studio Suite 서류 4종 · 2027 플래너 키트 · 무료 배경화면과 무료 인보이스 · 무료 계산기와 진단.">
+<meta property="og:description" content="Seoul Modernist 리스그래프 프린트 6점 · Global Studio Suite 서류 4종 · 2027 플래너 키트 · 무료 배경화면과 무료 인보이스 · 무료 계산기·진단·집중 타이머.">
 <meta property="og:url" content="https://jino623.github.io/">
 <meta property="og:image" content="https://jino623.github.io/assets/og-hub.jpg">
 <meta property="og:image:width" content="1200">
@@ -182,6 +182,20 @@
   .tool .feat li::before{background:var(--sage)}
   .tool .acts{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
   .tool .btn{height:44px;font-size:13.5px;padding:0 20px}
+  .appband{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(104deg,#1D3557 0%,#16273F 58%,#0F1C2D 100%);color:#E8E3D6;padding:32px;display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center;box-shadow:var(--shadow-lg)}
+  @media (max-width:900px){.appband{grid-template-columns:1fr;gap:26px;padding:26px 22px}}
+  .appband .kicker{color:#E8A98C;margin-bottom:10px}
+  .appband h3{color:#FBF8F2;font-size:26px;max-width:22em}
+  .appband p{margin-top:12px;font-size:14px;color:rgba(232,227,214,.76);max-width:36em}
+  .appband .feat{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:13.2px;color:rgba(232,227,214,.86)}
+  @media (max-width:560px){.appband .feat{grid-template-columns:1fr}}
+  .appband .feat li::before{background:#E8A98C}
+  .appband .acts{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .appband .acts .btn{height:46px;font-size:14px;padding:0 22px}
+  .appband .note{margin-top:14px;font-size:12px;color:rgba(232,227,214,.5)}
+  .appband-shot{margin:0}
+  .appband-shot img{border-radius:14px;border:1px solid rgba(255,255,255,.16);box-shadow:0 26px 60px -28px rgba(0,0,0,.75)}
+  .appband-shot figcaption{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(232,227,214,.45);text-align:right}
 
   /* ---------- studio note ---------- */
   .studio{background:var(--ink);color:rgba(245,240,230,.72);border-top:1px solid #000}
@@ -504,8 +518,9 @@
         <div>
           <span class="kicker" data-en="Free tools">Free tools</span>
           <h2 data-en="Try before you buy anything">사기 전에 먼저 써보세요</h2>
-          <p data-en="No sign-up for the calculator; the studio diagnosis is a 48-hour free read of your product page. Both are made by the same hand as the paid files.">계산기는 회원가입 없이 바로, 스튜디오 진단은 48시간 안에 무료로 봐 드립니다. 유료 파일과 같은 손으로 만든 도구입니다.</p>
+          <p data-en="The calculator and the focus timer need no sign-up; the studio diagnosis is a free read of your product page within 48 hours. All made by the same hand as the paid files.">계산기와 포커스 타이머는 회원가입 없이 바로, 스튜디오 진단은 48시간 안에 무료로 봐 드립니다. 유료 파일과 같은 손으로 만든 도구입니다.</p>
         </div>
+        <a class="sec-link" href="danbi-focus/" data-en="Open Danbi Focus ↗">단비 포커스 열기 ↗</a>
       </div>
       <div class="tools">
         <article class="tool">
@@ -538,6 +553,29 @@
           </div>
         </article>
       </div>
+
+      <!-- FREE APP · 단비 포커스 -->
+      <div class="appband" id="danbi-focus">
+        <div>
+          <span class="kicker" data-en="Free web app · nothing to install">무료 웹앱 · 설치 없이</span>
+          <h3 data-en="Danbi Focus — a timer that keeps the room quiet">단비 포커스 — 조용히 집중하는 타이머</h3>
+          <p data-en="A focus timer that runs with rain, a stopwatch that keeps your laps, a weekly study planner and focus stats — all on one screen. It opens right in your browser, and every record stays on your own device.">빗소리와 함께 도는 집중 타이머, 구간을 남기는 스톱워치, 주간 공부 스케줄, 집중 통계까지 한 화면에. 브라우저에서 바로 열리고, 기록은 그 기기 안에만 남습니다.</p>
+          <ul class="feat">
+            <li data-en="25 · 50 · 40-minute presets, or set 1–180 minutes yourself">25 · 50 · 40분 프리셋, 1~180분 직접 설정</li>
+            <li data-en="Four-channel mixer — rain, fireplace, waves, focus noise">빗소리 · 장작 · 파도 · 집중 노이즈 4채널 믹서</li>
+            <li data-en="Weekly planner, plus stats by day, week and tag">주간 스케줄과 요일·태그별 집중 통계</li>
+            <li data-en="Four themes — Night Focus, Studio Cat, Weekend Café, Bookshelf Nap">야간 집중 · 고양이 작업실 · 주말 카페 · 책장 낮잠 테마 4종</li>
+          </ul>
+          <div class="acts">
+            <a class="btn btn-buy" href="danbi-focus/" data-en="Open Danbi Focus">단비 포커스 열기</a>
+          </div>
+          <p class="note" data-en="Free, no sign-up, no payment — focus records stay in your browser.">무료 · 회원가입 없음 · 결제 없음 — 집중 기록은 브라우저에만 저장됩니다.</p>
+        </div>
+        <figure class="appband-shot">
+          <img src="assets/danbi-focus-overview.jpg" alt="단비 포커스 화면 — 집중 타이머와 주간 스케줄, 백색소음 믹서, 집중 통계, 테마" width="1200" height="864" loading="lazy">
+          <figcaption data-en="Timer · weekly planner · mixer · stats · themes">타이머 · 주간 스케줄 · 믹서 · 통계 · 테마</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -563,7 +601,7 @@
           <p data-en="The four templates are hand-written HTML and CSS — no template engine, no library, no tracking script.">서류 4종은 직접 작성한 HTML·CSS입니다. 템플릿 엔진도, 외부 라이브러리도, 추적 스크립트도 없습니다.</p>
         </div>
       </div>
-      <p class="fine" data-en="Prices are in USD, charged by Gumroad; the KRW figure on the Gumroad page follows the daily exchange rate. Nothing on this site collects your data — the calculator keeps its numbers in your own browser.">가격은 USD 기준이며 Gumroad가 결제합니다. Gumroad 페이지의 원화 표시는 그날 환율을 따릅니다. 이 사이트는 어떤 정보도 수집하지 않으며, 계산기의 입력값은 사용자의 브라우저에만 남습니다.</p>
+      <p class="fine" data-en="Prices are in USD, charged by Gumroad; the KRW figure on the Gumroad page follows the daily exchange rate. Nothing on this site collects your data — the calculator's numbers and Danbi Focus records stay in your own browser.">가격은 USD 기준이며 Gumroad가 결제합니다. Gumroad 페이지의 원화 표시는 그날 환율을 따릅니다. 이 사이트는 어떤 정보도 수집하지 않으며, 계산기의 입력값과 단비 포커스의 집중 기록은 사용자의 브라우저에만 남습니다.</p>
     </div>
   </section>
 </main>
@@ -591,6 +629,7 @@
           <a href="https://jinoispooh.gumroad.com/" target="_blank" rel="noopener" data-en="Gumroad store">Gumroad 스토어</a>
           <a href="freelance-os/" data-en="Take-home calculator">실수령 계산기</a>
           <a href="studio/" data-en="Free page diagnosis">무료 상세페이지 진단</a>
+          <a href="danbi-focus/" data-en="Danbi Focus timer">단비 포커스 타이머</a>
         </div>
       </div>
       <div>
@@ -622,8 +661,8 @@
     en: 'DANBI ART — digital goods & studio tools, made in Seoul'
   };
   var metas = {
-    ko: '리스그래프 프린트 6점($14.99) · 프리랜서 서류 4종($19) · 2027 플래너 키트($14) · 무료 배경화면과 인보이스($0+). 단일 HTML 파일, A4 인쇄용. 무료 도구 2종도 함께.',
-    en: 'Seoul Modernist risograph pack ($14.99), Global Studio Suite templates ($19), a 2027 planner kit ($14) and a free starter kit with wallpapers and an invoice ($0+). A4 print-ready HTML, plus two free tools.'
+    ko: '리스그래프 프린트 6점($14.99) · 프리랜서 서류 4종($19) · 2027 플래너 키트($14) · 무료 배경화면과 인보이스($0+). 단일 HTML 파일, A4 인쇄용. 무료 계산기·상세페이지 진단과 집중 타이머 \'단비 포커스\'도 함께.',
+    en: 'Seoul Modernist risograph pack ($14.99), Global Studio Suite templates ($19), a 2027 planner kit ($14) and a free starter kit with wallpapers and an invoice ($0+). A4 print-ready HTML, plus free tools including the Danbi Focus timer.'
   };
   function apply(lang){
     var l = lang === 'en' ? 'en' : 'ko';
