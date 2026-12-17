@@ -25,7 +25,7 @@
     'window.addEventListener("unhandledrejection",function(e){window.__errs.push("rejection: "+e.reason);});' +
     'window.onerror=function(m){window.__errs.push(String(m));return false;};' +
     '</scr' + 'ipt>';
-  fetch('index.html').then(function (r) { return r.text(); }).then(function (html) {
+  fetch('index.html?cb=' + Date.now()).then(function (r) { return r.text(); }).then(function (html) {
     var doc = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + CATCH);
     f.srcdoc = doc;
   }).catch(function (e) {
