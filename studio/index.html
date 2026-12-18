@@ -17,10 +17,10 @@
   트랙2 · 식품·건기식 이커머스 전환 스튜디오 — 수요 검증용 1페이지 (D1, 0원)
   ============================================================================
   단일 파일입니다. 서버·외부 라이브러리·CDN·폰트 로딩이 없습니다.
-  배포 전에 스크립트 맨 위 CONFIG의 3개 값만 채우면 됩니다.
+  스크립트 맨 위 CONFIG 값은 아래와 같이 설정되어 있습니다(2026-12-18 기준).
     studioName     : 화면에 노출되는 스튜디오 이름(가칭 기본값)
-    auditEndpoint  : Formspree / Tally / Google Apps Script 웹앱 주소 (진단 신청 접수)
-    contactEmail   : 하단·폼 오류 시 보여줄 문의 이메일
+    auditEndpoint  : https://formspree.io/f/mnpvvrpk  (진단 신청 접수 · 실제 전송)
+    contactEmail   : jinoispooh@gmail.com  (하단·폼 오류 시 보여줄 문의 이메일)
   주소 뒤에 ?setup=1 을 붙이면 연동 상태 점검 배너가 나옵니다(고객에게는 안 보임).
   배포 후 이 주석과 ?setup 배너 코드를 지우면 됩니다.
   ============================================================================
@@ -903,9 +903,8 @@ form{margin-top:16px}
         </div>
         <p class="fc-sub">브랜드명·링크·연락처만 있으면 됩니다. 3분이면 끝납니다.</p>
 
-        <div class="preview-note" id="previewNote">
-          <b>미리보기 모드입니다.</b> 지금은 신청이 실제로 전송되지 않고 이 브라우저에만 저장됩니다. 배포 전에 <code>CONFIG.auditEndpoint</code>를 채우면 실제 접수됩니다.
-        </div>
+        <!-- 미리보기 안내는 CONFIG.auditEndpoint가 비어 있을 때만 스크립트가 추가합니다. -->
+        <div class="preview-note" id="previewNote"></div>
         <noscript>
           <div class="preview-note show"><b>브라우저에서 자바스크립트가 꺼져 있습니다.</b> 신청 폼 대신 아래 푸터의 문의 이메일로 스토어 링크를 보내 주세요. 48시간 안에 진단을 보내드립니다.</div>
         </noscript>
@@ -954,7 +953,7 @@ form{margin-top:16px}
           <div class="frow">
             <div class="fld">
               <label for="fEmail">회신받을 이메일 <span class="req">필수</span></label>
-              <input id="fEmail" name="email" type="email" inputmode="email" placeholder="you@brand.com" maxlength="120" required>
+              <input id="fEmail" name="email" type="email" inputmode="email" placeholder="받으실 이메일 주소 입력" maxlength="120" required>
               <span class="err" data-err>이메일 형식을 확인해 주세요.</span>
             </div>
             <div class="fld">
@@ -1068,7 +1067,7 @@ form{margin-top:16px}
         </div>
         <div class="foot-meta">
           <span>경기도 화성시</span>
-          <span data-contact-email>문의 이메일 — 배포 시 설정</span>
+          <span data-contact-email><a href="mailto:jinoispooh@gmail.com">jinoispooh@gmail.com</a></span>
         </div>
       </div>
       <div class="foot-links">
@@ -1099,8 +1098,8 @@ form{margin-top:16px}
    ============================================================================ */
 var CONFIG = {
   studioName: '리뷰100 스튜디오',       // 화면에 노출되는 이름(가칭). 바꾸면 페이지 전체가 바뀝니다.
-  auditEndpoint: 'https://formspree.io/f/mnpvvrpk',                    // 예: 'https://formspree.io/f/abcdwxyz'
-  contactEmail: ''                      // 예: 'hello@yourdomain.com'
+  auditEndpoint: 'https://formspree.io/f/mnpvvrpk',                    // Formspree 진단 신청 접수 주소
+  contactEmail: 'jinoispooh@gmail.com'  // 하단·폼 오류 시 표시되는 실제 문의 메일
 };
 
 (function () {
@@ -1236,8 +1235,9 @@ var CONFIG = {
   var consentWrap = $('#fConsentWrap');
   var STORE_KEY = 'r100_diagnosis_requests';
   var isPreview = !CONFIG.auditEndpoint;
+  var PREVIEW_MSG = '<b>미리보기 모드입니다.</b> 지금은 신청이 실제로 전송되지 않고 이 브라우저에만 저장됩니다. 배포 전에 <code>CONFIG.auditEndpoint</code>를 채우면 실제 접수됩니다.';
 
-  if (isPreview && previewNote) { previewNote.classList.add('show'); }
+  if (isPreview && previewNote) { previewNote.innerHTML = PREVIEW_MSG; previewNote.classList.add('show'); }
 
   function readStore() {
     try {
