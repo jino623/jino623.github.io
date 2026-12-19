@@ -22,7 +22,7 @@ Two product lines, two free tools and one free web app:
 
 Also on the storefront: a 2027 planner kit ($14) and a free starter kit ($0+).
 
-Storefront: **[jinoispooh.gumroad.com](https://jinoispooh.gumroad.com/)** · Launch code `OPEN20` = 20% off every product at checkout, until 18 December 2026 (KST).
+Storefront: **[jinoispooh.gumroad.com](https://jinoispooh.gumroad.com/)**
 
 ## Keywords this repo is about
 
