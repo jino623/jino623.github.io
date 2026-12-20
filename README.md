@@ -28,14 +28,15 @@ Storefront: **[jinoispooh.gumroad.com](https://jinoispooh.gumroad.com/)**
 
 digital products · risograph-style art prints · printable wall art · Korean design / Seoul ·
 freelance invoice template · proposal & client brief templates · bilingual KR/EN documents ·
-solo studio tools · GitHub Pages static site (no build step, no framework, no tracking)
+solo studio tools · GitHub Pages static site (no build step, no framework, no tracking) ·
+프리랜서 3.3% 실수령액 계산기 · 크몽 수수료 계산기 · 업워크·파이버 외주 정산 역산
 
 ## Structure
 
 ```
 index.html            hub (single file, inline CSS/JS)
 danbi-focus/          free focus timer web app (single file, PWA manifest)
-freelance-os/         free payout calculator (single file)
+freelance-os/         free payout calculator (single file) + og.png
 studio/               one-page service site (single file)
 assets/               product images used by the pages
 robots.txt            allow all + sitemap pointer
