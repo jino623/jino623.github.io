@@ -423,6 +423,61 @@ form{margin-top:16px}
 .setup b{color:#8FD9BC}
 .setup code{font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.12);padding:1px 5px;border-radius:4px}
 
+/* ---------- 포트폴리오 샘플 ---------- */
+.pf{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,2.2vw,26px);margin-top:16px}
+.pf:first-of-type{margin-top:0}
+.pf-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 14px;padding-bottom:13px;margin-bottom:16px;border-bottom:1px dashed var(--line)}
+.pf-no{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--clay);text-transform:uppercase}
+.pf-no::before{content:"";width:14px;height:2px;background:currentColor;border-radius:2px}
+.pf-head h3{margin-top:5px;font-size:clamp(18px,2vw,22px);letter-spacing:-.03em}
+.pf-sub{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.pf-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.pf-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:#8FD9BC}
+.pf-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 18px;align-items:start}
+.pf-fig{margin:0;min-width:0}
+.pf-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line-2);background:#FBF9F4}
+.pf-fig figcaption{margin-top:8px;font-size:11.8px;line-height:1.6;color:var(--muted)}
+.pf-fig figcaption b{color:var(--text2);font-weight:800}
+.pf-motion{grid-column:span 3}
+.pf-card{grid-column:span 4}
+.pf-notes{grid-column:span 5;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:#FBF9F4;border:1px solid var(--line-2);border-radius:12px;padding:16px 17px}
+.pf-macro{grid-column:span 4}
+.pf-wide{grid-column:span 8}
+.pf-vwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#EDE5D6;box-shadow:var(--shadow)}
+.pf-video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#EDE5D6}
+.pf-pill{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:rgba(23,21,18,.8);color:#fff;font-size:10px;font-weight:800;letter-spacing:.03em}
+.pf-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:#5EC79F}
+.pf-notes h4{font-size:13.5px;letter-spacing:-.01em}
+.pf-notes ul{margin-top:10px}
+.pf-notes li{position:relative;padding-left:14px;font-size:12.8px;line-height:1.6;color:#57503F;margin-top:5px}
+.pf-notes li:first-child{margin-top:0}
+.pf-notes li::before{content:"·";position:absolute;left:3px;color:var(--clay);font-weight:900}
+.pf-notes li b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.pf-honest{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:12px;line-height:1.65;color:var(--muted)}
+.pf-honest b{color:var(--text2)}
+.pf-note{margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--amber-soft);border:1px solid #EBD8A8;font-size:12px;line-height:1.65;color:#6B4F0C}
+.pf-note b{color:#4A3505}
+.pf-disclaimer{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:11.6px;line-height:1.65;color:var(--muted)}
+.pf-disclaimer b{color:var(--text2)}
+.pf-bonus{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(14px,1.8vw,20px);margin-top:16px}
+.pf-bonus img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line-2)}
+.pf-bonus h3{margin-top:5px;font-size:clamp(16px,1.8vw,19px);letter-spacing:-.025em}
+.pf-bonus p{margin-top:8px;font-size:13px;line-height:1.68;color:#57503F}
+.pf-bonus .pf-tag{margin-top:10px;white-space:normal;text-align:left}
+@media (max-width:960px){
+  .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-motion,.pf-card,.pf-macro{grid-column:span 1}
+  .pf-notes,.pf-wide{grid-column:span 2}
+  .pf-vwrap{max-width:300px;margin:0 auto}
+}
+@media (max-width:600px){
+  .pf-grid{grid-template-columns:1fr}
+  .pf-motion,.pf-card,.pf-macro,.pf-notes,.pf-wide{grid-column:span 1}
+  .pf-vwrap{max-width:290px}
+  .pf-bonus{grid-template-columns:1fr}
+  .pf-bonus img{max-width:420px}
+}
+
 /* ---------- 등장 애니메이션 ---------- */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
@@ -446,6 +501,7 @@ form{margin-top:16px}
       <a href="#why">왜 안 팔릴까</a>
       <a href="#method">5일 방법</a>
       <a href="#compare">전후 비교</a>
+      <a href="#samples">샘플</a>
       <a href="#pricing">가격</a>
       <a href="#quality">품질 기준</a>
       <a href="#faq">FAQ</a>
@@ -738,6 +794,137 @@ form{margin-top:16px}
         <div role="cell">첫 화면 배지 3개 + 1문장 포지션</div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===================== PORTFOLIO SAMPLES ===================== -->
+<section class="sec sand" id="samples">
+  <div class="wrap">
+    <div class="head-c rv">
+      <span class="eyebrow">포트폴리오 샘플 · 고디테일 비주얼 &amp; 5초 모션</span>
+      <h2>디테일은 확대했을 때,<br>생동감은 5초 모션으로 보여드립니다</h2>
+      <p class="lead">상세페이지 히어로 컷, 질감 매크로, 캐릭터, 5초 모션까지 — 같은 제작 파이프라인으로 만든 새 샘플 3편입니다. <b>아래 결과물은 모두 포트폴리오 가상 샘플</b>이며, 실존 브랜드·제품·캐릭터와 무관하고 실제 고객 후기나 납품 사례가 아닙니다.</p>
+    </div>
+
+    <!-- 샘플 01 · 세레아 -->
+    <article class="pf rv" aria-labelledby="pf-serea-title">
+      <header class="pf-head">
+        <div>
+          <span class="pf-no">샘플 01 · 뷰티 히어로</span>
+          <h3 id="pf-serea-title">세레아 (SÉRÉA) 하이드로 카밍 세럼</h3>
+          <p class="pf-sub">가상 스킨케어 브랜드의 상세페이지 히어로 — 스틸 · 질감 매크로 · 5초 모션</p>
+        </div>
+        <span class="pf-tag">포트폴리오 가상 샘플</span>
+      </header>
+
+      <div class="pf-grid">
+        <figure class="pf-fig pf-motion">
+          <div class="pf-vwrap">
+            <video class="pf-video" autoplay loop muted playsinline preload="metadata" poster="assets/serea-motion-poster.jpg" aria-label="세레아 하이드로 카밍 세럼 5초 모션 샘플. 물결 빛과 잎 그림자가 천천히 흐르는 세로 영상.">
+              <source src="assets/serea-motion-5s.mp4" type="video/mp4">
+              이 브라우저에서는 영상이 재생되지 않습니다.
+            </video>
+            <span class="pf-pill" aria-hidden="true">5초 모션</span>
+          </div>
+          <figcaption><b>5초 모션</b> · 720×1280(9:16) · 자동 반복 — 4:5 스틸을 9:16로 중앙 크롭해, 약 5% 극초슬로우 푸시인과 물결 카우스틱·잎 그림자만 움직입니다. 무음 재생.</figcaption>
+        </figure>
+
+        <figure class="pf-fig pf-card">
+          <img src="assets/serea-detail-hero-card.jpg" width="860" height="1320" loading="lazy" decoding="async" alt="세레아 하이드로 카밍 세럼 상세페이지 히어로 카드 가상 샘플. 프로스트 세이지 유리 드로퍼 병과 제품명, 배지 3종.">
+          <figcaption><b>상세페이지 히어로 카드</b> · 860×1320(스마트스토어 상단 규격) — 리터칭 컷에 제품명과 배지 3종을 얹었습니다. 배지 문구(72H 수분 지속 등)는 샘플용 가상 카피입니다.</figcaption>
+        </figure>
+
+        <div class="pf-notes">
+          <h4>1차 생성 → 디테일 리터칭에서 바뀐 것</h4>
+          <ul>
+            <li><b>+8.6%</b> 전체 선명도 (라플라시안 분산 92.7 → 100.8)</li>
+            <li><b>+13.9%</b> 병 어깨·응결 방울 스페큘러 하이라이트</li>
+            <li><b>+27.2%</b> 블랭크 라벨지 섬유 질감</li>
+            <li><b>+7.0%</b> 트래버틴 받침 기공·결</li>
+          </ul>
+          <p class="pf-honest">솔직히 말하면 축소 썸네일에서는 차이가 거의 보이지 않고, 100% 확대나 돋보기 인셋에서 드러납니다. 아래 비교 시트의 확대 인셋과 수치로 확인해 보세요.</p>
+        </div>
+
+        <figure class="pf-fig pf-macro">
+          <img src="assets/serea-texture-macro.jpg" width="720" height="901" loading="lazy" decoding="async" alt="유리 피펫에서 황금빛 세럼 한 방울이 물결 위로 떨어지는 질감 매크로 가상 샘플.">
+          <figcaption><b>질감 매크로</b> · 895×1120 — 성분·제형을 강조하는 클로즈업 컷. 무문자 원본으로 만든 뒤 배지·카피를 나중에 얹습니다.</figcaption>
+        </figure>
+
+        <figure class="pf-fig pf-wide">
+          <img src="assets/serea-before-after.jpg" width="1200" height="897" loading="lazy" decoding="async" alt="세레아 세럼 1차 생성과 디테일 리터칭 좌우 비교 시트. 동일 영역 1.5배 돋보기 인셋과 선명도 수치.">
+          <figcaption><b>리터칭 전/후 비교</b> · 원본 1900×1420을 1200px로 축소 — 동일 좌표 ≈1.5× 돋보기 인셋으로 유리 엣지 하이라이트·응결 방울·라벨 섬유를 비교합니다.</figcaption>
+        </figure>
+      </div>
+
+      <p class="pf-disclaimer"><b>포트폴리오 가상 샘플</b> · SÉRÉA(세레아)와 ‘하이드로 카밍 세럼 30ml’는 설명을 위해 새로 만든 가상 브랜드·제품이며 실존 상표·제품과 무관합니다. 실제 고객 후기·납품 사례가 아닙니다.</p>
+    </article>
+
+    <!-- 샘플 02 · 단비 -->
+    <article class="pf rv" aria-labelledby="pf-danbi-title">
+      <header class="pf-head">
+        <div>
+          <span class="pf-no">샘플 02 · 3D 스타일 캐릭터</span>
+          <h3 id="pf-danbi-title">단비 (Danbi) — 빗방울 요정 마스코트</h3>
+          <p class="pf-sub">오리지널 디자이너 토이 스타일 캐릭터 — 클로즈업 · 전신 · 5초 모션</p>
+        </div>
+        <span class="pf-tag">포트폴리오 가상 샘플</span>
+      </header>
+
+      <div class="pf-grid">
+        <figure class="pf-fig pf-motion">
+          <div class="pf-vwrap">
+            <video class="pf-video" autoplay loop muted playsinline preload="metadata" poster="assets/danbi-motion-poster.jpg" aria-label="단비 캐릭터 5초 모션 샘플. 천천히 다가가며 느리게 눈을 깜빡이고 황금빛 먼지가 떠다니는 세로 영상.">
+              <source src="assets/danbi-motion-5s.mp4" type="video/mp4">
+              이 브라우저에서는 영상이 재생되지 않습니다.
+            </video>
+            <span class="pf-pill" aria-hidden="true">5초 모션</span>
+          </div>
+          <figcaption><b>5초 모션</b> · 720×1280(9:16) · 자동 반복 — 약 1.325× 천천히 푸시인, 2.0~2.6초 느린 눈깜빡임, 황금빛 부유 먼지. 무음 재생.</figcaption>
+        </figure>
+
+        <figure class="pf-fig pf-card">
+          <img src="assets/danbi-character-closeup.jpg" width="756" height="1344" loading="lazy" decoding="async" alt="단비 캐릭터 정면 클로즈업 히어로 컷. 프로스트 세이지 유리 빗방울 후드, 니트 스카프, 황동 미니 붓 핀.">
+          <figcaption><b>클로즈업 히어로 컷</b> · 756×1344 — 유리 후드의 산란광, 니트 스카프의 땋임, 황동 붓 핀의 브러싱까지 질감을 보여 주는 디테일 증빙 컷입니다.</figcaption>
+        </figure>
+
+        <div class="pf-notes">
+          <h4>1차 생성 → 디테일 리터칭에서 바뀐 것</h4>
+          <ul>
+            <li><b>+7.1%</b> 전체 선명도 (라플라시안 분산 100.2 → 107.3)</li>
+            <li><b>+18.1%</b> 눈동자·캐치라이트</li>
+            <li><b>+10.5%</b> 니트 스카프 땋임·프린지</li>
+            <li><b>+11.2%</b> 황동 브러시 핀 브러싱 결</li>
+          </ul>
+          <p class="pf-note"><b>3D 스타일이지 3D 파일이 아닙니다</b> — 결과물은 2D AI 렌더 스틸 + 5초 AI 영상이며, 자유 회전·재조명이 되는 .fbx/.glb 메시 파일이 아닙니다. 실제 3D 모델링이 필요하면 Blender·VRM 단계를 별도로 안내합니다.</p>
+          <p class="pf-honest">리터칭은 구도·표정·비율을 유지한 미세 질감 보정(픽셀 평균 변화 0.97/255)이라, 축소 썸네일보다 확대 컷에서 차이가 드러납니다.</p>
+        </div>
+
+        <figure class="pf-fig pf-macro">
+          <img src="assets/danbi-character-full.jpg" width="756" height="1344" loading="lazy" decoding="async" alt="단비 캐릭터 전신 스튜디오 컷. 크림 매트 비닐 몸체, 세이지 유리 후드, 니트 스카프, 석고 원형 받침.">
+          <figcaption><b>전신 스튜디오 컷</b> · 756×1344 — 같은 캐릭터의 전신 버전. 세이지 유리 후드·오트밀 니트 스카프·석고 받침의 재질 표현을 확인합니다.</figcaption>
+        </figure>
+
+        <figure class="pf-fig pf-wide">
+          <img src="assets/danbi-before-after.jpg" width="900" height="1276" loading="lazy" decoding="async" alt="단비 캐릭터 1차 생성과 디테일 리터칭 좌우 비교 시트. 눈·유리 후드, 스카프·브러시 핀 1.5배 확대 4컷과 선명도 수치.">
+          <figcaption><b>리터칭 전/후 비교</b> · 원본 1400×1985를 900px로 축소 — 눈·유리 후드, 스카프·브러시 핀을 같은 좌표 ≈1.5× 돋보기로 비교합니다(유리 우측 매끈면 −1.9%처럼 내려간 수치도 그대로 적었습니다).</figcaption>
+        </figure>
+      </div>
+
+      <p class="pf-disclaimer"><b>포트폴리오 가상 샘플</b> · ‘단비(Danbi) — 빗방울 요정’은 이 스튜디오가 새로 만든 가상의 오리지널 캐릭터이며, POP MART·소니엔젤 등 실존 IP·브랜드와 무관합니다. 실제 고객 후기·납품 사례가 아닙니다.</p>
+    </article>
+
+    <!-- 샘플 03 · 일러스트 리터칭 -->
+    <aside class="pf-bonus rv" aria-labelledby="pf-retouch-title">
+      <figure class="pf-fig">
+        <img src="assets/retouch-room-mockup.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="기존 단비아트 일러스트 2점을 리터칭해 4K 인쇄 마스터로 만든 뒤 햇살 드는 거실 벽면 액자에 걸어 본 룸 목업 미리보기.">
+      </figure>
+      <div>
+        <span class="pf-no">샘플 03 · 보너스</span>
+        <h3 id="pf-retouch-title">기존 일러스트 리터칭 &amp; 4K 인쇄 마스터</h3>
+        <p>이미 판매 중인 단비아트 일러스트 2점을 리터칭하고 300 dpi 인쇄 마스터로 다듬은 비교 샘플입니다. 대표 사례 ‘햇살 드는 창턱의 고양이’는 선명도 +6.2%(커튼 결 +15.5%), 리소그래프 작품은 +2.5%로 변화가 섬세한 편입니다. 4K 마스터는 Lanczos 업스케일 + 광학 폴리시로 만든 인쇄 최적화본이며, 없는 디테일을 새로 만드는 생성형 업스케일은 아닙니다.</p>
+        <span class="pf-tag">포트폴리오 가상 샘플 · 자사 기존 판매작 기반</span>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -1072,6 +1259,7 @@ form{margin-top:16px}
       </div>
       <div class="foot-links">
         <a href="#method">방법</a>
+        <a href="#samples">포트폴리오 샘플</a>
         <a href="#pricing">가격</a>
         <a href="#quality">품질 기준</a>
         <a href="#diagnosis">무료 진단</a>
@@ -1081,6 +1269,7 @@ form{margin-top:16px}
     <div class="disclaimer">
       <p><b>안내</b> · 이 페이지에 나온 전환율·매출 개선 수치는 보장이 아니라 설계 가정입니다. 식품·건강기능식품의 기능성 표현은 고시형 범위 안에서만 사용하며, 최종 심의·인증 책임은 판매자에게 있습니다.</p>
       <p><b>샘플 안내</b> · 전후 비교의 “산척농장 · 발효 흑마늘”은 설명을 위한 가상 브랜드이며, 실존 제품·업체와 무관합니다. 실제 브랜드의 이미지·문구를 무단 사용하지 않습니다.</p>
+      <p><b>포트폴리오 샘플 안내</b> · SÉRÉA(세레아)·단비(Danbi) 캐릭터는 가상의 오리지널 샘플이며 실존 브랜드·제품·IP와 무관합니다. ‘3D 스타일’ 캐릭터는 2D AI 렌더 스틸과 5초 영상이며 3D 메시 파일이 아닙니다. 모든 선명도 수치는 라플라시안 분산 기준의 비교값입니다.</p>
       <p>© <span id="yr">2026</span> <span data-studio-name>리뷰100 스튜디오</span>. All rights reserved.</p>
     </div>
   </div>
@@ -1391,6 +1580,30 @@ var CONFIG = {
         }
       });
     });
+  }
+
+  /* ---------- 6. 포트폴리오 모션 영상 ---------- */
+  var pfVideos = $$('.pf-video');
+  if (pfVideos.length) {
+    if (reduce) {
+      pfVideos.forEach(function (v) {
+        v.removeAttribute('autoplay');
+        try { v.pause(); } catch (e) {}
+      });
+    } else if ('IntersectionObserver' in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var v = en.target;
+          if (en.isIntersecting) {
+            var p = v.play();
+            if (p && p.catch) { p.catch(function () {}); }
+          } else {
+            try { v.pause(); } catch (e) {}
+          }
+        });
+      }, { threshold: 0.2 });
+      pfVideos.forEach(function (v) { vio.observe(v); });
+    }
   }
 
   var again = $('#againBtn');
